@@ -67,6 +67,7 @@
 9. Sobre «el riesgo de *vibe speccing*» (specs que escribe la IA y nadie lee): **esto también hay que recogerlo en la presentación**.
 10. Sobre «di también cuándo no conviene; un cambio de una línea o una exploración no necesitan spec»: **él apuntaría a la opción `skip_specs`, si encontramos ventajas realistas de usar siempre OpenSpec (para todos los cambios)**. Lo considera **muy importante**, porque habría que reflejarlo en el `AGENTS.md` y, quizá, usar una skill específica para personalizar OpenSpec para el departamento o para un proyecto concreto. (Por comprobar en las fuentes de la 1.17.0: qué es exactamente `skip_specs` y cómo se configura.)
 11. Sobre «*iterative not waterfall*»: **esencial**. Y aquí entroncaría un tema que **HAY QUE ENSEÑAR: la dimensión de cada cambio y cómo obtenerla**. Qué es un cambio y qué son dos. Cómo conocer la diferencia. Cómo evitar cambios con una dimensión incorrecta.
+12. Sobre «argumentar con cómo funcionan las cosas» y «el repositorio guarda el conocimiento en capas»: **estaría bien tener un ejemplo del comportamiento del modelo para la misma iteración con un repositorio especificado frente a uno sin especificar**. Si se pudiera demostrar cómo eso permite no caer en la toxicidad del *chat hell*, «sería la pera».
 
 #### Temas que el curso debe responder (anotados aparte por el usuario)
 
