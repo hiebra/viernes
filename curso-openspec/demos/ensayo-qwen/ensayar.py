@@ -26,10 +26,12 @@ CAMBIO = "tipo-marginal"
 FUERA = ("/home/user/", "find / ")   # si una herramienta toca esto, se corta el paso
 PRECIO_ENTRADA, PRECIO_CACHE, PRECIO_SALIDA = 0.5, 0.1, 3.0   # USD por millón (Model Studio, 2026-12-02)
 
-ENCARGO = ("@openspec-new-change Quiero que TarifaImpuesto informe del tipo marginal de una base: "
+# Encargo corregido tras ensayo-1: el nombre va delante, se pide solo lo nuevo y el idioma
+# se dice sin verbo («escribe los artefactos» empujaba al modelo a escribirlos todos ya).
+ENCARGO = ("@openspec-new-change tipo-marginal. Quiero que TarifaImpuesto informe del tipo marginal de una base: "
            "el tipo del tramo en el que cae (0,10 hasta 10.000; 0,20 hasta 30.000; 0,30 por encima; "
            "cada límite pertenece al tramo inferior). No debe cambiar calcularCuota. "
-           "Llama al cambio tipo-marginal y escribe los artefactos en español.")
+           "Especifica solo lo nuevo. Los artefactos, en español, con SHALL y MUST en inglés.")
 
 PROVEEDOR = {
     "$schema": "https://opencode.ai/config.json",
