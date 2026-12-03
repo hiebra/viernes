@@ -31,6 +31,6 @@ El servicio MUST dar los mismos resultados que la clase de origen, incluidos los
 ### Requirement: Clase de origen tras la migración
 La migración MUST NOT modificar la clase AduJava de origen ni su proyecto. Los clientes de la clase siguen usando su lógica original.
 
-#### Scenario: ADTR sin cambios
+#### Scenario: Cambios en ADTR al terminar
 - **WHEN** termina la migración de `TarifaImpuesto`
 - **THEN** `git status` en `ADTR` no muestra cambios en su código ni en sus `pom.xml`
