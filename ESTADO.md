@@ -147,3 +147,26 @@ Localizado por Claude (2026-12-03, clon de solo lectura de `hiebra/platform`, ra
   - **Dos pruebas para enseñar:** cohesión (¿cabe en una frase sin «y además»?) y acoplamiento (¿se puede archivar sin el siguiente? Si no, son un solo cambio mal partido).
   - **El fallo contrario:** trocear de más. Eslabones que solo tienen sentido juntos son un cambio («Match the ceremony to the stakes», `docs/writing-specs.md`).
   - **Límite de la analogía:** en el código, cohesión y acoplamiento hablan de lo que vive junto; en los cambios, de lo que cambia junto. Es el mismo principio aplicado en el tiempo.
+
+#### Cuándo se archiva y cuándo se sincroniza (política del usuario, 2026-12-03)
+
+- Corrección del usuario a la prueba de acoplamiento («¿se puede archivar sin el siguiente?»): **¿archivar o utilizar?** Hay que hablar en el curso de **cuándo son necesarios `sync` y `archive`**.
+- **Política del departamento (dicha por el usuario):**
+  - **Se archiva solo cuando el cambio sube (o ya ha subido) a producción**, y el archivado se lleva con push a los entornos previos (desarrollo y preproducción).
+  - **Se sincroniza (`sync`) solo cuando hay que archivar un cambio que depende de otro que no se ha archivado.**
+- **Consecuencia para la prosa:** la prueba de acoplamiento pasa a ser «¿se puede **terminar y utilizar** sin el siguiente?» (la documentación dice «done», no «archived»: `docs/workflows.md`). Archivar es otro momento: consolidar en `openspec/specs/` lo que ya está en producción. Con esta política, `openspec/specs/` describe lo que hace producción y la fecha de la carpeta archivada es la de la subida.
+- **Encaja con la documentación** (`docs/team-workflow.md`, «When to archive»): recomienda archivar después de fusionar, para que `specs/` avance solo con trabajo que de verdad se ha entregado; la política del usuario es la versión estricta (entregado = en producción).
+
+Comprobado por Claude con OpenSpec 1.17.0 (proyecto de usar y tirar; cambio A añade un requisito a una capacidad nueva, cambio B lo modifica con `## MODIFIED Requirements`):
+
+- Con A sin archivar ni sincronizar: `openspec validate b --strict` da el cambio por válido, con un aviso («Archive would refuse this delta: … target spec does not exist; only ADDED requirements are allowed for new specs. MODIFIED and RENAMED operations require an existing spec.»), y **`openspec archive b -y` se niega y no cambia nada** («Aborted. No files were changed.»).
+- **Archivando en orden (A y después B) funciona sin `sync`**: la spec principal queda con el requisito modificado.
+- **`sync` no existe como comando de terminal**: solo como skill (`openspec-sync-specs`), y es «agent-driven»: el modelo lee los deltas y edita directamente `openspec/specs/` («intelligent merging»). `openspec archive`, en cambio, es un comando determinista.
+- Al archivar una capacidad nueva, la spec principal nace con `## Purpose` en «TBD … Update Purpose after archive».
+
+Conclusiones propuestas (pendientes del visto bueno del usuario):
+
+- La regla del `sync` del usuario es el mínimo correcto: hace falta solo cuando no se puede respetar el orden (hay que archivar B y A todavía no puede archivarse). Además, en un entorno crítico es el modelo quien escribe las specs normativas al sincronizar: otra razón para usarlo lo justo y revisar su diff.
+- **Medida concreta del acoplamiento entre eslabones:** si el siguiente solo añade (`ADDED`), son independientes y se archivan en cualquier orden; si modifica o renombra algo de un cambio sin archivar, dependen: orden o `sync`.
+- Mientras un cambio espera a producción, `openspec/specs/` va por detrás del desarrollo: el agente tiene que leer también los deltas de los cambios activos, y eso debe decirlo el `AGENTS.md` (el `CLAUDE.md` de `hiebra/platform` ya lo hace).
+- **Duda por confirmar:** qué caso tiene en mente el usuario para el `sync` (¿B sube a producción antes que A?), porque si los dos están en producción basta con archivar en orden.
