@@ -12,7 +12,7 @@
    - Artefactos en español, con los encabezados estructurales y `SHALL`/`MUST` en inglés. Cada eslabón: una intención que cabe en una frase; preferir deltas `ADDED` y dejar a propósito un eslabón que modifique (`MODIFIED`) algo de otro sin archivar, para enseñar la regla del orden y del `sync`.
    - Dejar **un eslabón sin hacer** para que el usuario lo haga en directo, y llevar **uno pequeño hasta aplicarlo**. Estados preparados por etapa (ramas o etiquetas), como en las demos del jueves (fuentes y script en el repositorio, sin repositorios git anidados).
    - Va en `hiebra/viernes`, en `curso-openspec/demos/` (actualizar `mapa.md`). `hiebra/platform` y `hiebra/jueves` no se tocan.
-   - **Propuesta ya enseñada al usuario (sesión nueva, 2026-12-03, noche) y pendiente de su visto bueno:** apartado final, «Cadena ajustada y "hola mundo"». No se ha escrito ningún artefacto.
+   - **Visto bueno del usuario (2026-12-03, noche): adelante con los cinco eslabones y el «hola mundo».** La cadena solo se especifica (el 4, `comprobar-migracion`, queda sin hacer para el directo y se guarda hecho como plan B); el «hola mundo» (`tipo-marginal`) se lleva hasta archivarlo. Detalle en los apartados «Cadena ajustada y "hola mundo"» y «Respuestas del usuario a la propuesta». **Solo escribe en la rama esta sesión** (la anterior subió notas sobre la wiki fuera de protocolo: están aparcadas).
 6. **Después:** guion de una página (hilo argumental y reparto de los dos bloques de 90 minutos) para el visto bueno del usuario → borrador HTML completo con notas del orador → repaso rápido → PDF y PPTX con las herramientas de `hiebra/jueves` (`curso-opencode/herramientas/`: `capturar.js`, `pptx-imagenes.js`, `todas.js`, `pdf.js`) → ensayo del usuario en el VDI antes de las 10:00.
 7. **Recorte propuesto** (apartado «Fecha y recorte»): el usuario no lo ha objetado, pero tampoco lo ha confirmado expresamente.
 8. **Respuestas del usuario (2026-12-03, ~20:20) y lo que sigue abierto:**
@@ -250,6 +250,8 @@ Dudas planteadas al usuario: si el «uno pequeño hasta aplicarlo» es el propio
 
 #### ¿Puede la wiki cubrir el hueco de la era anterior al SDD? (pregunta del usuario, 2026-12-03; opinión de Claude, pendiente de su respuesta)
 
+> **APARCADO (decisión del usuario, 2026-12-03, noche).** Este bloque lo escribió la sesión anterior fuera de protocolo. **No se actúa sobre él**: ni para el curso, ni para las demos, ni para el `config.yaml`. Se conserva solo como registro.
+
 - **Ingerir en bloque el código anterior: no.** Daría una paráfrasis del código hecha por el modelo, sin revisar, que envejece y aporta poco frente a OpenGrok, el goal determinista y un `explore` a demanda; con riesgo de falsa confianza. Además, `nvk/llm-wiki` no está diseñado para código.
 - **Para lo que no está en el código, sí:** el hueco real de esa era no es qué hace el código (eso lo dice el código), sino **por qué** (intenciones, reglas de negocio, historia, decisiones). Eso solo sale de documentos y de personas, que es para lo que está hecha una wiki así.
 - **Lo más prometedor: que la wiki recoja lo que cada `explore` descubre del legado**, cambio a cambio, igual que crecen las specs. `explore` no escribe nada y lo que averigua de una zona antigua se pierde con el chat: guardarlo evita volver a explorar lo mismo en cada sesión.
@@ -257,6 +259,8 @@ Dudas planteadas al usuario: si el «uno pequeño hasta aplicarlo» es el propio
 - Para el curso no cambia la decisión: mención residual. Frase posible: «lo que la exploración descubre del legado hay que guardarlo en algún sitio; una wiki es un candidato».
 
 #### La wiki como complemento de OpenSpec, según `hiebra/knowledge-base` (precisión del usuario y rectificación de Claude, 2026-12-03, noche)
+
+> **APARCADO (decisión del usuario, 2026-12-03, noche).** Este bloque lo escribió la sesión anterior fuera de protocolo. **No se actúa sobre él**: ni para el curso, ni para las demos, ni para el `config.yaml`. Se conserva solo como registro.
 
 El usuario precisa que no pensaba en la wiki para ingerir el legado, sino como **complemento de OpenSpec tal como se define (aún sin determinar del todo) en `hiebra/knowledge-base`**. Leído ese repositorio (solo consulta; `main` en `2e159b8` y la rama `alibaba/qwen3.8-27b/medium/oc2_4/op1_17/nl1_0` en `8942692`):
 
@@ -269,3 +273,9 @@ El usuario precisa que no pensaba en la wiki para ingerir el legado, sino como *
 - **Rectificación:** Claude dijo «sin demostrar que funcione con Qwen». No es cierto para el comportamiento del agente: la rama del stack OpenCode 2.4 (certificado con 2.4.1) + `alibaba/qwen3.8-27b` `medium` + OpenSpec 1.17.0 + `nvk/llm-wiki` 1.0.0 declara **17 escenarios por tres, 51 de 51 aprobados** el 2026-12-01 (15 por programa y 36 por un juez, `anthropic/claude-opus-5-5` `medium`), con 14 reglas en español en `.opencode/rules/integracion/`. La evidencia está en la rama `evidence`. Sigue sin demostrar: la calidad de la wiki a la escala del departamento (la de `knowledge-base` tiene 5 artículos de 18 rutas, ninguno revisado por una persona) y su uso sobre código anterior a OpenSpec.
 - **Opinión revisada de Claude:** así planteada sí convence, y más que como ingesta del legado, porque tapa tres huecos de OpenSpec ya anotados aquí: lo que `explore` averigua no se guarda en ningún sitio; el porqué queda enterrado en `archive/`; y no hay nada que obligue al modelo a decir «esto no lo sé». Reservas: (1) el certificado solo vale mientras lo que lee el agente siga idéntico byte a byte, así que **un `openspec-apply-change` tuneado o un `AGENTS.md` propio lo invalidan**; (2) los artículos los escribe un modelo y nadie los ha revisado; (3) con la política de archivar al subir a producción, la wiki va por detrás del código entre el apply y el archive (coherente con «solo lo estable», pero hay que saberlo); (4) `main` no está certificada y `certify-stacks` sigue en curso.
 - **Para el curso:** no cambia la decisión (mención residual, sin demo). Cambia la frase: «OpenSpec dice qué debe ser; una wiki compilada dice qué hay y por qué; manda la spec». Pendiente de que el usuario diga si quiere mencionar que hay una prueba de laboratorio con este mismo modelo.
+
+#### Visto bueno y configuración de la parada por tarea (usuario, 2026-12-03, noche)
+
+- **«Sí, adelante con los cinco eslabones y el hola mundo».**
+- **La parada tarea a tarea no es una skill tuneada: es el `openspec/config.yaml` del usuario**, que usa solo `schema: spec-driven` y `operations.apply.guidance` (cuatro entradas en inglés). Se guarda **tal cual** en `curso-openspec/demos/ADTR/openspec/config.yaml`. Cómo funciona: declara por adelantado la pausa de serie «User interrupts» tras cada tarea, así que es compatible con el flujo de serie; cada sesión de `apply` hace **una** tarea y se detiene; **una sesión nueva por tarea**, lanzando siempre `/openspec-apply-change <cambio>`; el único estado entre sesiones son las casillas de `tasks.md`. A propósito **no lleva `context` ni `rules`**, para que todo lo que no es `apply` reciba las mismas instrucciones que con un `config.yaml` vacío (por eso no se le añade la instrucción de idioma). Requiere las skills al día (`openspec update`).
+- **Sobre la wiki:** los dos bloques anteriores están aparcados y la línea de `hiebra/knowledge-base` en `CLAUDE.md` queda solo como «solo de consulta».

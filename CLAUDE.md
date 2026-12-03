@@ -21,7 +21,7 @@
 - **`hiebra/viernes` es el repositorio de trabajo**: todo lo que se produzca se guarda, se commitea y se sube aquí (rama de trabajo indicada en cada sesión).
 - **`hiebra/jueves` es solo de consulta**: el curso anterior (OpenCode 2.4.3), en la rama `claude/fervent-hamilton-73do8w`. Sirve de modelo de método, formato, herramientas, entorno y terminología. No se escribe en él.
 - **`hiebra/platform`**: solo lectura y solo si el usuario lo pide.
-- **`hiebra/knowledge-base`**: solo de consulta. Define la wiki (`nvk/llm-wiki`) como complemento de OpenSpec; la rama `alibaba/qwen3.8-27b/medium/oc2_4/op1_17/nl1_0` es el stack certificado con el modelo del departamento. No se escribe en él.
+- **`hiebra/knowledge-base`**: solo de consulta.
 
 ## OpenSpec
 
