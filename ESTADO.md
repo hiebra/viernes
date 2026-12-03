@@ -112,3 +112,13 @@ Comprobado por Claude en `nvk/llm-wiki` (clon de solo lectura, v1.0.0, último c
 
 Opinión de Claude (pendiente de respuesta): la separación en dos capas es coherente (specs: normativas y revisadas; wiki: descriptiva y compilada por la IA), pero (1) es una segunda herramienta nueva, sin probar con Qwen ni con código, en un curso que ya abarca demasiado; (2) una wiki del legado que nadie revisa es «vibe speccing» con otro nombre: debe presentarse como mapa, no como verdad; (3) la idea B duplica `openspec/specs`, que ya es el conocimiento consolidado (mejor enlazar que recompilar); (4) la frontera «código anterior a OpenSpec» no es estable, porque los cambios tocan archivos que ya existían; (5) para 3 millones de sentencias SQL, un inventario determinista hecho con un script encaja mejor con «los hechos, con código» del curso de OpenCode. Propuesta: contarlo como escalera (explorar antes de cada cambio → mapa en `AGENTS.md` y `context:` de `openspec/config.yaml` → inventario con script → wiki compilada como línea experimental).
 - **Decisión del usuario (2026-12-03): `nvk/llm-wiki` se cita, si se cita, de forma residual.** «Aún no estamos preparados para eso.» Como mucho, para cubrir el hueco de la era anterior al SDD (el código previo a OpenSpec). No es una recomendación del curso ni entra en las demos.
+
+#### Fecha y recorte (2026-12-03, tarde)
+
+- **El curso es mañana, viernes 4-12-2026, a las 10:00** (dicho por el usuario el jueves 3 hacia las 19:50, hora peninsular). Quedan unas 14 horas, con la noche en medio.
+- **Recorte propuesto por Claude, pendiente del visto bueno del usuario:**
+  - **Fuera:** la comparación de Qwen con un modelo de Anthropic y la prueba con repeticiones de repositorio especificado frente a sin especificar (no da tiempo a hacerlas con rigor); la skill propia del departamento para personalizar OpenSpec; ejemplos de React; el ZIP de prácticas (se puede mandar después).
+  - **Solo en diapositiva, sin demo:** `skip_specs` y la ceremonia proporcional, la escalera del legado (con `llm-wiki` de pasada), el `AGENTS.md` recomendado, la versión (1.17.0 frente a 2.x; skills y no comandos).
+  - **A fondo:** el porqué (vibe coding, modo plan como primer paso, chat hell, el chat efímero), los conceptos de OpenSpec, el ciclo paso a paso con las skills, la dimensión del cambio y el riesgo de vibe speccing.
+  - **Demos:** un solo ejemplo (el del usuario), con estados preparados por etapa. La prueba contra el chat hell que sí se puede enseñar en directo: **cerrar la sesión a mitad de un cambio y retomarlo en una sesión nueva sin perder nada**.
+- **Falta:** el ejemplo del usuario y saber qué tiene ya funcionando en el VDI (OpenSpec 1.17.0, perfil ampliado, `openspec-apply-change` tuneado).
