@@ -58,3 +58,4 @@
 
 1. Sobre «el modo plan es justo lo contrario del vibe coding»: él lo ve más como **«un primer paso hacia el camino correcto»**. Hay que argumentar a dónde no llega ese primer paso y por qué no es suficiente en un **entorno crítico con 3 millones de sentencias SQL**.
 2. Sobre «conocimiento y decisiones atrapados en la conversación»: **en una conversación que se va degradando más según la vas necesitando más (suena a relación tóxica)**.
+3. Sobre «puedes limpiar el contexto, abrir otra sesión y retomar con `/opsx:apply`»: **ese es el punto: no se escapa del chat, pero sí del *hell*, de su toxicidad. El chat cambia de rol y pasa a ser un artefacto efímero** (como una transacción sin consolidar de una base de datos, o la memoria local de un método en la pila de llamadas).
