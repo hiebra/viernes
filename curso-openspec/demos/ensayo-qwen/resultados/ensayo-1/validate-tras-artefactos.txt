@@ -1,0 +1,8 @@
+Change 'tipo-marginal' has issues
+⚠ [WARNING] tarifa-impuesto/spec.md: ADDED "Cálculo progresivo de la cuota" should contain SHALL or MUST (RFC 2119 best practice for English specs)
+⚠ [WARNING] tarifa-impuesto/spec.md: ADDED "Informe del tipo marginal" should contain SHALL or MUST (RFC 2119 best practice for English specs)
+⚠ [WARNING] tarifa-impuesto/spec.md: ADDED "Validación de la base" should contain SHALL or MUST (RFC 2119 best practice for English specs)
+Next steps:
+  - Ensure change has deltas in specs/: use headers ## ADDED/MODIFIED/REMOVED/RENAMED Requirements
+  - Each requirement MUST include at least one #### Scenario: block
+  - Debug parsed deltas: openspec show tipo-marginal --json --deltas-only
