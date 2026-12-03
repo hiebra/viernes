@@ -15,7 +15,16 @@
 - **Formato:** PPTX como entregable. Se empieza de cero, aprendiendo de `hiebra/jueves`. Sin plantilla ni marca que respetar.
 - **Sin prácticas de los asistentes:** será teórico, **pero tienen que ver algo** (demos del ponente).
 - **Ejemplo para las demos:** el usuario tiene uno en mente; pendiente de que lo cuente.
-- **El curso va más allá de OpenSpec** (dicho el 2026-12-03): pendiente de que el usuario concrete el enfoque (¿desarrollo guiado por especificaciones en general, con OpenSpec como herramienta?).
+- **El curso va más allá de OpenSpec** (dicho el 2026-12-03). **Tesis del usuario:** hablar del *vibe coding* (incluye el modo plan/chat de OpenCode) y del **SDD como vía de escape del «chat hell»** (término del usuario); el **repositorio como base de conocimiento** y el SDD como respuesta, con argumentos sólidos. Pidió crítica honesta.
+- **Crítica de Claude (2026-12-03), pendiente de respuesta del usuario:**
+  1. El modo plan no es *vibe coding* (que es aceptar código sin leerlo); es pensar antes de actuar. El problema no es el modo, es **dónde queda el plan**: en el chat (se pierde) o en archivos (versionados y revisables). Propuesta: «chat hell» = conocimiento y decisiones atrapados en la conversación; el SDD es el modo plan escrito en el repositorio y revisado.
+  2. OpenSpec se usa **desde el chat** (`/opsx:*`): no se escapa del chat, se escapa de que el chat sea el único sitio donde vive lo acordado. La documentación lo dice así (`faq.md`: «When the requirements live only in a chat thread, the AI fills gaps with guesses»; `explore.md`: «not throwaway chat»; `faq.md`: limpiar el contexto y retomar con `/opsx:apply`).
+  3. Riesgo de **«vibe speccing»**: specs que escribe la IA y nadie lee. El valor está en que la persona revise y decida sobre la spec (enlaza con «la IA entiende, la persona decide» de `jueves`).
+  4. Para convencer a jefes de proyecto, decir **cuándo no usarlo** (arreglos de una línea, exploración) y sus costes (sobrecarga, specs que se desfasan del código, riesgo de cascada; OpenSpec dice ser «iterative not waterfall»). Argumentar con mecanismos (límite de contexto, sesiones que empiezan de cero, revisión, trazabilidad), no con cifras sin fuente.
+  5. Distinguir capas del conocimiento en el repositorio: `AGENTS.md` y skills (cómo trabajamos, ya vistos en `jueves`), specs (qué hace el sistema), changes archivados (por qué cambió).
+  6. Con un modelo pequeño (`qwen3.8-27b`) el SDD puede ayudar más (tareas pequeñas y contexto explícito), pero hay que comprobarlo en una demo, no afirmarlo.
+  7. Los comandos `/opsx:*` están obsoletos en la 1.17.0: el curso debería apoyarse en conceptos y skills.
+  8. Este mismo curso se está haciendo con ese método (`CLAUDE.md`, `ESTADO.md`, sesiones que se retoman): posible ejemplo real.
 
 #### Heredado del curso de OpenCode (`hiebra/jueves`, ver su `ESTADO.md`)
 
