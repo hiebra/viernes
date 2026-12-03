@@ -12,6 +12,7 @@
    - Artefactos en español, con los encabezados estructurales y `SHALL`/`MUST` en inglés. Cada eslabón: una intención que cabe en una frase; preferir deltas `ADDED` y dejar a propósito un eslabón que modifique (`MODIFIED`) algo de otro sin archivar, para enseñar la regla del orden y del `sync`.
    - Dejar **un eslabón sin hacer** para que el usuario lo haga en directo, y llevar **uno pequeño hasta aplicarlo**. Estados preparados por etapa (ramas o etiquetas), como en las demos del jueves (fuentes y script en el repositorio, sin repositorios git anidados).
    - Va en `hiebra/viernes`, en `curso-openspec/demos/` (actualizar `mapa.md`). `hiebra/platform` y `hiebra/jueves` no se tocan.
+   - **Propuesta ya enseñada al usuario (sesión nueva, 2026-12-03, noche) y pendiente de su visto bueno:** apartado final, «Cadena ajustada y "hola mundo"». No se ha escrito ningún artefacto.
 6. **Después:** guion de una página (hilo argumental y reparto de los dos bloques de 90 minutos) para el visto bueno del usuario → borrador HTML completo con notas del orador → repaso rápido → PDF y PPTX con las herramientas de `hiebra/jueves` (`curso-opencode/herramientas/`: `capturar.js`, `pptx-imagenes.js`, `todas.js`, `pdf.js`) → ensayo del usuario en el VDI antes de las 10:00.
 7. **Recorte propuesto** (apartado «Fecha y recorte»): el usuario no lo ha objetado, pero tampoco lo ha confirmado expresamente.
 8. **Respuestas del usuario (2026-12-03, ~20:20) y lo que sigue abierto:**
@@ -218,6 +219,22 @@ Respuesta de Claude (pendiente del visto bueno del usuario):
 - **El punto débil es la exploración:** vive en el chat hasta que se captura, así que en un trabajo de calado el *chat hell* está justo antes del primer `proposal.md`. Esta sesión es el ejemplo: unas dos horas de exploración que se han salvado por cosechar a mano en el repositorio tras cada intercambio, no por `explore`. Recomendación para el departamento: en una exploración larga, capturar pronto y a menudo.
 - **Dónde puede vivir la cadena:** (a) un archivo propio en el repositorio, fuera de los artefactos de OpenSpec (lo que hace este `ESTADO.md`); (b) crear ya todos los eslabones con `new-change` y solo su `proposal.md` (los ve `openspec list`, pero envejecen); (c) el esquema `epic-driven` de la comunidad, como mucho de pasada.
 
+
+#### Cadena ajustada y «hola mundo» (propuesta de Claude, 2026-12-03, noche; pendiente del visto bueno del usuario)
+
+Comprobado en `hiebra/jueves` (`curso-opencode/demos/`): **la solución del jueves no deja la clase AduJava derivando en el servicio.** `/a2j/migra` solo crea el servicio en `TRIB-CALC` (interfaz, getter en la factoría, implementación y tests); `ADTR` no se toca. Es justo lo que falta para que el paso determinista dé la clase por MIGRADA (todos sus métodos públicos derivan), y es el candidato natural a eslabón `MODIFIED`.
+
+Cadena propuesta (en el `openspec/` de `ADTR`, donde viven las piezas de `.opencode/`), una frase por eslabón:
+
+1. `clasificar-clases`: clasificar sin IA cada clase pública de un repositorio AduJava como MIGRADA, MIGRABLE, REQUIERE CRITERIO o BLOQUEADA. `ADDED`.
+2. `ficha-de-clase`: dar la ficha de una clase (estado, API pública, métodos con lógica, dependencias, tests). `ADDED`.
+3. `migrar-clase`: crear el servicio JavaDit equivalente a una clase migrable (lo del jueves: `/a2j/migra`, `servicio-javadit`, `a2j/migrador`). `ADDED`.
+4. `comprobar-migracion`: comprobar una migración sin poder modificarla (`/a2j/comprueba`, `a2j/revisor`). `ADDED`. **Propuesto como el eslabón que el usuario hace en directo.**
+5. `derivar-clase-origen`: la migración termina dejando la clase AduJava derivando en el servicio. **`MODIFIED`** sobre el requisito del 3, sin archivar: sirve para enseñar el aviso de `validate`, la negativa de `archive` y la regla del orden y del `sync`.
+
+«Hola mundo» propuesto (flujo completo: `new-change` → `continue-change` → `apply-change` → `archive`): cambio `tipo-marginal` sobre `ADTR`, capacidad `tarifa-impuesto`. Un requisito (`TarifaImpuesto` informa del tipo marginal de una base), dos o tres escenarios (5.000 → 10 %; 10.000 → 10 %; 30.000,01 → 30 %), un método nuevo `tipoMarginal(BigDecimal)` y sus tests. No toca `calcularCuota`. Al archivar, la spec nace con solo ese requisito: sirve de entrada al tema del legado.
+
+Dudas planteadas al usuario: si el «uno pequeño hasta aplicarlo» es el propio «hola mundo» (la cadena solo se especifica); si hace falta añadir `hiebra/platform` para afinar el eslabón 1 (por ahora se usa el resumen de este archivo); dónde está el `openspec-apply-change` tuneado.
 
 #### ¿Puede la wiki cubrir el hueco de la era anterior al SDD? (pregunta del usuario, 2026-12-03; opinión de Claude, pendiente de su respuesta)
 
