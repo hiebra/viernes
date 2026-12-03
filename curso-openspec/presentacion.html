@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Que lo acordado con la IA no se pierda: escribir antes de programar, con OpenSpec 1.17.0</title>
+<title>Atar corto a la IA con OpenSpec: cómo poner orden en tu repositorio con SDD (Spec Driven Development)</title>
 <style>
 :root{
   --fondo:#f7f6f2; --tinta:#1d1d1f; --suave:#5b5b63; --linea:#dcdad3; --code:#24242a; --codetinta:#ecebe6;
@@ -98,13 +98,13 @@ pre.envuelve{white-space:pre-wrap}
 <!-- ===================== BLOQUE 1 ===================== -->
 
 <section class="portada" data-titulo="Portada">
-  <div class="etiqueta">Curso · 4 de diciembre de 2026 · 10:00 – 13:30</div>
-  <h1>Que lo acordado con la IA no se pierda</h1>
-  <p class="sub">Escribir antes de programar, con OpenSpec 1.17.0</p>
+  <div class="etiqueta">Curso · OpenSpec 1.17.0 · 4 de diciembre de 2026 · 10:00 – 13:30</div>
+  <h1 style="max-width:none;white-space:nowrap">Atar corto a la IA con OpenSpec</h1>
+  <p class="sub">Cómo poner orden en tu repositorio con SDD (Spec Driven Development)</p>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:00 – 10:01 · 1 min</b></p>
     <p>Bienvenida. Mismo formato que ayer: yo enseño en directo y vosotros preguntáis por el chat de Zoom. Hay tres demos y una pausa de 11:30 a 12:00.</p>
-    <p>La idea del curso cabe en el título: lo que acuerdas con la IA en una conversación se pierde, y hoy vemos cómo evitarlo.</p>
+    <p>SDD, «spec driven development», es en español desarrollo guiado por especificaciones. Una especificación es un texto que dice qué debe hacer el código generado por el agente. Hoy vemos cómo trabajar así con la IA, con una herramienta que se llama OpenSpec.</p>
   </aside>
 </section>
 
@@ -975,7 +975,7 @@ openspec archive vaciar-clase-origen -y</code></pre>
   s.forEach((el,i)=>{
     if(!el.classList.contains('seccion')&&!el.classList.contains('pausa')){
       const p=document.createElement('div');p.className='pie';
-      p.innerHTML='<span>OpenSpec 1.17.0 · Escribir antes de programar</span><span>'+(i+1)+' / '+s.length+'</span>';el.appendChild(p);
+      p.innerHTML='<span>OpenSpec 1.17.0</span><span>'+(i+1)+' / '+s.length+'</span>';el.appendChild(p);
     }
   });
   let i=Math.max(0,Math.min(s.length-1,(parseInt(location.hash.slice(1))||1)-1));
