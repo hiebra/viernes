@@ -502,7 +502,7 @@ el tipo del tramo en el que cae. [...]
   <ol>
     <li>Conversación nueva en <code>ADTR</code>. Crear el cambio:</li>
   </ol>
-  <pre class="peq envuelve"><code>@openspec-new-change tipo-marginal. Quiero que TarifaImpuesto informe del tipo marginal de una base: el tipo del tramo en el que cae (0,10 hasta 10.000; 0,20 hasta 30.000; 0,30 por encima; cada límite pertenece al tramo inferior). No debe cambiar calcularCuota. Especifica solo lo nuevo. Los artefactos, en español, con SHALL y MUST en inglés.</code></pre>
+  <pre class="peq envuelve"><code>@openspec-new-change tipo-marginal. Quiero que TarifaImpuesto informe del tipo marginal de una base: el tipo del tramo en el que cae (0,10 hasta 10.000; 0,20 hasta 30.000; 0,30 por encima; cada límite pertenece al tramo inferior). No debe cambiar calcularCuota. Especifica solo lo nuevo. Los artefactos, en español, con los títulos de las secciones y SHALL y MUST en inglés.</code></pre>
   <ol start="2" style="margin-top:12px">
     <li>Un archivo cada vez, cuatro veces. <b>Leer cada uno antes de pedir el siguiente:</b></li>
   </ol>
@@ -532,6 +532,7 @@ el tipo del tramo en el que cae. [...]
     <p class="tiempo"><b>⏱ 11:00 – 11:25 · sigue la demo</b></p>
     <p>Deja esta diapositiva a la vista mientras lees cada archivo en el VDI. Lee de verdad, en voz alta, al menos la propuesta y la spec.</p>
     <p>Si algo no te convence, corrígelo en directo: edita el archivo a mano o díselo a la IA. Es buena ocasión para enseñar que devolver un borrador es barato.</p>
+    <p><b>Si salen más de tres tareas</b> (en el ensayo salieron cinco), pídele que las junte: la frase está en la chuleta. Cada tarea es después una conversación de <code>apply</code>.</p>
     <p>Al terminar, enseña la carpeta <code>openspec/changes/tipo-marginal/</code> con sus cuatro archivos y cierra OpenCode delante de todos.</p>
   </aside>
 </section>
@@ -595,7 +596,7 @@ src/…/TarifaImpuestoTest.java         <span class="c">los tests nuevos</span><
   <aside class="notas">
     <p class="tiempo"><b>⏱ 12:00 – 12:20 · sigue la demo</b></p>
     <p>Enseña <code>git status</code> y abre la spec nueva. Abre también la carpeta archivada: ahí están la propuesta, el diseño y las tareas.</p>
-    <p><b>Di:</b> «Fijaos: la spec tiene un requisito y la clase hace más cosas. Eso es el código antiguo; el detalle está en el apéndice.»</p>
+    <p><b>Di:</b> «Fijaos: la spec solo habla de lo nuevo y la clase hace más cosas. Eso es el código antiguo; el detalle está en el apéndice.»</p>
     <p>Remata con la idea del curso: la conversación era un borrador. Lo que vale está en el repositorio.</p>
   </aside>
 </section>
@@ -789,7 +790,7 @@ src/…/TarifaImpuestoTest.java         <span class="c">los tests nuevos</span><
   <ol>
     <li>Conversación nueva. Crear el cambio y pedir sus archivos, uno a uno:</li>
   </ol>
-  <pre class="peq envuelve"><code>@openspec-new-change comprobar-migracion. Quiero un comando, /a2j/comprueba, que compruebe una migración ya hecha sin poder modificar nada: que el componente compila, que pasan sus tests y que la API pública no ha cambiado. Especifica solo lo nuevo. Los artefactos, en español, con SHALL y MUST en inglés.</code></pre>
+  <pre class="peq envuelve"><code>@openspec-new-change comprobar-migracion. Quiero un comando, /a2j/comprueba, que compruebe una migración ya hecha sin poder modificar nada: que el componente compila, que pasan sus tests y que la API pública no ha cambiado. Especifica solo lo nuevo. Los artefactos, en español, con los títulos de las secciones y SHALL y MUST en inglés.</code></pre>
   <pre class="peq" style="margin-top:10px"><code>@openspec-continue-change comprobar-migracion</code></pre>
   <ol start="2" style="margin-top:12px">
     <li>Después, el quinto cambio, que modifica algo del tercero:</li>
@@ -880,7 +881,7 @@ openspec archive vaciar-clase-origen -y</code></pre>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 13:15 – 13:18 · 3 min</b></p>
     <p>Lo dice la guía de proyectos existentes de OpenSpec: no documentas todo tu código para empezar; escribes specs solo de lo que vas a cambiar.</p>
-    <p>Recuerda la demo 2: la spec de <code>tarifa-impuesto</code> tiene un requisito y la clase hace más cosas. Eso es normal y es correcto.</p>
+    <p>Recuerda la demo 2: la spec de <code>tarifa-impuesto</code> solo habla de lo nuevo y la clase hace más cosas. Eso es normal y es correcto.</p>
     <p>Con tres millones de sentencias SQL, las specs cubrirán una parte pequeña durante mucho tiempo. Hay que decirlo sin adornos.</p>
   </aside>
 </section>

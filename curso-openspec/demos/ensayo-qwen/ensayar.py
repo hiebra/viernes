@@ -28,10 +28,12 @@ PRECIO_ENTRADA, PRECIO_CACHE, PRECIO_SALIDA = 0.5, 0.1, 3.0   # USD por millón 
 
 # Encargo corregido tras ensayo-1: el nombre va delante, se pide solo lo nuevo y el idioma
 # se dice sin verbo («escribe los artefactos» empujaba al modelo a escribirlos todos ya).
+# Tras ensayo-2: los títulos de las secciones, en inglés (si los traduce, archive avisa).
 ENCARGO = ("@openspec-new-change tipo-marginal. Quiero que TarifaImpuesto informe del tipo marginal de una base: "
            "el tipo del tramo en el que cae (0,10 hasta 10.000; 0,20 hasta 30.000; 0,30 por encima; "
            "cada límite pertenece al tramo inferior). No debe cambiar calcularCuota. "
-           "Especifica solo lo nuevo. Los artefactos, en español, con SHALL y MUST en inglés.")
+           "Especifica solo lo nuevo. Los artefactos, en español, con los títulos de las secciones "
+           "y SHALL y MUST en inglés.")
 
 PROVEEDOR = {
     "$schema": "https://opencode.ai/config.json",

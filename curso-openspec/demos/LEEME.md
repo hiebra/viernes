@@ -107,7 +107,7 @@ OpenCode abierto en `ADTR`. Las skills se cargan nombrándolas con `@` en el pro
 1. Sesión nueva. Crear el cambio:
 
    ```text
-   @openspec-new-change tipo-marginal. Quiero que TarifaImpuesto informe del tipo marginal de una base: el tipo del tramo en el que cae (0,10 hasta 10.000; 0,20 hasta 30.000; 0,30 por encima; cada límite pertenece al tramo inferior). No debe cambiar calcularCuota. Especifica solo lo nuevo. Los artefactos, en español, con SHALL y MUST en inglés.
+   @openspec-new-change tipo-marginal. Quiero que TarifaImpuesto informe del tipo marginal de una base: el tipo del tramo en el que cae (0,10 hasta 10.000; 0,20 hasta 30.000; 0,30 por encima; cada límite pertenece al tramo inferior). No debe cambiar calcularCuota. Especifica solo lo nuevo. Los artefactos, en español, con los títulos de las secciones y SHALL y MUST en inglés.
    ```
 
 2. Un artefacto por invocación, cuatro veces (proposal, specs, design y tasks), leyendo cada uno antes de pedir el siguiente:
@@ -140,7 +140,7 @@ OpenCode abierto en `ADTR`. Las skills se cargan nombrándolas con `@` en el pro
    openspec archive tipo-marginal -y
    ```
 
-   > Di: «Fijaos: la spec tiene un requisito y la clase hace más cosas. Eso es el código antiguo; el detalle está en el apéndice.»
+   > Di: «Fijaos: la spec solo habla de lo nuevo y la clase hace más cosas. Eso es el código antiguo; el detalle está en el apéndice.»
 
 **Plan B:** si un paso se atasca, se copia la etapa que lo da por hecho y se sigue desde ahí. Por ejemplo, para tener ya los cuatro artefactos:
 
