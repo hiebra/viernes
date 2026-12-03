@@ -1,0 +1,65 @@
+{
+  "validate": {
+    "codigo": 1,
+    "salida": [
+      "Change 'tipo-marginal' has issues",
+      "⚠ [WARNING] tarifa-impuesto/spec.md: ADDED \"Cálculo progresivo de la cuota\" should contain SHALL or MUST (RFC 2119 best practice for English specs)",
+      "⚠ [WARNING] tarifa-impuesto/spec.md: ADDED \"Informe del tipo marginal\" should contain SHALL or MUST (RFC 2119 best practice for English specs)",
+      "⚠ [WARNING] tarifa-impuesto/spec.md: ADDED \"Validación de la base\" should contain SHALL or MUST (RFC 2119 best practice for English specs)",
+      "Next steps:",
+      "  - Ensure change has deltas in specs/: use headers ## ADDED/MODIFIED/REMOVED/RENAMED Requirements",
+      "  - Each requirement MUST include at least one #### Scenario: block",
+      "  - Debug parsed deltas: openspec show tipo-marginal --json --deltas-only"
+    ]
+  },
+  "mvn-test": {
+    "codigo": 0,
+    "salida": [
+      "[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in es.aeat.dit.adu.adtr.TarifaImpuestoTest",
+      "[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0",
+      "[INFO] BUILD SUCCESS"
+    ]
+  },
+  "archive": {
+    "codigo": 0,
+    "salida": [
+      "",
+      "Proposal warnings in proposal.md (non-blocking):",
+      "  ⚠ Change must have a Why section. Missing required sections. Expected headers: \"## Why\" and \"## What Changes\". Ensure deltas are documented in specs/ using delta headers.",
+      "Task status: ✓ Complete",
+      "",
+      "Specs to update:",
+      "  tarifa-impuesto: create",
+      "Applying changes to openspec/specs/tarifa-impuesto/spec.md:",
+      "  + 3 added",
+      "Totals: + 3, ~ 0, - 0, → 0",
+      "Specs updated successfully.",
+      "Change 'tipo-marginal' archived as '2026-12-03-tipo-marginal'."
+    ]
+  },
+  "validate-all": {
+    "codigo": 1,
+    "salida": [
+      "✓ change/clasificar-clases",
+      "✓ change/ficha-de-clase",
+      "✓ change/migrar-clase",
+      "✓ change/vaciar-clase-origen",
+      "Totals: 4 passed, 1 failed (5 items)",
+      "Details: openspec validate tarifa-impuesto --type spec",
+      "✗ spec/tarifa-impuesto",
+      "  ⚠ [WARNING] requirements[0]: Requirement \"Cálculo progresivo de la cuota\" should contain SHALL or MUST (RFC 2119 best practice for English specs)",
+      "  ⚠ [WARNING] requirements[1]: Requirement \"Informe del tipo marginal\" should contain SHALL or MUST (RFC 2119 best practice for English specs)",
+      "  ⚠ [WARNING] requirements[2]: Requirement \"Validación de la base\" should contain SHALL or MUST (RFC 2119 best practice for English specs)",
+      "  ℹ [INFO] a2j-migracion/spec.md: Archive would refuse this delta: a2j-migracion: target spec does not exist; only ADDED requirements are allowed for new specs. MODIFIED and RENAMED operations require an existing spec."
+    ]
+  },
+  "git-status": {
+    "codigo": 0,
+    "salida": [
+      " M ADTR/src/main/java/es/aeat/dit/adu/adtr/TarifaImpuesto.java",
+      " M ADTR/src/test/java/es/aeat/dit/adu/adtr/TarifaImpuestoTest.java",
+      "?? openspec/changes/archive/2026-12-03-tipo-marginal/",
+      "?? openspec/specs/tarifa-impuesto/"
+    ]
+  }
+}
