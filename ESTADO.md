@@ -289,3 +289,9 @@ El usuario precisa que no pensaba en la wiki para ingerir el legado, sino como *
 - **Datos para la preparación del VDI:** `openspec config set profile custom`, `openspec config set delivery skills` y `openspec config set workflows '<lista JSON>'` funcionan sin asistente (probado en Linux), pero `workflows` exige una lista JSON y las comillas son delicadas en PowerShell: en el `LEEME.md` se recomienda el asistente `openspec config profile`. `openspec init` sobre un proyecto ya iniciado conserva su `config.yaml`. Según las fuentes de OpenCode 2.4.3 de `hiebra/jueves` (`skills.md`), una skill se carga a mano nombrándola como `@id-de-la-skill`; el comentario del `config.yaml` del usuario dice `/openspec-apply-change <change>`: **por confirmar con el usuario cuál usa**.
 - **Sin comprobar:** los comandos de PowerShell del `LEEME.md` (aquí no hay PowerShell) y el comportamiento de `qwen3.8-27b` en cada paso. Se puede ensayar aquí con OpenCode 2.4.3 y Qwen por DashScope, como en el curso del jueves, pero tiene coste y **no se ha pedido permiso para gastar en este curso**.
 - **Faltan:** las chuletas por demo con sus horas (dependen del guion).
+
+#### Respuestas del usuario tras la entrega de la cadena (2026-12-03, noche)
+
+- **Cómo carga las skills:** en OpenCode (VDI), con `@` (`@openspec-apply-change`); en Claude Code, con `/`. El `LEEME.md` de las demos ya usa `@`.
+- **Gasto autorizado para ensayar aquí con OpenCode 2.4.3 y Qwen por DashScope, avisando cada dos dólares.** El coste se lleva en `curso-openspec/demos/ensayo-qwen/coste.md`.
+- **Visto bueno para pasar al guion de una página** (hilo argumental y reparto de los dos bloques de 90 minutos), que se le enseña antes de hacer diapositivas.
