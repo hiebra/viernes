@@ -1,6 +1,6 @@
 # Guion del curso de OpenSpec
 
-Viernes 4-12-2026, de 10:00 a 13:30, con pausa de 11:30 a 12:00. **Propuesta pendiente del visto bueno del usuario.** Las horas de las demos se ajustan con el ensayo.
+Viernes 4-12-2026, de 10:00 a 13:30, con pausa de 11:30 a 12:00. **Con el visto bueno del usuario (2026-12-03, noche).** Las horas de las demos se ajustan con el ensayo. Los puntos 2, 3 y 4 de «Por decidir» siguen sin respuesta expresa.
 
 ## La idea, en una frase
 
