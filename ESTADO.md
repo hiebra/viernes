@@ -61,6 +61,7 @@
 3. Sobre «puedes limpiar el contexto, abrir otra sesión y retomar con `/opsx:apply`»: **ese es el punto: no se escapa del chat, pero sí del *hell*, de su toxicidad. El chat cambia de rol y pasa a ser un artefacto efímero** (como una transacción sin consolidar de una base de datos, o la memoria local de un método en la pila de llamadas).
 4. Sobre «con un modelo pequeño como `qwen3.8-27b`, el SDD probablemente ayude más»: **que se vea en la demo va a ser mucho pedir, pero parece indiscutible que es más necesario**. Quizá haga falta **alguna fuente o alguna prueba hecha con ese modelo y con uno de Anthropic, para comparar**.
 5. Sobre «apoyaría el curso en los conceptos y en las skills, no en los comandos»: **sin duda, y será mejor marcar los tiempos invocándolas explícitamente**. La mejor lucha contra el *chat hell* es usar **`openspec-new-change`, `openspec-continue-change` y un `openspec-apply-change` tuneado para que se pare en cada tarea** (el usuario lo tiene funcionando).
+6. Sobre «`AGENTS.md` y las skills dicen cómo trabajamos»: **quizá recomendemos un `AGENTS.md` específico para los repositorios que usen OpenSpec**, que es opcional.
 
 #### Temas que el curso debe responder (anotados aparte por el usuario)
 
