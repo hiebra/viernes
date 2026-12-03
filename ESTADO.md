@@ -64,6 +64,7 @@
 6. Sobre «`AGENTS.md` y las skills dicen cómo trabajamos»: **quizá recomendemos un `AGENTS.md` específico para los repositorios que usen OpenSpec**, que es opcional.
 7. Sobre «`AGENTS.md` y las skills dicen cómo trabajamos»: **hay que valorar la posibilidad de usar una skill que favorezca el paso a paso**: `new-change`, `continue-change`, `apply-change` (tarea a tarea).
 8. Sobre las dos citas de la documentación («When the requirements live only in a chat thread, the AI fills gaps with guesses», `faq.md`; la exploración como base de la propuesta, «not throwaway chat», `explore.md`): **esto hay que recogerlo en la presentación**.
+9. Sobre «el riesgo de *vibe speccing*» (specs que escribe la IA y nadie lee): **esto también hay que recogerlo en la presentación**.
 
 #### Temas que el curso debe responder (anotados aparte por el usuario)
 
