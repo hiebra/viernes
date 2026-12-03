@@ -63,6 +63,7 @@
 5. Sobre «apoyaría el curso en los conceptos y en las skills, no en los comandos»: **sin duda, y será mejor marcar los tiempos invocándolas explícitamente**. La mejor lucha contra el *chat hell* es usar **`openspec-new-change`, `openspec-continue-change` y un `openspec-apply-change` tuneado para que se pare en cada tarea** (el usuario lo tiene funcionando).
 6. Sobre «`AGENTS.md` y las skills dicen cómo trabajamos»: **quizá recomendemos un `AGENTS.md` específico para los repositorios que usen OpenSpec**, que es opcional.
 7. Sobre «`AGENTS.md` y las skills dicen cómo trabajamos»: **hay que valorar la posibilidad de usar una skill que favorezca el paso a paso**: `new-change`, `continue-change`, `apply-change` (tarea a tarea).
+8. Sobre las dos citas de la documentación («When the requirements live only in a chat thread, the AI fills gaps with guesses», `faq.md`; la exploración como base de la propuesta, «not throwaway chat», `explore.md`): **esto hay que recogerlo en la presentación**.
 
 #### Temas que el curso debe responder (anotados aparte por el usuario)
 
