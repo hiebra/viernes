@@ -57,3 +57,4 @@
 #### Anotaciones del usuario a la crítica (2026-12-03; se revisan todas juntas cuando avise de que ha terminado)
 
 1. Sobre «el modo plan es justo lo contrario del vibe coding»: él lo ve más como **«un primer paso hacia el camino correcto»**. Hay que argumentar a dónde no llega ese primer paso y por qué no es suficiente en un **entorno crítico con 3 millones de sentencias SQL**.
+2. Sobre «conocimiento y decisiones atrapados en la conversación»: **en una conversación que se va degradando más según la vas necesitando más (suena a relación tóxica)**.
