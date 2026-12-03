@@ -206,60 +206,114 @@ pre.envuelve{white-space:pre-wrap}
   </aside>
 </section>
 
-<section data-b="prob" data-titulo="Dos cosas que hay que saber de la IA">
-  <div class="etiqueta">Por qué pasa</div>
-  <h2>Dos cosas que hay que saber de la IA</h2>
-  <div class="cols">
-    <div class="tarjeta">
-      <h3>1 · No recuerda de un día para otro</h3>
-      <p>Cada conversación nueva empieza <b>de cero</b>. Lo que hablasteis ayer, para ella no ha existido.</p>
-    </div>
-    <div class="tarjeta">
-      <h3>2 · Su mesa de trabajo es pequeña</h3>
-      <p>Solo puede tener delante una cantidad limitada de texto. A eso se le llama <b>contexto</b>.</p>
-    </div>
-  </div>
-  <div class="clave"><b>Contexto:</b> lo que la IA tiene delante en este momento: tu conversación, los archivos que ha leído y sus instrucciones. Es limitado y se vacía al cerrar la conversación.</div>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 10:18 – 10:22 · 4 min</b></p>
-    <p>Es la palabra más importante de hoy, así que con calma. Pensad en una mesa: caben unos cuantos papeles. Cada mensaje, cada archivo que la IA lee y cada resultado de un comando es un papel más en la mesa.</p>
-    <p>La IA no tiene memoria aparte de esa mesa. Si algo no está en la mesa, no lo sabe. Y al cerrar la conversación, la mesa se limpia.</p>
-  </aside>
-</section>
-
-<section data-b="prob" data-titulo="La conversación se estropea">
-  <div class="etiqueta">Por qué pasa</div>
-  <h2>La conversación se estropea cuanto más la necesitas</h2>
-  <div class="flujo">
-    <div class="paso"><b>Al empezar</b>La mesa está casi vacía. La IA tiene presente todo lo que le has dicho.</div>
-    <div class="flecha">→</div>
-    <div class="paso"><b>A media tarea</b>La mesa se llena. Para hacer sitio, lo antiguo se <strong>resume</strong>, y en el resumen se pierden detalles.</div>
-    <div class="flecha">→</div>
-    <div class="paso"><b>Cuando más falta hace</b>Olvida lo que acordasteis al principio, repite errores ya corregidos y se contradice.</div>
-  </div>
-  <div class="aviso">Cuanto más larga y más difícil es la tarea, peor responde. Y no puedes cerrar la conversación, porque todo lo acordado está ahí dentro.</div>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 10:22 – 10:26 · 4 min</b></p>
-    <p>Esto lo habéis vivido: llevas dos horas con la IA, va todo bien, y de repente vuelve a hacer algo que le dijiste que no hiciera. No se ha vuelto tonta: lo que le dijiste ya no está en su mesa, o está resumido en una línea.</p>
-    <p>OpenCode resume solo las conversaciones largas cuando se llenan (lo llama compactar). Es necesario, pero un resumen siempre pierde algo.</p>
-    <p>Yo lo llamo «el infierno del chat»: estás atrapado en una conversación que funciona cada vez peor y de la que no puedes salir sin perderlo todo.</p>
-  </aside>
-</section>
-
-<section data-b="prob" data-titulo="Aquí no nos lo podemos permitir">
-  <div class="etiqueta">El problema, en nuestra casa</div>
-  <h2>Aquí no nos lo podemos permitir</h2>
+<section data-b="prob" data-titulo="Para los que nunca han hecho planes">
+  <div class="etiqueta">El problema</div>
+  <h2>Para los que nunca han hecho planes</h2>
   <ul>
-    <li>Tenemos sistemas críticos y <b>tres millones de sentencias SQL</b> en producción.</li>
-    <li>Lo que se acuerda tiene que poder <b>revisarlo otra persona</b>.</li>
-    <li>Tiene que poder <b>encontrarse</b> dentro de seis meses.</li>
-    <li>Y no puede depender de que una conversación siga abierta.</li>
+    <li>Muchos equipos no documentan, <b>y funciona</b>.</li>
+    <li>El código es la documentación, porque detrás hay <b>alguien que sabe por qué</b> está así.</li>
+    <li>Cuando esa persona se va, otros dedican tiempo a <b>hacerse con</b> ese código.</li>
   </ul>
-  <div class="clave">Necesitamos que lo acordado esté en un sitio que no se olvide, que se pueda revisar y que tenga historial. <b>Ya tenemos ese sitio: el repositorio.</b></div>
+  <div class="clave">El coste es alto, pero se puede: una persona no inventa. Siempre hay una intención detrás, y otro profesional bien preparado <b>la adivina casi siempre</b>.</div>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 10:26 – 10:30 · 4 min</b></p>
-    <p>En un proyecto personal, perder un acuerdo con la IA es una molestia. Aquí es un riesgo: un cambio en producción que nadie sabe explicar.</p>
-    <p>La buena noticia es que no hay que inventar nada. El repositorio ya guarda, ya tiene historial y ya se revisa. Solo hay que meter en él algo más que el código.</p>
+    <p class="tiempo"><b>⏱ 10:18 – 10:21 · 3 min (provisional)</b></p>
+    <p>No es una crítica a nadie. Es como trabaja la mayoría, y le funciona.</p>
+    <p>Lo importante es el último punto: cuando heredamos código de una persona, con tiempo y oficio somos capaces de reconstruir qué quería hacer.</p>
+  </aside>
+</section>
+
+<section data-b="prob" data-titulo="Con la IA, ya da menos miedo">
+  <div class="etiqueta">El problema</div>
+  <h2>Con la IA, ya da menos miedo</h2>
+  <ul>
+    <li>La IA te ayuda a <b>adivinar qué quería hacer</b> la persona que escribió un código.</li>
+    <li>Hacerse con un código ajeno cuesta menos que antes.</li>
+    <li>Parece que ya importa menos <b>de quién sea el código</b>.</li>
+  </ul>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ 10:25 – 10:27 · 2 min (provisional)</b></p>
+    <p>Y es verdad. Esto hay que concederlo: con código escrito por personas, la IA ayuda mucho a entenderlo.</p>
+    <p>Dejad que la sala piense «entonces, ¿para qué documentar?». La siguiente diapositiva le da la vuelta.</p>
+  </aside>
+</section>
+
+<section data-b="prob" data-titulo="¿Quién decidió esas líneas?">
+  <div class="etiqueta">El problema</div>
+  <h2>¿Quién decidió esas líneas?</h2>
+  <div class="flujo">
+    <div class="paso"><b>Pides algo</b>Le explicas a la IA lo que quieres.</div>
+    <div class="flecha">→</div>
+    <div class="paso"><b>300 líneas</b>Las escribe la IA.</div>
+    <div class="flecha">→</div>
+    <div class="paso"><b>Lees 40</b>Las que te parecen importantes.</div>
+    <div class="flecha">→</div>
+    <div class="paso"><b>Validas 5</b>Las demás, las das por buenas porque funciona.</div>
+  </div>
+  <div class="aviso" style="font-size:26px"><b>¿Y las otras 295? No las decidió nadie.</b> Ni siquiera tú, que firmas el cambio.</div>
+  <p class="suave" style="margin-top:18px">Puede pasar, y es más que probable que pase.</p>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ 10:27 – 10:30 · 3 min (provisional)</b></p>
+    <p>Los números son de ejemplo, pero que cada uno piense en su último cambio hecho con la IA: ¿cuántas líneas leyó de verdad?</p>
+    <p>No es pereza: si la IA escribe más deprisa de lo que leemos, es lo normal.</p>
+  </aside>
+</section>
+
+<section data-b="prob" data-titulo="Código de alguien y código de algo">
+  <div class="etiqueta">El problema</div>
+  <h2>Código de alguien y código de algo</h2>
+  <table>
+    <tr><th style="width:50%">Código de alguien</th><th>Código de algo</th></tr>
+    <tr><td>Detrás siempre hay una intención.</td><td>Puede no haber ninguna: muchas líneas son solo <b>lo más probable</b>.</td></tr>
+    <tr><td>Otra persona, o una IA, puede adivinarla.</td><td><b>No la adivina ni una persona ni una IA</b>, porque no la hay.</td></tr>
+    <tr><td></td><td>Aun así, parece igual de pensado.</td></tr>
+  </table>
+  <div class="clave" style="font-size:26px">Lo que importa no es de quién es el código, sino <b>si es de alguien</b>.</div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ 10:30 – 10:34 · 4 min (provisional)</b></p>
+    <p>Esta es la idea más importante de la mañana. Despacio.</p>
+    <p>La IA no escribe pensando en vuestro negocio: pone lo que suele ponerse en miles de proyectos parecidos. Por eso hay líneas detrás de las que no hay ningún porqué.</p>
+    <p>Y la trampa es que no se nota: esas líneas parecen tan pensadas como las demás. Si se le pregunta a la IA por qué están, dará un motivo convincente, aunque no lo haya.</p>
+  </aside>
+</section>
+
+<section data-b="prob" data-titulo="Ejercicio: ¿qué líneas decidió alguien?">
+  <div class="pordecidir">Por decidir</div>
+  <div class="etiqueta">El problema · ejercicio</div>
+  <h2>¿Qué líneas decidió alguien?</h2>
+  <pre class="peq"><span class="f">Escrito por la IA. Contestad en el chat con los números de línea.</span><code><span class="c"> 1</span> <span class="k">public</span> BigDecimal calcularCuota(BigDecimal base, BigDecimal tipo) {
+<span class="c"> 2</span>     <span class="k">if</span> (base == <span class="k">null</span> || tipo == <span class="k">null</span>) {
+<span class="c"> 3</span>         <span class="k">return</span> BigDecimal.ZERO;
+<span class="c"> 4</span>     }
+<span class="c"> 5</span>     <span class="k">if</span> (base.signum() &lt; <span class="v">0</span>) {
+<span class="c"> 6</span>         <span class="k">throw new</span> IllegalArgumentException(<span class="s">"Base negativa"</span>);
+<span class="c"> 7</span>     }
+<span class="c"> 8</span>     <span class="k">if</span> (tipo.compareTo(<span class="k">new</span> BigDecimal(<span class="s">"100"</span>)) &gt; <span class="v">0</span>) {
+<span class="c"> 9</span>         tipo = <span class="k">new</span> BigDecimal(<span class="s">"100"</span>);
+<span class="c">10</span>     }
+<span class="c">11</span>     BigDecimal cuota = base.multiply(tipo)
+<span class="c">12</span>             .divide(<span class="k">new</span> BigDecimal(<span class="s">"100"</span>), <span class="v">4</span>, RoundingMode.HALF_UP);
+<span class="c">13</span>     <span class="k">return</span> cuota.setScale(<span class="v">2</span>, RoundingMode.HALF_UP);
+<span class="c">14</span> }</code></pre>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ 10:34 – 10:38 · 4 min (provisional)</b></p>
+    <p>Pedid que contesten en el chat de Zoom. Luego preguntad: ¿devolver cero si falta un dato es una norma del negocio o un relleno? ¿Y limitar el tipo a 100? ¿Y redondear a dos decimales?</p>
+    <p>Nadie puede saberlo mirando el código. Ni nosotros, ni otra IA. Esa es la prueba.</p>
+  </aside>
+</section>
+
+<section data-b="prob" data-titulo="Lo que de verdad ha cambiado">
+  <div class="etiqueta">El problema</div>
+  <h2>Lo que de verdad ha cambiado</h2>
+  <div class="cols">
+    <div class="tarjeta"><h3>Antes</h3><p>El autor se iba <b>de vez en cuando</b>. Con esfuerzo, se recuperaba el porqué.</p></div>
+    <div class="tarjeta"><h3>Ahora</h3><p>El autor se va <b>en cada cambio, el mismo día</b>. Y después no hay nada que adivinar.</p></div>
+  </div>
+  <div class="aviso">La intención que sí hubo, la tuya, se quedó en la conversación con la IA.</div>
+  <div class="clave" style="font-size:26px"><b>Lo que no se escribe cuando se decide, se pierde para siempre.</b></div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ 10:38 – 10:42 · 4 min (provisional)</b></p>
+    <p>Enlazad con la diapositiva del plan: lo poco que sí se decidió vive en una conversación, y las conversaciones se pierden.</p>
+    <p>Frase para cerrar: no os pido que documentéis lo que nunca documentasteis; os digo que lo que os permitía no documentar ya no está.</p>
   </aside>
 </section>
 
