@@ -1,0 +1,91 @@
+diff --git a/ADTR/src/main/java/es/aeat/dit/adu/adtr/TarifaImpuesto.java b/ADTR/src/main/java/es/aeat/dit/adu/adtr/TarifaImpuesto.java
+index f42a3e8..aadca1e 100644
+--- a/ADTR/src/main/java/es/aeat/dit/adu/adtr/TarifaImpuesto.java
++++ b/ADTR/src/main/java/es/aeat/dit/adu/adtr/TarifaImpuesto.java
+@@ -13,6 +13,11 @@ import java.math.RoundingMode;
+  * </ul>
+  *
+  * La cuota se redondea a dos decimales, con redondeo HALF_UP.
++ *
++ * <p>También informa el tipo marginal de una base: el tipo del tramo en el que
++ * cae la base. Cada límite de tramo (10.000 y 30.000) pertenece al tramo
++ * inferior, de modo que una base de 10.000 tiene tipo marginal 10 % y una
++ * base de 30.000, 20 %.
+  */
+ public class TarifaImpuesto {
+ 
+@@ -45,4 +50,20 @@ public class TarifaImpuesto {
+ 
+         return cuota.setScale(2, RoundingMode.HALF_UP);
+     }
++
++    public BigDecimal tipoMarginal(BigDecimal base) {
++        if (base == null || base.signum() < 0) {
++            throw new IllegalArgumentException("La base no puede ser nula ni negativa: " + base);
++        }
++
++        if (base.compareTo(LIMITE_TRAMO_2) > 0) {
++            return TIPO_TRAMO_3;
++        }
++
++        if (base.compareTo(LIMITE_TRAMO_1) > 0) {
++            return TIPO_TRAMO_2;
++        }
++
++        return TIPO_TRAMO_1;
++    }
+ }
+diff --git a/ADTR/src/test/java/es/aeat/dit/adu/adtr/TarifaImpuestoTest.java b/ADTR/src/test/java/es/aeat/dit/adu/adtr/TarifaImpuestoTest.java
+index 73604b8..af9a503 100644
+--- a/ADTR/src/test/java/es/aeat/dit/adu/adtr/TarifaImpuestoTest.java
++++ b/ADTR/src/test/java/es/aeat/dit/adu/adtr/TarifaImpuestoTest.java
+@@ -37,4 +37,49 @@ class TarifaImpuestoTest {
+     void baseNegativa() {
+         assertThrows(IllegalArgumentException.class, () -> tarifa.calcularCuota(new BigDecimal("-1")));
+     }
++
++    @Test
++    void tipoMarginalPrimerTramo() {
++        assertEquals(new BigDecimal("0.10"), tarifa.tipoMarginal(new BigDecimal("5000")));
++    }
++
++    @Test
++    void tipoMarginalSegundoTramo() {
++        assertEquals(new BigDecimal("0.20"), tarifa.tipoMarginal(new BigDecimal("20000")));
++    }
++
++    @Test
++    void tipoMarginalTercerTramo() {
++        assertEquals(new BigDecimal("0.30"), tarifa.tipoMarginal(new BigDecimal("50000")));
++    }
++
++    @Test
++    void tipoMarginalEnPrimerLimite() {
++        assertEquals(new BigDecimal("0.10"), tarifa.tipoMarginal(new BigDecimal("10000")));
++    }
++
++    @Test
++    void tipoMarginalEnSegundoLimite() {
++        assertEquals(new BigDecimal("0.20"), tarifa.tipoMarginal(new BigDecimal("30000")));
++    }
++
++    @Test
++    void tipoMarginalBaseCero() {
++        assertEquals(new BigDecimal("0.10"), tarifa.tipoMarginal(new BigDecimal("0")));
++    }
++
++    @Test
++    void tipoMarginalJustoPorEncimaDeUnLimite() {
++        assertEquals(new BigDecimal("0.20"), tarifa.tipoMarginal(new BigDecimal("10001")));
++    }
++
++    @Test
++    void tipoMarginalBaseNula() {
++        assertThrows(IllegalArgumentException.class, () -> tarifa.tipoMarginal(null));
++    }
++
++    @Test
++    void tipoMarginalBaseNegativa() {
++        assertThrows(IllegalArgumentException.class, () -> tarifa.tipoMarginal(new BigDecimal("-1")));
++    }
+ }

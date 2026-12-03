@@ -70,7 +70,7 @@ Con la consola de PowerShell en esta carpeta `demos`.
    openspec init --tools opencode C:/AEAT/fwdit/projects/ADTR
    ```
 
-   Deben quedar las skills `openspec-new-change`, `openspec-continue-change`, `openspec-apply-change` y `openspec-archive-change` en `ADTR/.opencode/skills/`.
+   Deben quedar las skills `openspec-new-change`, `openspec-continue-change`, `openspec-apply-change` y `openspec-archive-change` en `ADTR/.opencode/skills/`. **Compruébalo:** si falta `openspec-new-change`, el modelo no avisa; carga `openspec-propose` y escribe los cuatro archivos seguidos (visto en el ensayo).
 
 3. **Copiar la configuración y la cadena:**
 
@@ -107,7 +107,7 @@ OpenCode abierto en `ADTR`. Las skills se cargan nombrándolas con `@` en el pro
 1. Sesión nueva. Crear el cambio:
 
    ```text
-   @openspec-new-change Quiero que TarifaImpuesto informe del tipo marginal de una base: el tipo del tramo en el que cae (0,10 hasta 10.000; 0,20 hasta 30.000; 0,30 por encima; cada límite pertenece al tramo inferior). No debe cambiar calcularCuota. Llama al cambio tipo-marginal y escribe los artefactos en español.
+   @openspec-new-change tipo-marginal. Quiero que TarifaImpuesto informe del tipo marginal de una base: el tipo del tramo en el que cae (0,10 hasta 10.000; 0,20 hasta 30.000; 0,30 por encima; cada límite pertenece al tramo inferior). No debe cambiar calcularCuota. Especifica solo lo nuevo. Los artefactos, en español, con SHALL y MUST en inglés.
    ```
 
 2. Un artefacto por invocación, cuatro veces (proposal, specs, design y tasks), leyendo cada uno antes de pedir el siguiente:
@@ -178,5 +178,13 @@ Comprobado con OpenSpec 1.17.0 en Linux, sobre una copia de `ADTR`:
 Sin comprobar, hay que ensayarlo en el VDI:
 
 - Los comandos de PowerShell de esta página.
-- Qué escribe `qwen3.8-27b` en cada paso y cuánto tarda. Sus artefactos no serán iguales a los de `hola-mundo/etapas/`: el número de tareas y de tests puede cambiar.
-- Que el `apply` se detiene tras cada tarea con ese modelo.
+
+Ensayado en Linux con OpenCode 2.4.3 y `qwen3.8-27b` (`ensayo-qwen/resultados/ensayo-2`, con el encargo de arriba):
+
+- `new-change` crea el cambio y se detiene sin escribir ningún archivo (24 s).
+- Cada `continue-change` escribe un solo archivo: 81, 68, 41 y 46 s.
+- Cada sesión de `apply` hace una sola tarea y se detiene: entre 60 y 95 s.
+- Los archivos salen en español, con `SHALL` y `MUST` en inglés: `openspec validate --strict` pasa sin avisos.
+- Al final, `mvn test -B` sin fallos y `openspec archive` correcto.
+- **Lo que cambia de una vez a otra:** el número de tareas (dos a mano, tres en el primer ensayo, cinco en el segundo) y el de requisitos (uno a mano, dos en el segundo ensayo). Con cinco tareas hacen falta cinco conversaciones de `apply`.
+- **Un aviso que no bloquea:** el modelo tradujo los títulos de la propuesta («Por qué» en vez de «Why») y `openspec archive` lo avisa, pero archiva igual.

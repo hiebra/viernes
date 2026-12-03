@@ -1,0 +1,54 @@
+{
+  "validate": {
+    "codigo": 0,
+    "salida": [
+      "Change 'tipo-marginal' is valid"
+    ]
+  },
+  "mvn-test": {
+    "codigo": 0,
+    "salida": [
+      "[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in es.aeat.dit.adu.adtr.TarifaImpuestoTest",
+      "[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0",
+      "[INFO] BUILD SUCCESS"
+    ]
+  },
+  "archive": {
+    "codigo": 0,
+    "salida": [
+      "",
+      "Proposal warnings in proposal.md (non-blocking):",
+      "  ⚠ Change must have a Why section. Missing required sections. Expected headers: \"## Why\" and \"## What Changes\". Ensure deltas are documented in specs/ using delta headers.",
+      "Task status: ✓ Complete",
+      "",
+      "Specs to update:",
+      "  tarifa-impuesto: create",
+      "Applying changes to openspec/specs/tarifa-impuesto/spec.md:",
+      "  + 2 added",
+      "Totals: + 2, ~ 0, - 0, → 0",
+      "Specs updated successfully.",
+      "Change 'tipo-marginal' archived as '2026-12-03-tipo-marginal'."
+    ]
+  },
+  "validate-all": {
+    "codigo": 0,
+    "salida": [
+      "✓ change/clasificar-clases",
+      "✓ change/ficha-de-clase",
+      "✓ change/migrar-clase",
+      "✓ spec/tarifa-impuesto",
+      "✓ change/vaciar-clase-origen",
+      "Totals: 5 passed, 0 failed (5 items)",
+      "  ℹ [INFO] a2j-migracion/spec.md: Archive would refuse this delta: a2j-migracion: target spec does not exist; only ADDED requirements are allowed for new specs. MODIFIED and RENAMED operations require an existing spec."
+    ]
+  },
+  "git-status": {
+    "codigo": 0,
+    "salida": [
+      " M ADTR/src/main/java/es/aeat/dit/adu/adtr/TarifaImpuesto.java",
+      " M ADTR/src/test/java/es/aeat/dit/adu/adtr/TarifaImpuestoTest.java",
+      "?? openspec/changes/archive/2026-12-03-tipo-marginal/",
+      "?? openspec/specs/tarifa-impuesto/"
+    ]
+  }
+}
