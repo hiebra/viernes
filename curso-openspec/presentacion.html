@@ -103,32 +103,8 @@ pre.envuelve{white-space:pre-wrap}
   <p class="sub">Cómo poner orden en tu repositorio con SDD (Spec Driven Development)</p>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:00 – 10:01 · 1 min</b></p>
-    <p>Bienvenida. Mismo formato que ayer: yo enseño en directo y vosotros preguntáis por el chat de Zoom. Hay tres demos y una pausa de 11:30 a 12:00.</p>
+    <p>Bienvenida. Yo enseño en directo y vosotros preguntáis por el chat de Zoom. Hay tres demos y una pausa de 11:30 a 12:00.</p>
     <p>SDD, «spec driven development», es en español desarrollo guiado por especificaciones. Una especificación es un texto que dice qué debe hacer el código generado por el agente. Hoy vemos cómo trabajar así con la IA, con una herramienta que se llama OpenSpec.</p>
-  </aside>
-</section>
-
-<section data-titulo="Ayer y hoy">
-  <div class="etiqueta">De dónde venimos</div>
-  <h2>Ayer y hoy: dos preguntas distintas</h2>
-  <div class="cols">
-    <div class="tarjeta" style="border-top:6px solid var(--suave)">
-      <h3 style="color:var(--suave)">Ayer · OpenCode</h3>
-      <p><b>«¿Cómo dejo de repetirle lo mismo a la IA?»</b></p>
-      <p>Con commands, skills y agents: guardamos <b>cómo trabajamos</b>.</p>
-    </div>
-    <div class="tarjeta" style="border-top:6px solid var(--acento)">
-      <h3>Hoy · OpenSpec</h3>
-      <p><b>«¿Dónde queda lo que acordé con ella?»</b></p>
-      <p>Con specs y cambios: guardamos <b>qué hemos decidido hacer</b>.</p>
-    </div>
-  </div>
-  <div class="clave">Ayer faltaba esto: el encargo y el plan se seguían quedando en la conversación.</div>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 10:01 – 10:04 · 3 min</b></p>
-    <p>Ayer vimos las piezas para no repetir instrucciones: un command guarda un encargo, una skill guarda una forma de hacer algo y un agent es un papel con límites.</p>
-    <p>Lo que no resolvimos: cada trabajo concreto, lo que le pides hoy a la IA y lo que acordáis, seguía viviendo en la conversación. La demo de la migración se quedó a medias justo por eso.</p>
-    <p>Hoy usamos lo de ayer. OpenSpec se maneja con skills, así que no hay piezas nuevas que aprender, solo una forma de trabajar.</p>
   </aside>
 </section>
 
@@ -157,7 +133,7 @@ pre.envuelve{white-space:pre-wrap}
   </div>
   <p class="suave" style="margin-top:22px;font-size:22px">Pausa de 11:30 a 12:00. Preguntas, por el chat de Zoom.</p>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 10:04 – 10:06 · 2 min</b></p>
+    <p class="tiempo"><b>⏱ 10:01 – 10:04 · 3 min</b></p>
     <p>Dos bloques de hora y media. La primera demo y la segunda son la misma, partida por la pausa. Está hecho adrede y al volver veréis por qué.</p>
     <p>No hay prácticas para vosotros hoy. Todo lo que enseño lo podéis repetir después con el material.</p>
   </aside>
@@ -168,7 +144,7 @@ pre.envuelve{white-space:pre-wrap}
   <h2 style="font-size:54px;margin-top:60px;max-width:1000px">¿Dónde está ahora lo que acordaste ayer con la IA?</h2>
   <p class="sub">Lo que le explicaste, lo que te propuso, lo que decidisteis no hacer.</p>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 10:06 – 10:10 · 4 min</b></p>
+    <p class="tiempo"><b>⏱ 10:04 – 10:10 · 6 min</b></p>
     <p>Lanza la pregunta y deja un minuto para que contesten en el chat. Lee dos o tres respuestas. Las habituales: «en el historial», «en ningún sitio», «en mi cabeza», «lo copié en un documento».</p>
     <p>Quédate con la idea: casi nadie contesta «en el repositorio». Ese es el hueco que vamos a tapar hoy.</p>
   </aside>
@@ -207,14 +183,14 @@ pre.envuelve{white-space:pre-wrap}
   <h2>Pensar antes un plan: un primer paso</h2>
   <ul>
     <li>Antes de tocar nada, le pides a la IA que <b>explore y proponga un plan</b>.</li>
-    <li>OpenCode trae un agente para eso, <code>plan</code>: mira y planifica sin cambiar los archivos del proyecto.</li>
+    <li>OpenCode trae un modo de trabajo para eso, <code>plan</code>: mira y planifica sin cambiar los archivos del proyecto.</li>
     <li>Es mucho mejor que ir a ojo: lees el plan, lo corriges y después se programa.</li>
   </ul>
   <div class="aviso"><b>Pero ¿dónde queda el plan?</b> En la conversación. Si la cierras, o si mañana la retoma un compañero, el plan ya no está.</div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:14 – 10:18 · 4 min</b></p>
     <p>El modo plan va en la buena dirección: primero pensar, después hacer. Lo que le falta es un sitio donde dejar lo pensado.</p>
-    <p>Dato comprobado en la documentación de OpenCode 2.4.3: el agente plan «explora y planifica sin editar los archivos normales del proyecto».</p>
+    <p>Dato comprobado en la documentación de OpenCode 2.4.3, que lo llama agente <code>plan</code>: «explora y planifica sin editar los archivos normales del proyecto».</p>
     <p>Adelanto: lo de hoy es el modo plan, pero con el plan escrito en el repositorio y revisado por una persona.</p>
   </aside>
 </section>
@@ -316,7 +292,7 @@ pre.envuelve{white-space:pre-wrap}
   <div class="clave">Como una variable local y un dato guardado en la base de datos: la conversación sirve para trabajar; <b>lo que vale, se guarda</b>.</div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:34 – 10:38 · 4 min</b></p>
-    <p>No dejamos de usar el chat. Seguimos hablando con la IA igual que ayer. Lo que cambia es el papel de la conversación: deja de ser el único sitio donde vive lo acordado.</p>
+    <p>No dejamos de usar el chat. Seguimos hablando con la IA igual que siempre. Lo que cambia es el papel de la conversación: deja de ser el único sitio donde vive lo acordado.</p>
     <p>La comparación para programadores: la conversación es como las variables locales de un método, que desaparecen al terminar. Lo escrito en el repositorio es el dato guardado con commit.</p>
     <p>Consecuencia práctica: puedes cerrar una conversación que va mal y abrir otra limpia sin miedo. Lo vais a ver en la demo.</p>
   </aside>
@@ -376,7 +352,7 @@ pre.envuelve{white-space:pre-wrap}
     <ul>
       <li>Una <b>carpeta</b> en tu proyecto, <code>openspec/</code>, con archivos de texto.</li>
       <li>Un <b>programa de terminal</b>, <code>openspec</code>, que los ordena y los comprueba.</li>
-      <li>Unas <b>skills</b> que le enseñan a la IA a usarlo.</li>
+      <li>Unas <b>skills</b>: instrucciones que le enseñan a la IA a usarlo.</li>
     </ul>
     <div>
       <div class="tarjeta"><h3>Lo que no es</h3><p>No es otra IA ni otro chat. Se usa <b>desde OpenCode</b>, con el modelo de siempre.</p></div>
@@ -386,8 +362,8 @@ pre.envuelve{white-space:pre-wrap}
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:45 – 10:47 · 2 min</b></p>
     <p>OpenSpec pone orden en los archivos de los que hablábamos: dice dónde va cada cosa y comprueba que están bien escritos.</p>
-    <p>Las skills son como las de ayer: instrucciones que la IA carga cuando se las nombras. OpenSpec las instala en <code>.opencode/skills/</code>.</p>
-    <p>La parte de terminal no usa IA: hace siempre lo mismo. Como decíamos ayer, los hechos, con código.</p>
+    <p>OpenCode es el asistente de programación con IA que usamos aquí. Una skill es un archivo de instrucciones para una tarea concreta, que la IA carga cuando hace falta o cuando se la nombras. OpenSpec instala las suyas en <code>.opencode/skills/</code>.</p>
+    <p>La parte de terminal no usa IA: hace siempre lo mismo. Lo que se puede comprobar con un programa, mejor no dejárselo a la IA.</p>
   </aside>
 </section>
 
@@ -408,7 +384,7 @@ el tipo del tramo en el que cae. [...]
   </div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:47 – 10:50 · 3 min</b></p>
-    <p>Este es el ejemplo de la demo. <code>TarifaImpuesto</code> es la clase de ayer, la del impuesto por tramos. Le vamos a pedir una cosa nueva: que diga el tipo marginal, es decir, el porcentaje que se aplica al último euro.</p>
+    <p>Este es el ejemplo de la demo. <code>TarifaImpuesto</code> es una clase pequeña que calcula un impuesto por tramos. Le vamos a pedir una cosa nueva: que diga el tipo marginal, es decir, el porcentaje que se aplica al último euro.</p>
     <p>Fijaos en que el escenario es un caso de prueba escrito en castellano. De ahí saldrán los tests.</p>
     <p>Las palabras Requirement, Scenario, WHEN, THEN y MUST van en inglés porque el programa las busca así. El resto, en español.</p>
   </aside>
@@ -487,7 +463,7 @@ el tipo del tramo en el que cae. [...]
   <div class="clave">Las cargamos <b>a mano</b>, nombrándolas con <code>@</code>. Así cada paso lo decides tú.</div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:56 – 11:00 · 4 min</b></p>
-    <p>Ayer vimos que una skill se puede cargar sola o nombrándola con arroba. Aquí las nombramos siempre: queremos que la IA dé un paso, pare y nos deje leer.</p>
+    <p>Una skill se puede cargar sola, cuando la IA ve que viene al caso, o nombrándola con arroba. Aquí las nombramos siempre: queremos que la IA dé un paso, pare y nos deje leer.</p>
     <p>OpenSpec trae más skills; hoy bastan estas cuatro. Para archivar usaremos en la demo el comando de terminal <code>openspec archive</code>, que hace lo mismo sin pasar por la IA.</p>
     <p>Para tener <code>new-change</code> y <code>continue-change</code> hay que activar el flujo ampliado con <code>openspec config profile</code>: no vienen por defecto.</p>
   </aside>
@@ -623,7 +599,7 @@ src/…/TarifaImpuestoTest.java         <span class="c">los tests nuevos</span><
   <aside class="notas">
     <p class="tiempo"><b>⏱ 12:20 – 12:23 · 3 min</b></p>
     <p>Es el mayor peligro de todo esto, y hay que decirlo claro. La herramienta no obliga a leer. Si nadie lee, hemos cambiado código sin revisar por texto sin revisar.</p>
-    <p>Enlaza con lo de ayer: la IA sirve para entender y proponer; quien decide es una persona.</p>
+    <p>La IA sirve para entender y proponer; quien decide es una persona.</p>
   </aside>
 </section>
 
@@ -716,9 +692,10 @@ src/…/TarifaImpuestoTest.java         <span class="c">los tests nuevos</span><
   </aside>
 </section>
 
-<section data-b="ofi" data-titulo="La solución de ayer, en cinco cambios">
+<section data-b="ofi" data-titulo="Un caso real, en cinco cambios">
   <div class="etiqueta">El tamaño de un cambio</div>
-  <h2>La solución de ayer, en cinco cambios encadenados</h2>
+  <h2>Un caso real, en cinco cambios encadenados</h2>
+  <p class="suave" style="font-size:21px;margin:-12px 0 14px">Migrar clases de AduJava a JavaDit con ayuda de la IA.</p>
   <table style="font-size:19px">
     <tr><th>#</th><th>Cambio</th><th>En una frase</th></tr>
     <tr><td>1</td><td><code>clasificar-clases</code></td><td>Decir, sin IA, qué clases se pueden migrar y cuáles no.</td></tr>
@@ -730,7 +707,7 @@ src/…/TarifaImpuestoTest.java         <span class="c">los tests nuevos</span><
   <div class="clave" style="font-size:21px">Cada uno cabe en una frase. Cada uno se puede terminar y usar sin el siguiente.</div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 12:38 – 12:43 · 5 min</b></p>
-    <p>Es la migración de AduJava a JavaDit que ayer se quedó a medias, más el paso previo que dice qué clases se pueden migrar. Aquí solo la especificamos: no vamos a programarla hoy.</p>
+    <p>Es un trabajo real de la casa: migrar clases de AduJava a JavaDit con ayuda de la IA, empezando por el paso que dice qué clases se pueden migrar. Aquí solo lo especificamos: no vamos a programarlo hoy.</p>
     <p>Haz la prueba con uno en voz alta. El 3: «crear el servicio equivalente». ¿Sirve sin el 4? Sí: el servicio existe aunque nadie lo haya comprobado todavía con el comando.</p>
     <p>Los cambios 1, 2, 3 y 5 ya están escritos en el VDI. El 4 lo escribimos ahora en directo.</p>
   </aside>
@@ -858,12 +835,12 @@ openspec archive vaciar-clase-origen -y</code></pre>
   <ul>
     <li><code>openspec/specs/</code> va <b>por detrás</b> de lo que se está desarrollando.</li>
     <li>Lo acordado y aún sin archivar está en <code>openspec/changes/</code>.</li>
-    <li>La IA tiene que leer <b>las dos carpetas</b>. Hay que decírselo en el <code>AGENTS.md</code> del proyecto.</li>
+    <li>La IA tiene que leer <b>las dos carpetas</b>. Hay que decírselo en el <code>AGENTS.md</code>, el archivo de instrucciones del proyecto.</li>
     <li>Si un cambio modifica algo de otro sin archivar, <b>se archivan en orden</b>.</li>
   </ul>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 13:10 – 13:15 · 5 min</b></p>
-    <p>El <code>AGENTS.md</code> es el archivo de instrucciones generales del proyecto que vimos ayer. Una línea basta: «antes de tocar código, lee las specs y los cambios en marcha».</p>
+    <p>El <code>AGENTS.md</code> es un archivo del proyecto con instrucciones generales para la IA. Una línea basta: «antes de tocar código, lee las specs y los cambios en marcha».</p>
     <p>Si preguntan por «sync»: existe una skill que pasa los requisitos de un cambio a las specs sin archivarlo. La hace la IA, no el programa, así que la usamos solo cuando no se puede respetar el orden, y revisando lo que escribe.</p>
   </aside>
 </section>
