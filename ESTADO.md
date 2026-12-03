@@ -73,3 +73,27 @@
 
 - **Funcionalidad anterior a la adopción de OpenSpec** (2026-12-03): hay que dar una respuesta a cómo se usa OpenSpec con lo que ya existía antes de adoptarlo. ¿Qué se puede hacer? ¿Cómo? (Fuente por revisar: `curso-openspec/fuentes/docs/existing-projects.md`.)
 - **La dimensión de un cambio** (2026-12-03, anotación 11; el usuario lo marca como algo que HAY QUE ENSEÑAR): qué es un cambio y qué son dos, cómo conocer la diferencia y cómo evitar cambios con una dimensión incorrecta.
+
+#### Evaluación franca de Claude (2026-12-03, a petición del usuario; pendiente de su respuesta)
+
+**Veredicto:** la tesis es buena y hay material; lo que preocupa es la fecha, el alcance (son tres cursos en uno) y que lo más convincente que pide el usuario son pruebas cuyo resultado aún no se conoce.
+
+Comprobado en las fuentes de la 1.17.0 al hacer la evaluación:
+
+- **`skip_specs: true`** va en el `.openspec.yaml` del cambio y es para cambios **sin cambio de comportamiento a nivel de spec** (refactorizaciones, herramientas, documentación). Sin esa marca, `openspec validate` rechaza un cambio sin deltas. El cambio sigue teniendo proposal y tasks: no es un «modo ligero» (`docs/examples.md`, receta 5; `docs/cli.md`). La documentación dice «Match the ceremony to the stakes» (`docs/writing-specs.md`).
+- **Skills generadas:** `openspec-propose`, `-explore`, `-new-change`, `-continue-change`, `-apply-change`, `-update-change`, `-ff-change`, `-sync-specs`, `-archive-change`, `-bulk-archive-change`, `-verify-change`, `-onboard` (`docs/supported-tools.md`). **`new` y `continue` no están en el perfil `core`** por defecto (que trae propose, explore, apply, update, sync y archive): hay que activar el flujo ampliado con `openspec config profile` y `openspec update`.
+- **Skills editadas a mano:** con entrega `skills` o `both`, `openspec update` solo mira la versión registrada en el archivo; un archivo editado cuya versión coincide se deja, pero `--force` (o una versión nueva) lo reescribe. La documentación: «generated files are OpenSpec's to own — keep your own instructions elsewhere» (`docs/cli.md`). Afecta al `openspec-apply-change` tuneado del usuario.
+- **Funcionalidad previa:** la respuesta oficial es no documentar lo que ya existe; se escriben specs solo de lo que se va a cambiar y crecen cambio a cambio; los documentos existentes son material para explorar, no specs que convertir; desaconseja rellenar hacia atrás (`docs/existing-projects.md`). `openspec/config.yaml` → `context:` para dar contexto del proyecto.
+- **Tamaño del cambio:** «Right-size the change» en `docs/writing-specs.md` (una intención que cabe en una frase; señales de cambio demasiado grande) y el criterio de actualizar o empezar un cambio nuevo en `docs/workflows.md` y `docs/editing-changes.md`.
+
+Riesgos señalados al usuario:
+
+1. **Fecha sin confirmar** (el repositorio se llama `viernes` y hoy es jueves): si es mañana a las 10:00, no cabe todo lo anotado.
+2. **Tres cursos en uno** (por qué: vibe coding, chat hell, SDD · la herramienta · la adopción en el departamento) y dos públicos. Hay que elegir qué va a fondo.
+3. **Las pruebas (anotaciones 4 y 12)** pueden no dar el resultado esperado; «indiscutible» es en realidad «plausible». Deben hacerse antes y enseñarse en diapositiva, no en directo. Qwen por DashScope está disponible; el acceso a un modelo de Anthropic desde el entorno de Claude está sin comprobar.
+4. **Un ciclo completo paso a paso no cabe en directo**: hacen falta estados preparados por etapa.
+5. **«Siempre OpenSpec» y la skill tuneada** son decisiones de política del departamento; no recomendarlas sin haberlas probado en un proyecto real.
+6. **Funcionalidad previa:** la respuesta honesta es incómoda con 3 millones de sentencias SQL (las specs cubrirán una parte mínima durante años).
+7. **Versión:** se enseña la 1.17.0 con la 2.3.0 publicada el 2-12-2026.
+
+Orden propuesto: fecha → ejemplo del usuario → guion de una página para su visto bueno → pruebas → diapositivas (repaso una a una) → demos y ensayo → PPTX.
