@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apéndice: el código que ya teníamos</title>
+<style>
+:root{
+  --fondo:#f7f6f2; --tinta:#1d1d1f; --suave:#5b5b63; --linea:#dcdad3; --code:#24242a; --codetinta:#ecebe6;
+  --cmd:#2563c9; --skill:#13866b; --agent:#7a3fc4; --gen:#c2410c;
+  --acento:var(--gen);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111;overflow:hidden;font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta)}
+#escenario{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+section{position:absolute;width:1280px;height:720px;background:var(--fondo);padding:64px 80px 56px;display:none;flex-direction:column;transform-origin:center center;overflow:hidden}
+section.activa{display:flex}
+section[data-b="cmd"]{--acento:var(--cmd)} section[data-b="skill"]{--acento:var(--skill)} section[data-b="agent"]{--acento:var(--agent)}
+section::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--acento)}
+.etiqueta{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acento);margin-bottom:14px}
+h1{font-size:60px;line-height:1.08;letter-spacing:-.02em;font-weight:800}
+h2{font-size:42px;line-height:1.12;letter-spacing:-.015em;font-weight:780;margin-bottom:26px}
+h3{font-size:24px;margin-bottom:10px;color:var(--acento)}
+p,li{font-size:25px;line-height:1.42}
+p+p{margin-top:14px}
+ul,ol{padding-left:30px} li{margin:7px 0} li::marker{color:var(--acento)}
+.sub{font-size:28px;color:var(--suave);margin-top:20px;line-height:1.35}
+.suave{color:var(--suave)}
+.peq{font-size:20px} .peq li{font-size:21px}
+code{font-family:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;font-size:.88em;background:#e9e7e0;border-radius:5px;padding:1px 6px}
+pre{background:var(--code);color:var(--codetinta);border-radius:12px;padding:20px 24px;font-size:19px;line-height:1.5;overflow:hidden;white-space:pre}
+pre code{background:none;padding:0;font-size:inherit;color:inherit}
+pre .f{display:block;color:#9a9aa6;font-size:15px;margin:-6px 0 8px;font-family:inherit}
+pre .c{color:#8b93a6} pre .k{color:#ffb86b} pre .s{color:#9fe0a8} pre .v{color:#ff8fb1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols.ancho-izq{grid-template-columns:1.15fr .85fr}
+.tarjeta{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:22px 24px}
+.tarjeta p,.tarjeta li{font-size:21px}
+.tarjeta.cmd{border-top:6px solid var(--cmd)} .tarjeta.skill{border-top:6px solid var(--skill)} .tarjeta.agent{border-top:6px solid var(--agent)}
+.tarjeta.cmd h3{color:var(--cmd)} .tarjeta.skill h3{color:var(--skill)} .tarjeta.agent h3{color:var(--agent)}
+table{border-collapse:collapse;width:100%;font-size:20px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--linea);vertical-align:top;line-height:1.35}
+th{background:#efede7;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+tr:last-child td{border-bottom:none}
+.aviso{border-left:6px solid #d97706;background:#fff7e6;padding:16px 22px;border-radius:0 10px 10px 0;font-size:21px;line-height:1.4;margin-top:18px}
+.clave{border-left:6px solid var(--acento);background:#fff;padding:16px 22px;border-radius:0 10px 10px 0;font-size:22px;line-height:1.4;margin-top:18px}
+.portada{justify-content:center}
+.portada h1{font-size:72px;max-width:1000px}
+.seccion{justify-content:center;background:var(--acento);color:#fff}
+.seccion::before{display:none}
+.seccion .etiqueta{color:rgba(255,255,255,.8)}
+.seccion h1{font-size:84px}
+.seccion .sub{color:rgba(255,255,255,.88)}
+.pausa{justify-content:center;align-items:center;text-align:center}
+.pausa h1{font-size:96px}
+.flujo{display:flex;align-items:stretch;gap:18px;margin-top:10px}
+.flujo .flecha{align-self:center}
+.flujo .paso{flex:1;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px 20px;font-size:20px;line-height:1.35}
+.flujo .paso b{display:block;font-size:22px;margin-bottom:6px}
+.flujo .flecha{font-size:34px;color:var(--suave)}
+.paso.cmd{border-top:6px solid var(--cmd)} .paso.skill{border-top:6px solid var(--skill)} .paso.agent{border-top:6px solid var(--agent)}
+.ejercicio{background:#fff;border:2px dashed var(--acento);border-radius:14px;padding:22px 28px}
+.ejercicio li{font-size:23px}
+.pie{position:absolute;left:80px;right:80px;bottom:20px;display:flex;justify-content:space-between;font-size:14px;color:#9a988f}
+.seccion .pie,.pausa .pie{display:none}
+aside.notas{display:none}
+#barra{position:fixed;left:0;bottom:0;height:4px;background:var(--gen);transition:width .2s;z-index:5}
+#panel{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#1b1b1f;color:#e8e8ea;font-size:18px;line-height:1.5;padding:18px 28px 22px;display:none;z-index:4;border-top:1px solid #333}
+#panel.on{display:block}
+#panel h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#9a9aa6;margin-bottom:8px}
+#panel p,#panel li{font-size:18px;line-height:1.5}
+#ayuda{position:fixed;right:14px;top:10px;color:#777;font-size:12px;z-index:6;font-family:system-ui}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto}
+  #escenario{position:static;display:block}
+  section{position:relative;display:flex!important;transform:none!important;page-break-after:always;break-after:page}
+  #barra,#panel,#ayuda{display:none!important}
+}
+
+/* --- propio del apéndice --- */
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rejilla .tarjeta{padding:18px 22px}
+.rejilla .tarjeta h3{font-size:23px;line-height:1.25;margin-bottom:8px;color:var(--tinta)}
+.rejilla .tarjeta h3 span,.cols3 .tarjeta h3 span{color:var(--acento);margin-right:6px}
+.rejilla .tarjeta p{font-size:20px;line-height:1.4}
+.cols3 .tarjeta h3{font-size:23px;line-height:1.25;color:var(--tinta)}
+.cols3 .tarjeta p{font-size:20px;line-height:1.4}
+.cita{font-style:italic}
+.fuente{font-size:16px;color:var(--suave);margin-top:8px}
+.mapa{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px 20px}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa p{font-size:19px;line-height:1.35;margin-top:10px}
+.leyenda{display:flex;flex-direction:column;gap:3px;font-size:16px;color:var(--suave);margin-top:10px;white-space:nowrap}
+.leyenda i{display:inline-block;width:26px;height:6px;border-radius:3px;vertical-align:middle;margin-right:7px}
+pre.peq{font-size:16px;padding:16px 20px}
+pre.par{min-height:266px}
+</style>
+</head>
+<body>
+<div id="escenario">
+
+<!-- Apéndice del curso de OpenSpec 1.17.0. Va aparte de la presentación principal:
+     se proyecta si da tiempo y, si no, se deja el PDF. Se monta con montar.js. -->
+
+<section data-titulo="¿Y todo el código que ya teníamos?">
+  <div class="etiqueta">Apéndice · Para quien quiera entrar al detalle</div>
+  <h2>¿Y todo el código que ya teníamos?</h2>
+  <div class="cols ancho-izq">
+    <ul>
+      <li>Casi todo nuestro código se escribió <b>antes</b> de trabajar con specs.</li>
+      <li>OpenSpec <b>no lo documenta</b> por nosotros.</li>
+      <li>Lo que sí consigue: que lo que está sin escribir <b>deje de crecer</b>.</li>
+    </ul>
+    <div class="mapa">
+      <svg viewBox="0 0 420 210" role="img" aria-label="Plano de calles: dos en color y el resto en gris">
+        <g stroke="#d6d3ca" stroke-width="9" stroke-linecap="round" fill="none">
+          <path d="M20 30H400M20 80H400M20 130H400M20 180H400"/>
+          <path d="M40 15V195M125 15V195M210 15V195M295 15V195M380 15V195"/>
+        </g>
+        <g stroke="#c2410c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M40 130H210V80H295"/>
+        </g>
+        <circle cx="295" cy="80" r="11" fill="#c2410c"/><circle cx="295" cy="80" r="4.5" fill="#fff"/>
+      </svg>
+      <p>Una spec es como <b>un mapa que se dibuja calle a calle</b>, según pasas por ellas.</p>
+      <div class="leyenda"><span><i style="background:#c2410c"></i>Ya está escrito</span><span><i style="background:#d6d3ca"></i>Existe, pero aún no está escrito</span></div>
+    </div>
+  </div>
+  <aside class="notas">
+    <p class="tiempo"><b>Apéndice, fuera del horario.</b> Entero son unos ocho minutos. Si no da tiempo, se enseña solo esta diapositiva y se deja el PDF.</p>
+    <p>Es la pregunta que se hace todo el mundo al conocer OpenSpec: «muy bien para lo nuevo, pero ¿y todo lo que ya está hecho?». La respuesta honesta es que no hay botón mágico: ninguna herramienta va a leer años de código y dejarlo documentado y fiable.</p>
+    <p>Sirve pensar en un mapa que se dibuja calle a calle, según pasas por ellas. No se empieza dibujando la ciudad entera. Cada cambio dibuja las calles que pisa.</p>
+    <p>Recordatorio: una spec es el texto que dice qué debe hacer el programa, con ejemplos que se pueden comprobar.</p>
+  </aside>
+</section>
+
+<section data-titulo="Lo que recomienda OpenSpec: no ir hacia atrás">
+  <div class="etiqueta">Apéndice · Lo que dice la herramienta</div>
+  <h2>Lo que recomienda OpenSpec: no ir hacia atrás</h2>
+  <ul>
+    <li>No hace falta describir <b>todo el programa</b> para empezar.</li>
+    <li>Se escribe <b>solo lo que vas a cambiar</b>.</li>
+    <li>Los documentos que ya tengas sirven <b>para consultarlos</b>, no para copiarlos.</li>
+  </ul>
+  <div class="clave">
+    <span class="cita">«You write specs only for what you're about to change.»</span><br>
+    Solo se escriben specs de lo que estás a punto de cambiar.
+    <div class="fuente">Guía de OpenSpec 1.17.0 para proyectos que ya existen (<code>docs/existing-projects.md</code>)</div>
+  </div>
+  <div class="aviso"><b>¿Por qué no escribirlo todo de golpe?</b> Porque un texto sobre código que nadie toca se queda viejo, y entonces nadie se fía de él.</div>
+  <aside class="notas">
+    <p>Lo dice la guía de OpenSpec para proyectos que ya existen. La frase completa es: «You do not document your whole codebase to start. You write specs only for what you're about to change.»</p>
+    <p>El motivo también está en la guía: escribir specs de código que no se va a tocar parece trabajo útil y casi nunca lo es, porque nada obliga a mantenerlas al día («Those specs go stale, because nothing forces them to track reality»).</p>
+    <p>Con cada cambio, el mapa crece por las zonas donde de verdad se trabaja, que son las que importan.</p>
+    <p>Si ya hay documentos (un análisis funcional, un manual), no se convierten de golpe en specs. Se le enseñan a la IA cuando se va a hacer un cambio en esa parte, como material de consulta («source material for exploration, not specs to convert»).</p>
+  </aside>
+</section>
+
+<section data-titulo="Tres avisos que la guía no da">
+  <div class="etiqueta">Apéndice · Lo que conviene saber</div>
+  <h2>Tres avisos que la guía no da</h2>
+  <div class="cols3">
+    <div class="tarjeta"><h3><span>1</span>Lo que no está escrito, existe</h3><p>Que algo no esté en la spec no significa que el programa no lo haga. Para lo que falta, <b>manda el código</b>.</p></div>
+    <div class="tarjeta"><h3><span>2</span>La primera vez es «añadido»</h3><p>Lo que se escribe por primera vez va como <code>ADDED</code> (añadido), aunque lleve años funcionando. Con <code>MODIFIED</code> (modificado), OpenSpec no deja archivar.</p></div>
+    <div class="tarjeta"><h3><span>3</span>Lo que no está escrito, no se vigila</h3><p>Si un cambio rompe algo antiguo que no estaba escrito, OpenSpec no se entera. Eso lo vigilan <b>las pruebas</b> (los tests).</p></div>
+  </div>
+  <pre class="peq" style="margin-top:18px"><span class="f">El aviso 2, en la terminal</span><span class="c">$</span> openspec archive cambiar-cuota
+tarifa-impuesto <span class="v">MODIFIED failed</span> for header "### Requirement: Cálculo de la cuota" - <span class="v">not found</span>
+Aborted. No files were changed.</pre>
+  <aside class="notas">
+    <p>Uno. Después del primer cambio, la spec de una clase tiene un requisito y la clase hace veinte cosas. Un requisito es una cosa que el programa debe cumplir. Para todo lo que falta, manda el código. Hay que decírselo a las personas y también a la IA: si no, puede dar por hecho que lo que no ve escrito no existe.</p>
+    <p>Dos. Cada cambio dice qué requisitos añade (ADDED) y cuáles modifica (MODIFIED). MODIFIED solo vale para requisitos que ya están escritos en openspec/specs/. Si se intenta modificar uno que nunca se escribió, «openspec validate» avisa y «openspec archive» se niega con el mensaje de la pantalla, sin cambiar ningún archivo. El mismo cambio con ADDED se archiva bien. No es un error de quien lo escribe: en código antiguo, ADDED quiere decir «es la primera vez que lo escribimos».</p>
+    <p>Tres. OpenSpec solo conoce lo que está escrito. Antes de tocar una parte antigua conviene mirar qué pruebas tiene. Si no tiene, la primera tarea del cambio es escribirlas.</p>
+    <p>El aviso dos está comprobado a mano con OpenSpec 1.17.0. Los avisos uno y tres son experiencia, no documentación.</p>
+  </aside>
+</section>
+
+<section data-titulo="Cuatro costumbres para el código antiguo">
+  <div class="etiqueta">Apéndice · Qué hacer</div>
+  <h2>Cuatro costumbres para el código antiguo</h2>
+  <div class="rejilla">
+    <div class="tarjeta"><h3><span>1</span>Mira antes de proponer, y déjalo escrito</h3><p>Pide a la IA que lea esa parte y te la explique (skill <code>openspec-explore</code>). Después, que lo apunte en el <code>## Context</code> del <code>design.md</code>.</p></div>
+    <div class="tarjeta"><h3><span>2</span>Escribe también lo antiguo que tu cambio necesita</h3><p>Si tu cambio se apoya en algo que no puede romperse, ponlo como un requisito más del mismo cambio, con su prueba.</p></div>
+    <div class="tarjeta"><h3><span>3</span>Lo que puede decir un programa, no se lo preguntes a la IA</h3><p>Qué clases hay y de cuáles dependen lo saca un programa corriente: siempre igual y sin inventar. Ejemplo: <code>mvn adujava:migrar</code>.</p></div>
+    <div class="tarjeta"><h3><span>4</span>Dale a la IA un plano general</h3><p>Qué tecnologías usamos, dónde está cada cosa y un aviso: «las specs no lo cubren todo». En <code>AGENTS.md</code> o en <code>context:</code> de <code>openspec/config.yaml</code>.</p></div>
+  </div>
+  <aside class="notas">
+    <p>Uno. «openspec-explore» es otra skill de OpenSpec: la IA lee una parte del código y la explica, sin cambiar nada. Es una conversación: no guarda nada si no se le pide. Por eso hay que pedirle que lo deje escrito en el apartado «Context» del design.md, que está para contar cómo están las cosas hoy. Así se guarda con el cambio y no se pierde al cerrar la conversación.</p>
+    <p>Dos. No se trata de escribir todo lo de alrededor: solo lo que el cambio toca o necesita. Si el cambio depende de que algo antiguo siga funcionando igual, se escribe como un requisito más, con su prueba.</p>
+    <p>Tres. Qué clases hay, cuáles dependen de cuáles y cuáles tienen pruebas lo puede sacar un programa corriente, que da siempre la misma respuesta y no inventa. Es lo que hace el primer cambio de la cadena de la demo.</p>
+    <p>Cuatro. La IA empieza cada conversación sin saber nada del proyecto. Un texto corto con las tecnologías, dónde está cada cosa y las normas de la casa le ahorra adivinar.</p>
+    <p>Las costumbres uno, tres y cuatro salen de la documentación de OpenSpec 1.17.0 (docs/explore.md, docs/existing-projects.md y docs/customization.md). La dos es experiencia.</p>
+  </aside>
+</section>
+
+<section data-titulo="Lo habéis visto en la demo">
+  <div class="etiqueta">Apéndice · El ejemplo</div>
+  <h2>Lo habéis visto en la demo</h2>
+  <div class="cols">
+    <div>
+      <h3>La spec, recién archivada</h3>
+      <pre class="peq par"><span class="f">openspec/specs/tarifa-impuesto/spec.md</span>## Requirements
+
+<span class="k">### Requirement: Tipo marginal de una base</span>
+<span class="c">  #### Scenario: Base en el primer tramo
+  #### Scenario: Base en el límite de un tramo
+  #### Scenario: Base en el tercer tramo
+  #### Scenario: Base negativa</span></pre>
+      <p class="peq suave" style="margin-top:10px">Un requisito, con sus cuatro ejemplos. Nada más.</p>
+    </div>
+    <div>
+      <h3>La clase</h3>
+      <pre class="peq par"><span class="f">TarifaImpuesto.java</span>public class TarifaImpuesto {
+
+<span class="v">  // estaba desde el principio: sin spec</span>
+  public BigDecimal calcularCuota(…)
+
+<span class="s">  // lo nuevo: está en la spec</span>
+  public BigDecimal tipoMarginal(…)
+}</pre>
+      <p class="peq suave" style="margin-top:10px">Dos métodos. Uno de ellos no aparece en ninguna spec.</p>
+    </div>
+  </div>
+  <div class="clave" style="font-size:20px">En el <code>design.md</code> del cambio quedó apuntado lo que ya había: <span class="cita">«<code>TarifaImpuesto</code> ya tiene […] un único método público, <code>calcularCuota</code>.»</span></div>
+  <aside class="notas">
+    <p>Es lo que quedó en el repositorio al archivar el cambio «tipo-marginal». La spec tiene un requisito, con sus cuatro ejemplos. La clase tiene dos métodos públicos.</p>
+    <p>«calcularCuota» lleva ahí desde el principio, funciona, tiene sus pruebas y no aparece en ninguna spec. Eso es el código antiguo: el mapa tiene una calle y la otra existe igual.</p>
+    <p>En el design.md del cambio quedó apuntado lo que ya había, sin hacer un trabajo aparte. Es la primera costumbre de la diapositiva anterior.</p>
+    <p>El día que alguien cambie «calcularCuota», ese cambio escribirá su requisito, y entrará como ADDED.</p>
+  </aside>
+</section>
+
+<section data-titulo="Lo que sigue sin respuesta">
+  <div class="etiqueta">Apéndice · Con franqueza</div>
+  <h2>Lo que sigue sin respuesta</h2>
+  <ul>
+    <li>El código dice <b>qué hace</b>. No dice <b>por qué</b>.</li>
+    <li>Ese porqué está en la cabeza de las personas y en documentos sueltos.</li>
+    <li>A partir de ahora queda escrito. Lo de antes hay que <b>preguntarlo, y apuntarlo</b> cuando se averigüe.</li>
+  </ul>
+  <div class="clave" style="margin-top:30px;font-size:25px">No hace falta documentar el pasado para empezar.<br><b>Hace falta dejar de perder lo que vamos aprendiendo.</b></div>
+  <aside class="notas">
+    <p>Leyendo el código se puede saber qué hace. No se puede saber por qué se hizo así: qué norma lo pedía o qué problema se quiso evitar. Eso no lo recupera ninguna herramienta.</p>
+    <p>Lo que sí se puede hacer desde mañana: cada vez que alguien averigüe por qué algo antiguo es como es, dejarlo escrito en el cambio que le hizo preguntarlo, en el «Why» de la propuesta o en el «Context» del diseño.</p>
+    <p>Con el tiempo, los cambios archivados son la memoria del proyecto.</p>
+  </aside>
+</section>
+
+</div>
+
+<div id="barra"></div>
+<div id="panel"><h4 id="panel-t">Notas</h4><div id="panel-c"></div></div>
+<div id="ayuda">← → navegar · N notas · F pantalla completa</div>
+
+<script>
+(function(){
+  const s=[...document.querySelectorAll('#escenario > section')];
+  const barra=document.getElementById('barra'),panel=document.getElementById('panel'),pc=document.getElementById('panel-c'),pt=document.getElementById('panel-t');
+  s.forEach((el,i)=>{
+    if(!el.classList.contains('seccion')&&!el.classList.contains('pausa')){
+      const p=document.createElement('div');p.className='pie';
+      p.innerHTML='<span>Apéndice · El código que ya teníamos</span><span>'+(i+1)+' / '+s.length+'</span>';el.appendChild(p);
+    }
+  });
+  let i=Math.max(0,Math.min(s.length-1,(parseInt(location.hash.slice(1))||1)-1));
+  function escala(){const k=Math.min(innerWidth/1280,innerHeight/720);s.forEach(e=>e.style.transform='scale('+k+')');}
+  function ir(n){
+    i=Math.max(0,Math.min(s.length-1,n));
+    s.forEach((e,j)=>e.classList.toggle('activa',j===i));
+    barra.style.width=((i+1)/s.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));
+    const n2=s[i].querySelector('aside.notas');
+    pt.textContent='Notas · '+(i+1)+' / '+s.length+' · '+(s[i].dataset.titulo||'');
+    pc.innerHTML=n2?n2.innerHTML:'<p style="color:#888">Sin notas.</p>';
+  }
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();ir(i+1);}
+    else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();ir(i-1);}
+    else if(e.key==='Home')ir(0); else if(e.key==='End')ir(s.length-1);
+    else if(e.key==='n'||e.key==='N')panel.classList.toggle('on');
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  });
+  addEventListener('click',e=>{if(e.target.closest('#panel'))return; e.clientX>innerWidth/3?ir(i+1):ir(i-1);});
+  addEventListener('resize',escala);
+  escala();ir(i);
+})();
+</script>
+</body>
+</html>
