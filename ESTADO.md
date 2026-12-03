@@ -97,3 +97,17 @@ Riesgos señalados al usuario:
 7. **Versión:** se enseña la 1.17.0 con la 2.3.0 publicada el 2-12-2026.
 
 Orden propuesto: fecha → ejemplo del usuario → guion de una página para su visto bueno → pruebas → diapositivas (repaso una a una) → demos y ensayo → PPTX.
+
+#### Anotación del usuario a la evaluación: el legado y `nvk/llm-wiki` (2026-12-03)
+
+- Sobre «OpenSpec no documenta el legado; solo hace que lo no documentado deje de crecer»: **hay que decirlo** en el curso.
+- **Idea A del usuario:** que `nvk/llm-wiki` ingiera el código anterior a OpenSpec y que el `AGENTS.md` sepa qué está dónde.
+- **Idea B del usuario:** que `nvk/llm-wiki` se actualice tras cada `archive-change` con `openspec/specs` y el archivo de cambios, y que el código fuente solo lo compile para lo anterior a OpenSpec.
+
+Comprobado por Claude en `nvk/llm-wiki` (clon de solo lectura, v1.0.0, último commit del 25-10-2026):
+
+- Es un conjunto de skills y comandos (instrucciones para el agente), **sin dependencias**: la compilación la hace el propio modelo con sus herramientas. Flujo: fuentes inmutables en `raw/` → artículos compilados en `wiki/` con referencias cruzadas y nivel de confianza → consulta, `lint`, auditoría. La verificación es solo humana («Human-only verification»).
+- **Está pensado para bases de conocimiento de investigación** (web, artículos, PDF, tuits). Su ingesta de Git es para **repositorios de documentos** (specs, propuestas, docs; ejemplo `bitcoin/bips`), excluye binarios, y de una URL de repositorio extrae nombre, descripción y README. **No está diseñado para ingerir código fuente.**
+- **OpenCode:** se instala como archivo de instrucciones por URL (se descarga en cada sesión: en el corporativo sin internet haría falta una copia local). El README lo llama «portable best-effort preset», sin prueba de calidad ligada a un modelo; el proyecto es «Claude-first». Por defecto la wiki vive fuera del proyecto (`~/wiki`); con `--local` vive en `.wiki/` dentro del proyecto.
+
+Opinión de Claude (pendiente de respuesta): la separación en dos capas es coherente (specs: normativas y revisadas; wiki: descriptiva y compilada por la IA), pero (1) es una segunda herramienta nueva, sin probar con Qwen ni con código, en un curso que ya abarca demasiado; (2) una wiki del legado que nadie revisa es «vibe speccing» con otro nombre: debe presentarse como mapa, no como verdad; (3) la idea B duplica `openspec/specs`, que ya es el conocimiento consolidado (mejor enlazar que recompilar); (4) la frontera «código anterior a OpenSpec» no es estable, porque los cambios tocan archivos que ya existían; (5) para 3 millones de sentencias SQL, un inventario determinista hecho con un script encaja mejor con «los hechos, con código» del curso de OpenCode. Propuesta: contarlo como escalera (explorar antes de cada cambio → mapa en `AGENTS.md` y `context:` de `openspec/config.yaml` → inventario con script → wiki compilada como línea experimental).
