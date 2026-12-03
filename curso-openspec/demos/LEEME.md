@@ -140,6 +140,8 @@ OpenCode abierto en `ADTR`. Las skills se cargan nombrándolas con `@` en el pro
    openspec archive tipo-marginal -y
    ```
 
+   > Di: «Fijaos: la spec tiene un requisito y la clase hace más cosas. Eso es el código antiguo; el detalle está en el apéndice.»
+
 **Plan B:** si un paso se atasca, se copia la etapa que lo da por hecho y se sigue desde ahí. Por ejemplo, para tener ya los cuatro artefactos:
 
 ```powershell
