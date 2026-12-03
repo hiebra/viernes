@@ -66,7 +66,9 @@
 8. Sobre las dos citas de la documentación («When the requirements live only in a chat thread, the AI fills gaps with guesses», `faq.md`; la exploración como base de la propuesta, «not throwaway chat», `explore.md`): **esto hay que recogerlo en la presentación**.
 9. Sobre «el riesgo de *vibe speccing*» (specs que escribe la IA y nadie lee): **esto también hay que recogerlo en la presentación**.
 10. Sobre «di también cuándo no conviene; un cambio de una línea o una exploración no necesitan spec»: **él apuntaría a la opción `skip_specs`, si encontramos ventajas realistas de usar siempre OpenSpec (para todos los cambios)**. Lo considera **muy importante**, porque habría que reflejarlo en el `AGENTS.md` y, quizá, usar una skill específica para personalizar OpenSpec para el departamento o para un proyecto concreto. (Por comprobar en las fuentes de la 1.17.0: qué es exactamente `skip_specs` y cómo se configura.)
+11. Sobre «*iterative not waterfall*»: **esencial**. Y aquí entroncaría un tema que **HAY QUE ENSEÑAR: la dimensión de cada cambio y cómo obtenerla**. Qué es un cambio y qué son dos. Cómo conocer la diferencia. Cómo evitar cambios con una dimensión incorrecta.
 
 #### Temas que el curso debe responder (anotados aparte por el usuario)
 
 - **Funcionalidad anterior a la adopción de OpenSpec** (2026-12-03): hay que dar una respuesta a cómo se usa OpenSpec con lo que ya existía antes de adoptarlo. ¿Qué se puede hacer? ¿Cómo? (Fuente por revisar: `curso-openspec/fuentes/docs/existing-projects.md`.)
+- **La dimensión de un cambio** (2026-12-03, anotación 11; el usuario lo marca como algo que HAY QUE ENSEÑAR): qué es un cambio y qué son dos, cómo conocer la diferencia y cómo evitar cambios con una dimensión incorrecta.
