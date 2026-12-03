@@ -65,6 +65,7 @@
 7. Sobre «`AGENTS.md` y las skills dicen cómo trabajamos»: **hay que valorar la posibilidad de usar una skill que favorezca el paso a paso**: `new-change`, `continue-change`, `apply-change` (tarea a tarea).
 8. Sobre las dos citas de la documentación («When the requirements live only in a chat thread, the AI fills gaps with guesses», `faq.md`; la exploración como base de la propuesta, «not throwaway chat», `explore.md`): **esto hay que recogerlo en la presentación**.
 9. Sobre «el riesgo de *vibe speccing*» (specs que escribe la IA y nadie lee): **esto también hay que recogerlo en la presentación**.
+10. Sobre «di también cuándo no conviene; un cambio de una línea o una exploración no necesitan spec»: **él apuntaría a la opción `skip_specs`, si encontramos ventajas realistas de usar siempre OpenSpec (para todos los cambios)**. Lo considera **muy importante**, porque habría que reflejarlo en el `AGENTS.md` y, quizá, usar una skill específica para personalizar OpenSpec para el departamento o para un proyecto concreto. (Por comprobar en las fuentes de la 1.17.0: qué es exactamente `skip_specs` y cómo se configura.)
 
 #### Temas que el curso debe responder (anotados aparte por el usuario)
 
