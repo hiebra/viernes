@@ -68,6 +68,11 @@ def preparar(origen, proyecto):
     shutil.copytree(origen, proyecto)
     sh(["git", "init", "-q", "-b", "prod"], proyecto)
     sh([OPENSPEC, "init", "--tools", "opencode", "."], proyecto)
+    # Sin el flujo ampliado (openspec config profile) no hay new-change ni continue-change,
+    # y el modelo carga openspec-propose sin avisar: mejor parar aquí.
+    for s in ("new-change", "continue-change", "apply-change"):
+        if not (proyecto / ".opencode" / "skills" / f"openspec-{s}").is_dir():
+            sys.exit(f"Falta la skill openspec-{s}: activa el flujo ampliado con «openspec config profile».")
     shutil.copytree(DEMOS / "ADTR" / "openspec", proyecto / "openspec", dirs_exist_ok=True)
     (proyecto / "opencode.jsonc").write_text(json.dumps(PROVEEDOR, indent=2), encoding="utf-8")
     sh(["git", "add", "-A"], proyecto)
