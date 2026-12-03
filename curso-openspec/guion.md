@@ -30,7 +30,7 @@ Para programadores júnior y para quien no ha usado IA. Cada palabra nueva se ex
 
 | Hora | Min | Qué | Cómo |
 |---|---|---|---|
-| 10:00 | 10 | Qué veremos hoy. Una pregunta: «¿dónde está lo que acordaste ayer con la IA?». | Diapositivas |
+| 10:00 | 10 | Qué veremos hoy. Una pregunta con tres respuestas: «¿cómo le encargas hoy un trabajo a la IA?» (se lo pido y acepto lo que me da; le pido antes un plan y lo reviso; lo dejo escrito antes de que programe). | Diapositivas |
 | 10:10 | 20 | El problema: programar «a ojo», el plan que se queda en el chat y la conversación que se estropea cuanto más la necesitas. Por qué pasa. | Diapositivas |
 | 10:30 | 15 | La salida: escribir antes de programar. El repositorio guarda lo acordado; el chat es un borrador. Dos frases de la documentación de OpenSpec que lo dicen. | Diapositivas |
 | 10:45 | 15 | OpenSpec en cuatro ideas: spec, cambio, aplicar y archivar. La carpeta `openspec/`. Se maneja con cuatro skills (se explica qué es una skill). | Diapositivas |
