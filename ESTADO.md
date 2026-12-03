@@ -15,6 +15,7 @@
 - **Formato:** PPTX como entregable. Se empieza de cero, aprendiendo de `hiebra/jueves`. Sin plantilla ni marca que respetar.
 - **Sin prácticas de los asistentes:** será teórico, **pero tienen que ver algo** (demos del ponente).
 - **Ejemplo para las demos:** el usuario tiene uno en mente; pendiente de que lo cuente.
+- **El curso va más allá de OpenSpec** (dicho el 2026-12-03): pendiente de que el usuario concrete el enfoque (¿desarrollo guiado por especificaciones en general, con OpenSpec como herramienta?).
 
 #### Heredado del curso de OpenCode (`hiebra/jueves`, ver su `ESTADO.md`)
 
