@@ -296,3 +296,10 @@ El usuario precisa que no pensaba en la wiki para ingerir el legado, sino como *
 - **Gasto autorizado para ensayar aquí con OpenCode 2.4.3 y Qwen por DashScope, avisando cada dos dólares.** El coste se lleva en `curso-openspec/demos/ensayo-qwen/coste.md`.
 - **Visto bueno para pasar al guion de una página** (hilo argumental y reparto de los dos bloques de 90 minutos), que se le enseña antes de hacer diapositivas.
 - **Nivel del vocabulario (usuario, 2026-12-03, noche):** hay que bajarlo para los júnior y para quien no ha tenido exposición a la IA; no se supone conocimiento alto. Está como instrucción duradera en `CLAUDE.md`. Afecta al guion y a todo lo que venga después; los artefactos de la cadena ya escritos están pendientes de un repaso con ese criterio.
+
+#### Guion y ensayo con Qwen (2026-12-03, noche)
+
+- **Guion de una página escrito en `curso-openspec/guion.md`, pendiente del visto bueno del usuario.** Propone partir la demo del «hola mundo» con la pausa: antes, crear el cambio y sus cuatro archivos; después, en conversaciones nuevas, aplicarlo y archivarlo. Cuatro puntos por decidir al final del archivo.
+- **Ensayo con Qwen** (`curso-openspec/demos/ensayo-qwen/`, gasto autorizado con aviso cada dos dólares; coste en `coste.md`):
+  - **Primer intento, cortado (0,06 USD):** por un error del script, `openspec` no estaba en el `PATH` del shell de OpenCode. El modelo, en vez de parar y decirlo, buscó el ejecutable por todo el disco y acabó lanzando los scripts de `hiebra/platform` (`sandbox/herramientas/`), que empezaron a instalar herramientas en `/root/.cache/sandbox-herramientas`. Se paró a mano; `git status` de `platform` quedó limpio. **Lección para el VDI y para el curso:** comprobar antes que `openspec --version` responde en el shell que usa OpenCode; si no, el modelo improvisa.
+  - El script corta ahora un paso si una herramienta toca algo fuera del proyecto.

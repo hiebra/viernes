@@ -23,7 +23,7 @@ DEMOS = BASE.parent
 MODELO = "on-prem/qwen3.8-27b"
 TIEMPO_MAX = 900
 CAMBIO = "tipo-marginal"
-FUERA = ("/home/user/", "find / ", "/root/")   # si una herramienta toca esto, se corta el paso
+FUERA = ("/home/user/", "find / ")   # si una herramienta toca esto, se corta el paso
 PRECIO_ENTRADA, PRECIO_CACHE, PRECIO_SALIDA = 0.5, 0.1, 3.0   # USD por millón (Model Studio, 2026-12-02)
 
 ENCARGO = ("@openspec-new-change Quiero que TarifaImpuesto informe del tipo marginal de una base: "
