@@ -218,3 +218,11 @@ Respuesta de Claude (pendiente del visto bueno del usuario):
 - **El punto débil es la exploración:** vive en el chat hasta que se captura, así que en un trabajo de calado el *chat hell* está justo antes del primer `proposal.md`. Esta sesión es el ejemplo: unas dos horas de exploración que se han salvado por cosechar a mano en el repositorio tras cada intercambio, no por `explore`. Recomendación para el departamento: en una exploración larga, capturar pronto y a menudo.
 - **Dónde puede vivir la cadena:** (a) un archivo propio en el repositorio, fuera de los artefactos de OpenSpec (lo que hace este `ESTADO.md`); (b) crear ya todos los eslabones con `new-change` y solo su `proposal.md` (los ve `openspec list`, pero envejecen); (c) el esquema `epic-driven` de la comunidad, como mucho de pasada.
 
+
+#### ¿Puede la wiki cubrir el hueco de la era anterior al SDD? (pregunta del usuario, 2026-12-03; opinión de Claude, pendiente de su respuesta)
+
+- **Ingerir en bloque el código anterior: no.** Daría una paráfrasis del código hecha por el modelo, sin revisar, que envejece y aporta poco frente a OpenGrok, el goal determinista y un `explore` a demanda; con riesgo de falsa confianza. Además, `nvk/llm-wiki` no está diseñado para código.
+- **Para lo que no está en el código, sí:** el hueco real de esa era no es qué hace el código (eso lo dice el código), sino **por qué** (intenciones, reglas de negocio, historia, decisiones). Eso solo sale de documentos y de personas, que es para lo que está hecha una wiki así.
+- **Lo más prometedor: que la wiki recoja lo que cada `explore` descubre del legado**, cambio a cambio, igual que crecen las specs. `explore` no escribe nada y lo que averigua de una zona antigua se pierde con el chat: guardarlo evita volver a explorar lo mismo en cada sesión.
+- **Condiciones:** la wiki orienta y el código decide (como ya dice el `openspec/config.yaml` de `hiebra/platform`), con revisión humana. **Sin demostrar:** que funcione con Qwen y a la escala del departamento.
+- Para el curso no cambia la decisión: mención residual. Frase posible: «lo que la exploración descubre del legado hay que guardarlo en algún sitio; una wiki es un candidato».
