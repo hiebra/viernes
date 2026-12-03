@@ -53,3 +53,7 @@
 - ¿Cómo tratar la obsolescencia de los comandos en la 1.17.0 y la existencia de la 2.x?
 - ¿Cómo se instala OpenSpec en el entorno corporativo sin internet (binario, npm a través de Nexus)?
 - Fecha del curso.
+
+#### Anotaciones del usuario a la crítica (2026-12-03; se revisan todas juntas cuando avise de que ha terminado)
+
+1. Sobre «el modo plan es justo lo contrario del vibe coding»: él lo ve más como **«un primer paso hacia el camino correcto»**. Hay que argumentar a dónde no llega ese primer paso y por qué no es suficiente en un **entorno crítico con 3 millones de sentencias SQL**.
