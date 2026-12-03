@@ -88,6 +88,7 @@ pre.envuelve{white-space:pre-wrap}
 .opcion{padding:26px 28px 30px}
 .opcion .num{font-size:64px;font-weight:800;line-height:1;color:var(--acento);margin-bottom:14px}
 .opcion p{font-size:27px;line-height:1.3}
+.modo-plan{color:#5c9cf5;font-weight:700}
 .pordecidir{position:absolute;right:40px;top:22px;border:2px dashed #d97706;background:#fff7e6;color:#92400e;font-size:15px;font-weight:700;padding:6px 14px;border-radius:8px}
 </style>
 </head>
@@ -191,15 +192,16 @@ pre.envuelve{white-space:pre-wrap}
   <div class="etiqueta">El problema</div>
   <h2>Pensar antes un plan: un primer paso</h2>
   <ul>
-    <li>Antes de tocar nada, le pides a la IA que <b>explore y proponga un plan</b>.</li>
-    <li>OpenCode trae un modo de trabajo para eso, <code>plan</code>: mira y planifica sin cambiar los archivos del proyecto.</li>
-    <li>Es mucho mejor que ir a ojo: lees el plan, lo corriges y después se programa.</li>
+    <li>Antes de tocar nada, le pides a la IA que <b>proponga un plan</b>.</li>
+    <li>OpenCode trae un modo de trabajo para eso, <span class="modo-plan">Plan</span>: mira y planifica sin cambiar archivos.</li>
+    <li>Es mejor que ir a ojo: lees el plan, lo corriges y después se genera el código.</li>
   </ul>
-  <div class="aviso"><b>Pero ¿dónde queda el plan?</b> En la conversación. Si la cierras, o si mañana la retoma un compañero, el plan ya no está.</div>
+  <div class="aviso">El plan <b>se queda en la conversación</b> y, por ello, <b>es efímero por naturaleza.</b> La prueba de que no conviene dejar el plan en la conversación es que OpenCode hace una excepción con eso: el modo <span class="modo-plan">Plan</span> no puede crear archivos, pero sí puede guardar el plan, si se lo pides, en una carpeta específica: <code>~/.opencode/plan</code>.</div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:14 – 10:18 · 4 min</b></p>
     <p>El modo plan va en la buena dirección: primero pensar, después hacer. Lo que le falta es un sitio donde dejar lo pensado.</p>
     <p>Dato comprobado en la documentación de OpenCode 2.4.3, que lo llama agente <code>plan</code>: «explora y planifica sin editar los archivos normales del proyecto».</p>
+    <p>La carpeta de los planes, comprobada en el programa de OpenCode 2.4.3: <code>.opencode/plan</code> dentro de la carpeta personal del usuario. El modo Plan solo escribe ahí, y solo si se lo pide el usuario. Fijaos: está fuera del repositorio, así que sigue viéndolo solo quien lo creó.</p>
     <p>Adelanto: lo de hoy es el modo plan, pero con el plan escrito en el repositorio y revisado por una persona.</p>
   </aside>
 </section>
