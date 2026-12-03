@@ -1,5 +1,22 @@
 # Estado
 
+## Cómo retomar en una sesión nueva (relevo del 2026-12-03, ~20:15 hora peninsular)
+
+1. **El curso es el viernes 4-12-2026, de 10:00 a 13:30** (pausa de 11:30 a 12:00), por Zoom, para unas 250 personas: programadores y jefes de proyecto, el mismo público y montaje que el curso de OpenCode del jueves. El entregable es un **PPTX**. Queda una noche.
+2. **Lee `CLAUDE.md` y `mapa.md`.** Regla principal: **no adelantarse** (proponer, esperar el visto bueno y solo entonces hacer). Este archivo es cronológico: lo de abajo es el detalle de cómo se llegó aquí; este apartado manda si hay contradicción.
+3. **Tesis del curso (cerrada):** el *vibe coding* y el modo plan (un primer paso que no basta en un entorno crítico con 3 millones de sentencias SQL) llevan al **«chat hell»**: conocimiento y decisiones atrapados en una conversación que se degrada cuanto más la necesitas. El **SDD** es la salida: el repositorio como base de conocimiento y el chat como artefacto efímero (una transacción sin consolidar). OpenSpec 1.17.0 es la herramienta, usada **con skills invocadas explícitamente** (`openspec-new-change`, `openspec-continue-change`, `openspec-apply-change` tarea a tarea), no con los comandos `/opsx:*` (obsoletos en la 1.17.0).
+4. **Decidido para las demos (2026-12-03):** el ejemplo es **la solución del jueves** (migración de AduJava a JavaDit: `/a2j/migra`, `/a2j/comprueba`, skill `servicio-javadit`, agents `a2j/migrador` y `a2j/revisor`, proyectos `ADTR` y `TRIB-CALC`; material en `hiebra/jueves`, rama `claude/fervent-hamilton-73do8w`, carpeta `curso-opencode/demos/`) **más el paso determinista inicial** que dice qué clases se pueden migrar (referencia de comportamiento: el goal `mvn adujava:migrar` de `hiebra/platform`, `sandbox/infra/adujava-maven-plugin/` y `sandbox/README.md`; solo lectura, hay que volver a añadir el repositorio a la sesión). Se enseña **especificándola con una cadena de cambios bien dimensionados**, diciendo claramente que es «así la especificaríamos» (la solución ya existe).
+5. **SIGUIENTE PASO, ya autorizado por el usuario: preparar la cadena de cambios.**
+   - Con OpenSpec 1.17.0 (en el scratchpad de la sesión: `npm pack @fission-ai/openspec@1.17.0` y `npm install` del `.tgz`; Node 22 ya está; variables `OPENSPEC_NO_UPDATE_CHECK=1 OPENSPEC_TELEMETRY=0 CI=1`; proyecto con `openspec init --tools none .` o con `--tools opencode` para tener las skills; cambios con `openspec new change <nombre>`), validando cada cambio con `openspec validate <cambio> --strict`.
+   - La cadena propuesta por Claude era para la solución completa de `platform` (clasificar, ficha, radiografía, migrar, revisar, juzgar). **Hay que ajustarla a la solución del jueves**: orientativamente, (1) clasificar las clases de un repo (determinista), (2) dar la ficha de una clase migrable, (3) migrar una clase (crear el servicio y dejar la clase AduJava derivando en él), (4) comprobar una migración sin poder modificarla. Enseñar la lista ajustada al usuario en dos líneas antes de escribirla.
+   - Artefactos en español, con los encabezados estructurales y `SHALL`/`MUST` en inglés. Cada eslabón: una intención que cabe en una frase; preferir deltas `ADDED` y dejar a propósito un eslabón que modifique (`MODIFIED`) algo de otro sin archivar, para enseñar la regla del orden y del `sync`.
+   - Dejar **un eslabón sin hacer** para que el usuario lo haga en directo, y llevar **uno pequeño hasta aplicarlo**. Estados preparados por etapa (ramas o etiquetas), como en las demos del jueves (fuentes y script en el repositorio, sin repositorios git anidados).
+   - Va en `hiebra/viernes`, en `curso-openspec/demos/` (actualizar `mapa.md`). `hiebra/platform` y `hiebra/jueves` no se tocan.
+6. **Después:** guion de una página (hilo argumental y reparto de los dos bloques de 90 minutos) para el visto bueno del usuario → borrador HTML completo con notas del orador → repaso rápido → PDF y PPTX con las herramientas de `hiebra/jueves` (`curso-opencode/herramientas/`: `capturar.js`, `pptx-imagenes.js`, `todas.js`, `pdf.js`) → ensayo del usuario en el VDI antes de las 10:00.
+7. **Recorte propuesto** (apartado «Fecha y recorte»): el usuario no lo ha objetado, pero tampoco lo ha confirmado expresamente.
+8. **Preguntas abiertas para el usuario:** qué tiene ya funcionando en el VDI (OpenSpec 1.17.0, flujo ampliado, su `openspec-apply-change` tuneado); qué caso tiene en mente para el `sync`; si los asistentes hicieron el curso de OpenCode.
+9. **Temas que el curso debe tratar** (detalle más abajo): el legado (decir la verdad incómoda; escalera; `nvk/llm-wiki` solo de pasada), la dimensión del cambio y la cadena (cohesión y acoplamiento), el riesgo de *vibe speccing*, `skip_specs` y la ceremonia proporcional, cuándo se archiva y cuándo se sincroniza, el `AGENTS.md` para repositorios con OpenSpec, las citas de la documentación sobre el chat, la versión (1.17.0 frente a 2.x) y **el flujo para trabajos de mayor calado** (apartado final).
+
 ## En curso
 
 ### Presentación para un curso de tres horas sobre OpenSpec (pedido el 2026-12-03)
@@ -170,3 +187,28 @@ Conclusiones propuestas (pendientes del visto bueno del usuario):
 - **Medida concreta del acoplamiento entre eslabones:** si el siguiente solo añade (`ADDED`), son independientes y se archivan en cualquier orden; si modifica o renombra algo de un cambio sin archivar, dependen: orden o `sync`.
 - Mientras un cambio espera a producción, `openspec/specs/` va por detrás del desarrollo: el agente tiene que leer también los deltas de los cambios activos, y eso debe decirlo el `AGENTS.md` (el `CLAUDE.md` de `hiebra/platform` ya lo hace).
 - **Duda por confirmar:** qué caso tiene en mente el usuario para el `sync` (¿B sube a producción antes que A?), porque si los dos están en producción basta con archivar en orden.
+
+#### Decisiones y anotaciones del usuario antes del cambio de sesión (2026-12-03, ~20:00)
+
+- **Decidido:** se especifica **la solución del jueves más el paso determinista**, y **Claude prepara la cadena de cambios**.
+- **Añadir a la política de archivado:** el archivado puede ser **incluso posterior** al pase a producción (por ejemplo, en los *hotfixes*: primero sube el arreglo y después se archiva).
+- **El usuario quiere cambiar de sesión ahora.** Es, además, la prueba en vivo de la tesis: se cierra la conversación y no se pierde nada porque todo está en el repositorio.
+
+#### Reflexión del usuario: ¿cómo habría sido esta sesión con OpenSpec ya instalado? (2026-12-03)
+
+Pregunta del usuario: ¿esto habría sido un `explore`, y la cosecha que Claude hace a mano (este `ESTADO.md`), un `proposal.md`? ¿Un plan completo? ¿Los varios planes de la cadena de cambios? Porque, si es así, **el flujo `new-change` → `continue-change` solo valdría para cambios quirúrgicos y habría que documentar un flujo para cambios de mayor calado**.
+
+Comprobado en las fuentes de la 1.17.0 (`docs/explore.md`, `docs/customization.md`):
+
+- `explore` es «a **conversation**, not a generator»: «It writes nothing unless you ask, or say yes when it offers», y «Explore doesn't archive into anything»: al empezar un cambio, la IA «carries the context from your conversation into the artifacts». Si se le pide, captura: crea el cambio y escribe solo los artefactos que se le nombren.
+- El esquema por defecto (`spec-driven`) **no tiene ningún artefacto por encima del cambio** (ni hoja de ruta ni épica). Existe un esquema de la comunidad, `epic-driven` (de terceros, no incluido en OpenSpec, sin probar): visión, historias y hoja de ruta, y cada historia pasa por el flujo normal.
+
+Respuesta de Claude (pendiente del visto bueno del usuario):
+
+- **Sí, habría sido un `explore`**: un problema sin plan, requisitos difusos, alcance por medir.
+- **La cosecha no es un `proposal.md`**; mezcla cuatro cosas con casas distintas: (1) contexto y reglas duraderas del proyecto (público, entorno, política de archivado) → `openspec/config.yaml` (`context:`, `rules:`) y `AGENTS.md`; (2) **la cadena de cambios** → sin casa en el esquema por defecto; (3) el porqué y el alcance de cada eslabón → el `proposal.md` de cada cambio, cuando le toque; (4) lo descartado y por qué → el `design.md` de algún cambio, o se pierde.
+- **Tampoco es un plan completo:** todos los artefactos de todo sería el cambio sobredimensionado del que avisa la documentación. Ni conviene escribir de entrada todos los planes de la cadena: los últimos eslabones cambiarán con lo que enseñen los primeros (iterativo, no en cascada). De entrada: el `proposal.md` del primer eslabón y la lista de la cadena, una frase por eslabón.
+- **Sobre su conclusión, de acuerdo a medias:** `new-change` → `continue-change` no vale solo para cambios quirúrgicos; es la unidad de ejecución de cualquier eslabón. Lo que falta es **el nivel de encima**: cómo una intención grande se convierte en cadena y dónde vive la cosecha mientras dura la exploración. Ese flujo sí hay que documentarlo, como una capa por encima y no como sustituto: `explore` largo → cosecha persistente y continua → cadena (eslabones con su frase y su orden) → por cada eslabón, `new-change` → `continue-change` → `apply-change` → archivado.
+- **El punto débil es la exploración:** vive en el chat hasta que se captura, así que en un trabajo de calado el *chat hell* está justo antes del primer `proposal.md`. Esta sesión es el ejemplo: unas dos horas de exploración que se han salvado por cosechar a mano en el repositorio tras cada intercambio, no por `explore`. Recomendación para el departamento: en una exploración larga, capturar pronto y a menudo.
+- **Dónde puede vivir la cadena:** (a) un archivo propio en el repositorio, fuera de los artefactos de OpenSpec (lo que hace este `ESTADO.md`); (b) crear ya todos los eslabones con `new-change` y solo su `proposal.md` (los ve `openspec list`, pero envejecen); (c) el esquema `epic-driven` de la comunidad, como mucho de pasada.
+
