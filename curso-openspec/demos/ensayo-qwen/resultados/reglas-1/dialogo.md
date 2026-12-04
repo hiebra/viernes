@@ -388,3 +388,53 @@ Antes de escribir `tasks.md`, la specs y el diseño dejan una cosa abierta sobre
 Mi recomendación: **TDD (tests primero)**, coherente con el diseño, donde los tests son la mitigación de la duplicación de lógica de tramos entre `calcularCuota` y `tipoMarginal`.
 
 El resto (granularidad de un solo grupo, nombres de tests siguiendo el estilo `camelCase` existente, verificación con `mvn verify -f ADTR/pom.xml -q -B` como marca AGENTS.md, sin tocar la Javadoc de clase) lo decido yo y lo dejo anotado al entregarte el archivo. Dime cómo lo quieres y lo escribo.
+
+## 17-resp (sesión ses_dc1019e2affeit5VnsNBD8baO7)
+
+**Usuario:** Tests primero.
+
+**Modelo** (97.0 s, 0.0430 USD, corte: fin):
+
+Tests primero, perfecto. Déjame revisar el pom del módulo para que la verificación documentada en las tareas sea exacta.
+
+El pom del módulo fuerza surefire y usa JUnit 5, así que `mvn verify -f ADTR/pom.xml -q -B` es la verificación correcta. Escribo `tasks.md`.
+
+Creado: **`tasks.md`** — planning completo (4/4, schema `spec-driven`).
+
+**Progreso:**
+
+| Artifact | Estado |
+|---|---|
+| proposal | ✅ done |
+| specs | ✅ done |
+| design | ✅ done |
+| tasks | ✅ done (recién creado) |
+
+**El archivo:** `openspec/changes/tipo-marginal/tasks.md` — dos grupos, dos tareas, orden TDD según tu respuesta:
+
+1. **Tests (rojo):** los 9 escenarios de la spec en `TarifaImpuestoTest`, verificados con el build fallando en compilación.
+2. **Implementación (verde):** el método en `TarifaImpuesto`, verificado con `mvn verify -f ADTR/pom.xml -q -B` todo en verde.
+3. **Workflow follow-up** (sin tracking): archivar con `/openspec-archive-change tipo-marginal` y verificar.
+
+**Puntos que decidí sin preguntar** (léelo entero en el archivo, no solo en este resumen):
+
+- **Dos tareas en total**, una por fase TDD: el cambio es un único método y sus tests; más granularidad no aportaría nada verificable distinto.
+- **Los 9 escenarios en una sola tarea (1.1):** son la unidad de tests del método nuevo y comparten la misma verificación (compilación que falla).
+- **Estilo de tests:** `assertEquals` con `BigDecimal` exactos a dos decimales (las constantes ya tienen esa escala), `assertThrows`, nombres `camelCase` como los existentes (`soloPrimerTramo`, `baseNegativa`...), y tests nuevos añadidos sin tocar los actuales de `calcularCuota`.
+- **Comando de verificación:** `mvn verify -f ADTR/pom.xml -q -B` (patrón de AGENTS.md aplicado a este módulo; el pom fuerza surefire sobre la configuración corporativa que salta tests).
+- **Sin Javadoc en el método nuevo** (como `calcularCuota`) y sin tocar la Javadoc de clase.
+- **Sin grupo final de integración:** no hay llamadores de producción a `TarifaImpuesto` y el build del módulo es la única verificación que queda.
+
+¿Lo revisas? Si quieres corregir algo, lo pongo en el archivo.
+
+## 18-ok (sesión ses_dc1019e2affeit5VnsNBD8baO7)
+
+**Usuario:** Aprobadas.
+
+**Modelo** (7.4 s, 0.0168 USD, corte: fin):
+
+¡Aprobado! 🎉
+
+Estado final del cambio `tipo-marginal` (schema `spec-driven`): **4/4 artifacts completos** — proposal, specs, design y tasks.
+
+La planificación está completa. Abre una sesión nueva y lanza `/openspec-apply-change tipo-marginal`.
