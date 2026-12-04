@@ -122,3 +122,64 @@ Revísalo y dime las correcciones; las meto en el archivo.
 **Modelo** (4.9 s, 0.0034 USD, corte: fin):
 
 El proposal está listo y guardado. Abre una sesión nueva y lanza /openspec-continue-change tipo-marginal.
+
+## 07-specs (sesión ses_dc1104138ffeHsflvuPRWNEmzB)
+
+**Usuario:** @openspec-continue-change tipo-marginal
+
+**Modelo** (431.9 s, 0.1050 USD, corte: fin):
+
+Using change: **tipo-marginal** (tú lo indicaste; para usar otro: `/openspec-continue-change <otro>`)
+
+Estado actual: `proposal` completado, `specs` listo para crearse (siguiente), `design` también listo, `tasks` bloqueado. Voy a crear el artefacto `specs`.
+
+La propuesta está hecha y el siguiente artefacto es `specs` (una spec por cada capability de la propuesta: `tarifa-progresiva`, nueva). Antes de nada, voy a leer el código existente para conocer el comportamiento actual de `calcularCuota` y revisar la estructura de specs del repo.
+
+Corrijo las rutas (errata en mi llamada):
+
+Tengo el contexto completo. La propuesta está hecha, no hay specs existentes en `openspec/specs/` (confirmo que `tarifa-progresiva` es una capability nueva), y el código actual de `TarifaImpuesto` me da el contrato existente de `calcularCuota`.
+
+**Lo que ya está decidido (propuesta + código):**
+
+- **Nuevo `tipoMarginal(BigDecimal base)`**: devuelve el tipo del tramo en el que cae la base, como `BigDecimal`: 0.10, 0.20 o 0.30.
+- **Semántica de límites**: cada límite pertenece al tramo inferior → 10.000 → 10 %, 30.000 → 20 %. Base 0 → 10 %.
+- **Errores**: base nula o negativa → `IllegalArgumentException`, igual que en `calcularCuota`.
+- **Tramos** (de la tarifa existente): hasta 10.000 → 10 %; de 10.000 a 30.000 → 20 %; más de 30.000 → 30 %.
+- **Cuota** (comportamiento existente, que la capability también cubre): progresiva (suma de la parte de cada tramo × su tipo), redondeada a 2 decimales HALF_UP; base 0 → cuota 0.00.
+- `calcularCuota` no cambia; no hay cambio rompedor.
+
+No veo huecos de comportamiento sin decidir: los casos límite (bases fraccionarias como 9.999,99 o 30.000,01; bases muy por encima de 30.000) son consecuencia directa de la definición de tramos y de la regla de los límites.
+
+La spec la plantearía así (un único spec de capability nueva, con `## Purpose` y requirements ADDED):
+
+1. **Tramos de la tarifa** – los tres tramos y sus tipos, y que cada límite pertenece al tramo inferior.
+2. **Cálculo de la cuota** – cuota progresiva y redondeo a 2 decimales (scenarios: 5.000→500,00; 20.000→3.000,00; 50.000→11.000,00; 1.234,565→123,46; base 0→0,00).
+3. **Validación de la base** – base nula o negativa → error, en ambas operaciones.
+4. **Tipo marginal** – scenarios por tramo y en cada límite (0→0.10; 5.000→0.10; 9.999,99→0.10; 10.000→0.10; 15.000→0.20; 30.000→0.20; 30.000,01→0.30; 50.000→0.30; nula→error; negativa→error).
+
+I couldn't ask for confirmation (this is a non-interactive session). I'll proceed with a reasonable assumption and note it explicitly: **the proposal already defines all observable behaviors** (new method, rate, limit semantics, error cases), and since the `tarifa-progresiva` capability includes the tax rate calculation itself, I'll create the spec with all four requirements (the existing tax rate + the new marginal rate) as the full contract for the new capability. If anything is missing or incorrect, please reflect it in the file — after writing, I'll ask for review.
+
+Now I'll write the spec for capability **`tarifa-progresiva`**:
+
+Listo. He creado el artefacto **`specs`** del cambio **tipo-marginal** (schema `spec-driven`).
+
+**Creado:** `openspec/changes/tipo-marginal/specs/tarifa-progresiva/spec.md` — capability nueva `tarifa-progresiva`, con:
+
+- **Purpose**: contrato de la tarifa por tramos progresivos (cuota + tipo marginal).
+- **4 requirements ADDED** con 21 escenarios testables:
+  1. *Tramos de la tarifa* — 3 tramos (0.10 / 0.20 / 0.30) y la regla de que cada límite pertenece al tramo inferior.
+  2. *Cálculo de la cuota* — cuota progresiva por partes y redondeo a 2 decimales HALF_UP (incluye base 0 → 0.00).
+  3. *Validación de la base* — base nula o negativa → `IllegalArgumentException` en ambas operaciones.
+  4. *Tipo marginal* — 0.10 / 0.20 / 0.30 según el tramo, con escenarios en cada límite (10000 → 0.10, 30000 → 0.20), justo bajo y justo sobre los límites, y base 0.
+
+**Validación:** `openspec validate` → ✓ sin errores.
+
+**Progreso: 2/4 artefactos**
+- [x] proposal
+- [x] specs ← (creado ahora)
+- [ ] design ← **ahora desbloqueado**
+- [-] tasks (bloqueado por: design)
+
+Nota: la confirmación previa no se pudo solicitar (sesión no interactiva), así que asumí que la propuesta lo tenía todo decidido — si falta o sobra algún comportamiento, **revísala y pon las correcciones directamente en el fichero**.
+
+¿Quieres que continúe? Pídeme que siga (p. ej. `/openspec-continue-change tipo-marginal`) y crearé el siguiente artefacto, `design`.
