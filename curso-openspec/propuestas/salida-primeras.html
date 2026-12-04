@@ -1,0 +1,64 @@
+<section data-b="sal" data-titulo="¿Por qué no un plan persistente de OpenCode?">
+  <div class="etiqueta">La salida</div>
+  <h2 style="margin-bottom:12px">¿Por qué no un plan persistente de OpenCode?</h2>
+  <p class="suave" style="font-size:22px;margin-bottom:16px">Valdría como solución si cumpliera estos requisitos. Son los imprescindibles para el problema que acabamos de ver.</p>
+  <table>
+    <tr><th style="width:46%">Requisito imprescindible</th><th>El plan persistente de OpenCode</th></tr>
+    <tr><td><b>Se escribe siempre</b>, no solo si te acuerdas</td><td>✗ Solo si se lo pides expresamente</td></tr>
+    <tr><td><b>Vive en el repositorio</b>, a la vista de todos y con historial</td><td>✗ En tu carpeta personal, fuera del proyecto</td></tr>
+    <tr><td><b>Va unido al código</b> que sale de él</td><td>✗ El código va por un lado y el plan por otro</td></tr>
+    <tr><td><b>Dice qué debe hacer el código</b>, con ejemplos comprobables</td><td>✗ Texto libre: suele ser una lista de pasos</td></tr>
+    <tr><td><b>Sigue valiendo después</b> de terminar el trabajo</td><td>✗ Muere cuando se acaba la tarea</td></tr>
+  </table>
+  <div class="clave" style="font-size:26px"><b>No cumple ninguno.</b></div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Volvemos al modo Plan de la diapositiva 6. Guardar el plan en un archivo es un paso, pero no basta.</p>
+    <p>Comprobado en el programa de OpenCode 2.4.3: los planes van a <code>.opencode/plan</code> dentro de la carpeta personal, y el modo Plan solo los escribe si el usuario lo pide expresamente. No se les pide ninguna forma concreta.</p>
+  </aside>
+</section>
+
+<section data-b="sal" data-titulo="Lo que OpenSpec trae de serie">
+  <div class="etiqueta">La salida</div>
+  <h2>Lo que OpenSpec trae de serie</h2>
+  <table>
+    <tr><th style="width:32%">Requisito</th><th>Cómo lo cumple OpenSpec</th></tr>
+    <tr><td><b>Se escribe siempre</b></td><td>Cada cambio empieza escribiendo sus archivos, antes del código</td></tr>
+    <tr><td><b>Vive en el repositorio</b></td><td>En la carpeta <code>openspec/</code>, que se sube con git como el código</td></tr>
+    <tr><td><b>Va unido al código</b></td><td>El plan y el código van en la misma rama y en la misma petición de cambio</td></tr>
+    <tr><td><b>Dice qué debe hacer</b></td><td>Requisitos («el sistema DEBE…») con escenarios («si entra esto, sale esto»)</td></tr>
+    <tr><td><b>Sigue valiendo después</b></td><td>Al archivar, lo decidido se suma a las specs, que describen cómo funciona el sistema hoy</td></tr>
+  </table>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Comprobado en la documentación de OpenSpec 1.17.0: <code>docs/team-workflow.md</code> («commit <code>openspec/</code> like any source»; «the PR contains the spec delta AND the code») y <code>docs/concepts.md</code> (requisitos y escenarios; al archivar, los cambios se suman a las specs, «the source of truth»).</p>
+    <p>Spec: el texto que dice qué debe hacer el código, con ejemplos que se pueden comprobar. Lo vemos con calma en el bloque de la herramienta.</p>
+  </aside>
+</section>
+
+<section data-b="sal" data-titulo="Y además">
+  <div class="etiqueta">La salida</div>
+  <h2>Y además</h2>
+  <p class="suave" style="margin-bottom:10px">No son imprescindibles, pero vienen incluidos:</p>
+  <ul>
+    <li><b>Siempre la misma forma:</b> propuesta, specs, diseño y tareas. Quien revisa sabe qué leer y en qué orden.</li>
+    <li><b>Lo comprueba:</b> <code>openspec validate</code> avisa si una spec está mal escrita.</li>
+    <li><b>Varios cambios a la vez</b>, sin pisarse.</li>
+    <li><b>El archivo guarda el porqué</b> de cada cambio, no solo el qué.</li>
+    <li><b>Vale para código que ya existe:</b> describe lo que cambia, sin escribirlo todo desde cero.</li>
+  </ul>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Comprobado en <code>docs/concepts.md</code> (cambios como carpetas: «Parallel work», «Clean history… not just what changed, but why»; «Brownfield-first»), <code>docs/cli.md</code> (<code>openspec validate</code>) y <code>docs/team-workflow.md</code> (orden de revisión: primero la propuesta, después la spec).</p>
+  </aside>
+</section>
+
+<section class="seccion" data-b="sal" data-titulo="La decisión">
+  <div class="etiqueta">La decisión</div>
+  <h1 style="font-size:64px;line-height:1.15">No tiene justificación construir lo que OpenSpec ya te da hecho y mejor hecho.</h1>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Se podría montar algo parecido sobre OpenCode, con instrucciones, comandos y convenciones de equipo. Pero sería volver a hacer OpenSpec, peor y con un mantenimiento que pagaríamos nosotros.</p>
+  </aside>
+</section>
+
