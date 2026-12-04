@@ -8,13 +8,12 @@
     <tr><td><b>Vive en el repositorio</b>, a la vista de todos y con historial</td><td>✗ En tu carpeta personal, fuera del proyecto</td></tr>
     <tr><td><b>Va unido al código</b> que sale de él</td><td>✗ El código va por un lado y el plan por otro</td></tr>
     <tr><td><b>Dice qué debe hacer el código</b>, con ejemplos comprobables</td><td>✗ Texto libre: suele ser una lista de pasos</td></tr>
-    <tr><td><b>Sigue valiendo después</b> de terminar el trabajo</td><td>✗ Muere cuando se acaba la tarea</td></tr>
   </table>
   <div class="clave" style="font-size:26px"><b>No cumple ninguno.</b></div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ provisional</b></p>
     <p>Volvemos al modo Plan de la diapositiva 6. Guardar el plan en un archivo es un paso, pero no basta.</p>
-    <p>Comprobado en el programa de OpenCode 2.4.3: los planes van a <code>.opencode/plan</code> dentro de la carpeta personal, y el modo Plan solo los escribe si el usuario lo pide expresamente. No se les pide ninguna forma concreta.</p>
+    <p>Comprobado en el programa de OpenCode 2.4.3: los planes van a <code>.opencode/plan</code> dentro de la carpeta personal, y el modo Plan solo los escribe si el usuario lo pide expresamente. No se les pide ninguna forma concreta. El archivo no se borra al acabar, pero nadie lo pone al día cuando el código vuelve a cambiar.</p>
   </aside>
 </section>
 
@@ -27,7 +26,6 @@
     <tr><td><b>Vive en el repositorio</b></td><td>En la carpeta <code>openspec/</code>, que se sube con git como el código</td></tr>
     <tr><td><b>Va unido al código</b></td><td>El plan y el código van en la misma rama y en la misma petición de cambio</td></tr>
     <tr><td><b>Dice qué debe hacer</b></td><td>Requisitos («el sistema DEBE…») con escenarios («si entra esto, sale esto»)</td></tr>
-    <tr><td><b>Sigue valiendo después</b></td><td>Al archivar, lo decidido se suma a las specs, que describen cómo funciona el sistema hoy</td></tr>
   </table>
   <aside class="notas">
     <p class="tiempo"><b>⏱ provisional</b></p>
@@ -41,6 +39,7 @@
   <h2>Y además</h2>
   <p class="suave" style="margin-bottom:10px">No son imprescindibles, pero vienen incluidos:</p>
   <ul>
+    <li><b>Lo decidido queda al día:</b> al archivar un cambio, se suma a las specs, que describen cómo funciona el sistema hoy.</li>
     <li><b>Siempre la misma forma:</b> propuesta, specs, diseño y tareas. Quien revisa sabe qué leer y en qué orden.</li>
     <li><b>Lo comprueba:</b> <code>openspec validate</code> avisa si una spec está mal escrita.</li>
     <li><b>Varios cambios a la vez</b>, sin pisarse.</li>
