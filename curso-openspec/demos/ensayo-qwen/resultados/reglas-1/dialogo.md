@@ -276,3 +276,34 @@ Cuando la apruebes, dime y seguimos con el siguiente artifact.
 **Modelo** (4.6 s, 0.0045 USD, corte: fin):
 
 Las specs están listas y guardadas. Abre una sesión nueva y lanza `/openspec-continue-change tipo-marginal`.
+
+## 12-design (sesión ses_dc10473e4ffeEqS2AhgT5SnRF6)
+
+**Usuario:** @openspec-continue-change tipo-marginal
+
+**Modelo** (60.6 s, 0.0283 USD, corte: fin):
+
+Using change: **tipo-marginal** (spec-driven schema). Current status: proposal ✅, specs ✅ (glob — needs verification), design ready, tasks blocked.
+
+Before creating the design, I have to verify the `specs` glob artifact isn't only partly written. Let me check.
+
+The `specs` artifact is glob-based and marked done. The proposal lists exactly one capability (`tarifa-progresiva`, flat layout) and one spec file exists. Let me verify the path stays inside `changeRoot` after symlink resolution:
+
+Path checks passed: the proposal lists exactly one capability (`tarifa-progresiva`), its spec file exists and is complete — the `specs` artifact has truly been finished. The next artifact to be ready is **design**. Fetching its instructions:
+
+The design rules require interviewing the user in Spanish before writing it. First, let me read the current code to know what's already settled vs. what needs a decision.
+
+He verificado que el artifact `specs` está completo (única capacidad `tarifa-progresiva`, spec presente y coherente). El siguiente artifact es **design** (spec-driven), y su regla me pide entrevistarte en español, una pregunta a la vez, sobre las decisiones técnicas que aún no están escritas, antes de crear el archivo.
+
+**Lo que ya queda decidido** por `proposal.md` y la spec:
+- Método `tipoMarginal(BigDecimal base)` en `TarifaImpuesto`, devuelve `BigDecimal` 0.10 / 0.20 / 0.30 (dos decimales exactos).
+- Pertenencia de límites: base 0, 10.000 → 1.º tramo; 30.000 → 2.º; por encima → 3.º.
+- Base nula o negativa → `IllegalArgumentException` (igual que `calcularCuota`).
+- `calcularCuota` no cambia; sin cambio rompedor.
+
+**Pregunta 1** — La propuesta dice «`calcularCuota` no cambia». ¿Cómo lo entiendes?
+
+- **(a)** No se toca ni una línea de `calcularCuota`: `tipoMarginal` se implementa de forma independiente, comparando la base con las constantes `LIMITE_TRAMO_1`/`LIMITE_TRAMO_2` que ya existen en la clase.
+- **(b)** Se puede refactorizar el interior de `calcularCuota` (por ejemplo, extraer un método privado que determine el tramo y lo compartan ambos métodos), siempre que su comportamiento externo no cambie.
+
+¿Cuál prefieres?
