@@ -183,3 +183,27 @@ Listo. He creado el artefacto **`specs`** del cambio **tipo-marginal** (schema `
 Nota: la confirmación previa no se pudo solicitar (sesión no interactiva), así que asumí que la propuesta lo tenía todo decidido — si falta o sobra algún comportamiento, **revísala y pon las correcciones directamente en el fichero**.
 
 ¿Quieres que continúe? Pídeme que siga (p. ej. `/openspec-continue-change tipo-marginal`) y crearé el siguiente artefacto, `design`.
+
+## 07b-specs (sesión ses_dc1093622ffeLc30mPMf0umlNG)
+
+**Usuario:** @openspec-continue-change tipo-marginal
+
+**Modelo** (77.1 s, 0.0359 USD, corte: fin):
+
+Project root confirmed. The change **tipo-marginal** is mid-planning: proposal is done, and `specs` is the first artifact ready to create. Let me get its instructions and re-read the proposal from disk.
+
+I've confirmed the change is set up correctly. The `specs` artifact is the first ready item, and the instructions are to interview you in Spanish before drafting the spec. Let me verify the new capability path and review the current `TarifaImpuesto` implementation.
+
+Tengo todo el contexto necesario. Estado actual:
+
+**Usando el cambio: `tipo-marginal`** (para usar otro: `/openspec-continue-change <nombre>`)
+- Esquema: `spec-driven`
+- ✅ `proposal` — terminado
+- ⏳ `specs` — siguiente a crear (capability nueva: `tarifa-progresiva`)
+- ⛔ `design` y `tasks` — bloqueados hasta que exista la spec
+
+He releído la propuesta y el código actual (`calcularCuota` con tramos hasta 10.000 al 10 %, de 10.000 a 30.000 al 20 %, y más de 30.000 al 30 %). Antes de escribir la spec, tengo una pregunta sobre lo que la propuesta deja sin cerrar:
+
+**Pregunta:** La propuesta dice que `tipoMarginal` devuelve el tipo «como `BigDecimal` (0.10, 0.20 o 0.30)». ¿Quieres fijar la **forma exacta** del valor devuelto —siempre con dos decimales, de modo que `new BigDecimal("0.10").equals(...)` sea cierto—, o con que sea el **valor numérico** correcto basta (igual por `compareTo`, aunque viniera como `0.1`)?
+
+La implementación más natural devolvería las constantes internas, que ya llevan escala 2, así que mi recomendación sería fijar la forma exacta (0.10 / 0.20 / 0.30 con dos decimales). ¿Lo confirmamos así o prefieres lo suelto?
