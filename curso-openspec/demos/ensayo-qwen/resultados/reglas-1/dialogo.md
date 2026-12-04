@@ -219,3 +219,20 @@ Anotado: el valor devuelto se fija en forma exacta, siempre con dos decimales (0
 Sigo con lo que la propuesta deja sin cerrar:
 
 **Pregunta:** Sobre el error: la propuesta fija que una base nula o negativa lanza `IllegalArgumentException`, «igual que en `calcularCuota`». ¿Quieres que la spec fije también el **mensaje exacto** de la excepción (hoy en `calcularCuota` es «La base no puede ser nula ni negativa: <base>», y que el nuevo método use ese mismo texto), o basta con fijar el **tipo de excepción y la condición** (nula o negativa), sin atar el texto del mensaje?
+
+## 09-resp (sesión ses_dc1093622ffeLc30mPMf0umlNG)
+
+**Usuario:** Basta con el tipo de excepción y la condición.
+
+**Modelo** (13.3 s, 0.0051 USD, corte: fin):
+
+Perfecto: se fija el tipo de excepción y la condición (base nula o negativa), sin atar el texto del mensaje.
+
+Con lo que me has confirmado, la spec quedaría así:
+
+1. **Tramos de la tarifa** (comportamiento existente, ya que la capability `tarifa-progresiva` cubre también el cálculo de la cuota): hasta 10.000 → 10 %, de 10.000 a 30.000 → 20 %, más de 30.000 → 30 %; la cuota se redondea a dos decimales (HALF_UP).
+2. **Tipo marginal**: devuelve el tipo del tramo en el que cae la base, en forma exacta con dos decimales (0.10, 0.20 o 0.30).
+3. **Pertenencia de límites**: el límite pertenece al tramo inferior (base 0 → 0.10, 10.000 → 0.10, 30.000 → 0.20).
+4. **Error**: base nula o negativa → `IllegalArgumentException` (mismo tipo y condición en `calcularCuota` y en el tipo marginal; mensaje no fijado).
+
+**¿Tengo ya todo lo que quieres fijar, o falta algún comportamiento, caso límite o error más?** Confírmamelo y escribo la spec.
