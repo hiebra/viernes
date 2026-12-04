@@ -276,31 +276,6 @@ pre.envuelve{white-space:pre-wrap}
   </aside>
 </section>
 
-<section data-b="prob" data-titulo="Ejercicio: ¿qué líneas decidió alguien?">
-  <div class="pordecidir">Por decidir</div>
-  <div class="etiqueta">El problema · ejercicio</div>
-  <h2>¿Qué líneas decidió alguien?</h2>
-  <pre class="peq"><span class="f">Escrito por la IA. Contestad en el chat con los números de línea.</span><code><span class="c"> 1</span> <span class="k">public</span> BigDecimal calcularCuota(BigDecimal base, BigDecimal tipo) {
-<span class="c"> 2</span>     <span class="k">if</span> (base == <span class="k">null</span> || tipo == <span class="k">null</span>) {
-<span class="c"> 3</span>         <span class="k">return</span> BigDecimal.ZERO;
-<span class="c"> 4</span>     }
-<span class="c"> 5</span>     <span class="k">if</span> (base.signum() &lt; <span class="v">0</span>) {
-<span class="c"> 6</span>         <span class="k">throw new</span> IllegalArgumentException(<span class="s">"Base negativa"</span>);
-<span class="c"> 7</span>     }
-<span class="c"> 8</span>     <span class="k">if</span> (tipo.compareTo(<span class="k">new</span> BigDecimal(<span class="s">"100"</span>)) &gt; <span class="v">0</span>) {
-<span class="c"> 9</span>         tipo = <span class="k">new</span> BigDecimal(<span class="s">"100"</span>);
-<span class="c">10</span>     }
-<span class="c">11</span>     BigDecimal cuota = base.multiply(tipo)
-<span class="c">12</span>             .divide(<span class="k">new</span> BigDecimal(<span class="s">"100"</span>), <span class="v">4</span>, RoundingMode.HALF_UP);
-<span class="c">13</span>     <span class="k">return</span> cuota.setScale(<span class="v">2</span>, RoundingMode.HALF_UP);
-<span class="c">14</span> }</code></pre>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 10:34 – 10:38 · 4 min (provisional)</b></p>
-    <p>Pedid que contesten en el chat de Zoom. Luego preguntad: ¿devolver cero si falta un dato es una norma del negocio o un relleno? ¿Y limitar el tipo a 100? ¿Y redondear a dos decimales?</p>
-    <p>Nadie puede saberlo mirando el código. Ni nosotros, ni otra IA. Esa es la prueba.</p>
-  </aside>
-</section>
-
 <section data-b="prob" data-titulo="Lo que de verdad ha cambiado">
   <div class="etiqueta">El problema</div>
   <h2>Lo que de verdad ha cambiado</h2>
