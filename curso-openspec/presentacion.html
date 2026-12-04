@@ -555,6 +555,64 @@ Tools: OpenCode</code></pre>
   </aside>
 </section>
 
+<!-- ---------- El flujo ---------- -->
+
+<section data-b="ofi" data-titulo="¿Un cambio, dos o más?">
+  <div class="etiqueta">Antes de empezar · el tamaño</div>
+  <h2 style="margin-bottom:8px">¿Un cambio, dos o más?</h2>
+  <p class="suave" style="font-size:21px;margin-bottom:12px">Escribe en una frase lo que quieres conseguir y repasa la lista <b>antes de lanzar nada</b>.</p>
+  <table style="font-size:19px">
+    <tr><th style="width:4%">#</th><th style="width:52%">Pregunta</th><th>Si la respuesta es «no»…</th></tr>
+    <tr><td>1</td><td>¿Cabe en <b>una frase sin «y además»</b>?</td><td>Hay más de una intención: un cambio por cada una.</td></tr>
+    <tr><td>2</td><td>¿Se puede <b>terminar y usar sin esperar a otro</b> cambio?</td><td>Está mal partido: júntalo o pártelo por otro sitio.</td></tr>
+    <tr><td>3</td><td>¿Se puede <b>revisar en un rato</b>, no en una tarde?</td><td>Es demasiado grande: nadie lo revisará bien.</td></tr>
+    <tr><td>4</td><td>¿Sus tareas tienen sentido <b>solo juntas</b>?</td><td>La parte que podría entregarse sola es otro cambio.</td></tr>
+    <tr><td>5</td><td>¿Merece la pena el <b>papeleo</b>?</td><td>Para una errata o una línea, no hace falta OpenSpec.</td></tr>
+  </table>
+  <div class="clave" style="font-size:20px">Todo «sí»: <b>un cambio</b>. Falla la 1, la 3 o la 4: <b>varios</b>, uno por frase. Falla la 2: <b>mal partido</b>. Falla la 5: <b>ninguno</b>.</div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Esto se decide antes de abrir OpenCode. Es la decisión que más pesa: un cambio que son tres no hay specs que lo arreglen.</p>
+    <p>La documentación lo dice así: «Un buen cambio tiene una sola intención, que puedes decir en una frase» (<code>docs/writing-specs.md</code>, «Right-size the change»). Las preguntas 3 y 4 son las señales de cambio demasiado grande que da esa misma página; la 5 es su «Match the ceremony to the stakes»: el papeleo, en proporción a lo que está en juego.</p>
+    <p>La 1 mira dentro del cambio: todo sirve a una sola cosa. La 2 mira hacia fuera: no depende de otro que aún no existe. Es lo que pedimos a una clase: que haga una sola cosa y dependa poco de las demás.</p>
+    <p>Si salen varios cambios, cada uno lleva su nombre y se hacen en orden cuando uno se apoya en otro.</p>
+  </aside>
+</section>
+
+<section data-b="ofi" data-titulo="El nombre del cambio">
+  <div class="etiqueta">Antes de empezar · el nombre</div>
+  <h2 style="margin-bottom:14px">El nombre del cambio</h2>
+  <div class="cols" style="gap:24px;align-items:stretch">
+    <div class="tarjeta"><h3>Lo obliga OpenSpec</h3>
+      <ul style="font-size:20px">
+        <li>Solo <b>minúsculas, números y guiones</b>.</li>
+        <li><b>Sin tildes ni ñ</b>, sin espacios ni guiones bajos.</li>
+        <li>Sin guion al principio ni al final, ni dos seguidos.</li>
+      </ul>
+      <p class="suave" style="font-size:18px;margin-top:8px">Si no se cumple, da error y no crea nada.</p></div>
+    <div class="tarjeta"><h3>Lo recomendamos</h3>
+      <ul style="font-size:20px">
+        <li>Que diga <b>la intención</b>, no la tarea.</li>
+        <li>Corto: <b>dos o tres palabras</b>.</li>
+        <li>Que se entienda <b>dentro de seis meses</b>, cuando solo quede la carpeta.</li>
+      </ul></div>
+  </div>
+  <table style="font-size:19px;margin-top:16px">
+    <tr><td style="width:34%"><code>tipo-marginal</code></td><td>✓</td></tr>
+    <tr><td><code>cálculo-cuota</code></td><td>✗ Lleva tilde: <code>calculo-cuota</code></td></tr>
+    <tr><td><code>Tipo_Marginal</code></td><td>✗ Mayúsculas y guion bajo</td></tr>
+  </table>
+  <div class="clave" style="font-size:22px">Con el nombre decidido: <code>/openspec-new-change tipo-marginal</code></div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Las reglas de la izquierda son las que comprueba la 1.17.0 al crear el cambio (<code>openspec new change</code>). Los mensajes de error salen en inglés, por ejemplo «Change name must be lowercase (use kebab-case)».</p>
+    <p>Lo de las tildes es lo que más va a fallar en español: <code>cálculo</code> o <code>año</code> dan error.</p>
+    <p>El nombre se pone siempre al lanzar la skill. Así no hay pregunta al principio y el nombre lo decide la persona, no el modelo.</p>
+    <p>El nombre se queda para siempre: al archivar, la carpeta pasa a <code>changes/archive/</code> con la fecha delante.</p>
+  </aside>
+</section>
+
+
 
 
 
