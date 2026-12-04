@@ -399,7 +399,7 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
     </div>
     <div class="tarjeta">
       <h3 style="margin-top:0">2 · Cada repositorio</h3>
-      <p><code>openspec update</code></p>
+      <p><code>openspec init</code> la primera vez; <code>openspec update</code> si ya tenía OpenSpec</p>
       <p>Escribe esa elección en el proyecto: los archivos de <code>.opencode\skills\</code>, que se suben con git.</p>
     </div>
   </div>
@@ -433,7 +433,7 @@ Update install mode and available actions together
 ↑↓ navigate • ⏎ select</code></pre>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 11:12 – 11:14 · 2 min</b></p>
-    <p>La configuración es de tu usuario, así que da igual la carpeta desde la que se lance. El repositorio solo importa en el paso 5 (<code>openspec update</code>). En la pantalla se lanza desde el repositorio, pero no es necesario.</p><p>Arriba, lo que hay ahora: por defecto, <i>both</i> (skills y órdenes) y las seis acciones básicas. Flechas para moverse, Intro para elegir.</p>
+    <p>La configuración es de tu usuario, así que da igual la carpeta desde la que se lance. El repositorio solo importa en el paso 5 (<code>openspec init</code> o <code>openspec update</code>). En la pantalla se lanza desde el repositorio, pero no es necesario.</p><p>Arriba, lo que hay ahora: por defecto, <i>both</i> (skills y órdenes) y las seis acciones básicas. Flechas para moverse, Intro para elegir.</p>
   </aside>
 </section>
 
@@ -502,10 +502,40 @@ Config updated. Run `openspec update` in your projects to apply.</code></pre>
   </aside>
 </section>
 
-<section data-b="herr" data-titulo="Aplicarlo en el repositorio" class="conf">
-  <div class="etiqueta">La configuración · paso 5 de 6</div>
-  <h2 style="margin-bottom:10px">Aplicarlo en el repositorio</h2>
-  <p style="font-size:22px;margin:0 0 12px">En el mismo repositorio, escribe <code>openspec update</code> y pulsa <kbd>Intro</kbd>. Borra los comandos y las dos skills que sobran.</p>
+<section data-b="herr" data-titulo="Iniciarlo en un repositorio nuevo" class="conf">
+  <div class="etiqueta">La configuración · paso 5 de 6 · repositorio sin OpenSpec</div>
+  <h2 style="margin-bottom:10px">Iniciarlo en un repositorio nuevo</h2>
+  <p style="font-size:22px;margin:0 0 12px">Si el repositorio <b>aún no tiene OpenSpec</b>, entra en él y escribe <code>openspec init --tools opencode</code>. Crea la carpeta <code>openspec\</code> y las seis skills de tu perfil.</p>
+  <pre class="term"><code><span class="s">C:\AEAT\fwdit\projects\ADTR&gt;</span> openspec init --tools opencode
+- Creating OpenSpec structure...
+√ OpenSpec structure created
+√ Setup complete for OpenCode
+
+OpenSpec Setup Complete
+
+<span class="k">Created: OpenCode</span>
+<span class="k">6 skills in .opencode/</span>
+<span class="k">Config: openspec/config.yaml (schema: spec-driven)</span>
+
+Getting started:
+  Start your first change: /openspec-new-change "your idea"
+
+Note: 6 more workflows are available (propose, explore, ff, bulk-archive, verify, onboard).
+Add them with `openspec config profile`.</code></pre>
+  <p class="suave" style="font-size:19px;margin-top:10px">¿Ya tenía OpenSpec? Entonces no es <code>init</code>: es la diapositiva siguiente.</p>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ 11:20 – 11:22 · 2 min</b></p>
+    <p>Comprobado ejecutando la 1.17.0 sobre una copia limpia del ADTR, con el perfil del curso ya guardado: <code>init</code> lee el perfil, así que crea directamente las seis skills (y ningún comando). No hace falta <code>openspec update</code> después.</p>
+    <p><code>--tools opencode</code> le dice para qué herramienta preparar las skills. Sin esa opción, pregunta con una lista.</p>
+    <p>Ojo con el «Getting started»: OpenSpec lo escribe igual para todas las herramientas. En OpenCode las skills se lanzan con <code>@</code>: <code>@openspec-new-change informar-tipo-marginal</code>.</p>
+    <p>Crea también <code>openspec\config.yaml</code> con <code>schema: spec-driven</code> y ejemplos comentados: es el archivo cuyo contenido sustituimos en el paso 7.</p>
+  </aside>
+</section>
+
+<section data-b="herr" data-titulo="Aplicarlo en un repositorio con OpenSpec" class="conf">
+  <div class="etiqueta">La configuración · paso 5 de 6 · repositorio con OpenSpec</div>
+  <h2 style="margin-bottom:10px">Aplicarlo en un repositorio con OpenSpec</h2>
+  <p style="font-size:22px;margin:0 0 12px">Si el repositorio <b>ya tenía OpenSpec</b>, escribe <code>openspec update</code> y pulsa <kbd>Intro</kbd>. Borra los comandos y las dos skills que sobran.</p>
   <pre class="term"><code><span class="s">C:\AEAT\fwdit\projects\SPAD-PLNR&gt;</span> openspec update
 Updating 1 tool(s): opencode (skill files differ from the generated content)
 
@@ -519,7 +549,7 @@ Note: Your custom profile is missing 2 core workflows: propose, explore
 Run `openspec config profile` to add them, or `openspec config profile core` to use the core set.
 Tools: OpenCode</code></pre>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 11:20 – 11:22 · 2 min</b></p>
+    <p class="tiempo"><b>⏱ 11:22 – 11:23 · 1 min</b></p>
     <p>La nota «missing 2 core workflows» es solo un aviso: hemos quitado propose y explore a propósito.</p><p>Esta orden hay que lanzarla en cada repositorio, y también después de actualizar OpenSpec.</p>
   </aside>
 </section>
@@ -536,8 +566,8 @@ Tools: OpenCode</code></pre>
 <span class="k">openspec-sync-specs</span>
 <span class="k">openspec-update-change</span></code></pre>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 11:22 – 11:24 · 2 min</b></p>
-    <p><code>/b</code> muestra solo los nombres, uno por línea. Si aparece <code>openspec-propose</code> u <code>openspec-explore</code>, es que no se lanzó <code>openspec update</code> en este repositorio, o se lanzó antes de cambiar el perfil.</p><p>Comprobado ejecutando la 1.17.0: quedan estas seis carpetas, cada una con su <code>SKILL.md</code>. La carpeta <code>.opencode\commands\</code> queda vacía.</p>
+    <p class="tiempo"><b>⏱ 11:23 – 11:25 · 2 min</b></p>
+    <p><code>/b</code> muestra solo los nombres, uno por línea. Si aparece <code>openspec-propose</code> u <code>openspec-explore</code>, es que <code>init</code> o <code>update</code> se lanzaron antes de cambiar el perfil: vuelve a lanzar <code>openspec update</code>.</p><p>Comprobado ejecutando la 1.17.0: quedan estas seis carpetas, cada una con su <code>SKILL.md</code>. La carpeta <code>.opencode\commands\</code> queda vacía.</p>
   </aside>
 </section>
 
@@ -555,7 +585,7 @@ Tools: OpenCode</code></pre>
   </table>
   <div class="clave" style="font-size:22px">Seis archivos en el repositorio, y ningún comando <code>/opsx-…</code>.</div>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 11:24 – 11:26 · 2 min</b></p>
+    <p class="tiempo"><b>⏱ 11:25 – 11:26 · 1 min</b></p>
     <p>Comprobado ejecutando la 1.17.0 con OpenCode: tras <code>openspec update</code> quedan exactamente estas seis carpetas, cada una con su <code>SKILL.md</code>, y no queda nada en <code>.opencode\commands\</code>.</p>
     <p>Qué hace cada una, según <code>docs/commands.md</code>: new «Start a new change scaffold»; continue «Create the next artifact based on dependencies»; apply «Implement tasks from the change»; update «Revise a change's planning artifacts and keep them coherent»; sync «Merge delta specs into main specs»; archive «Archive a completed change».</p>
   </aside>
@@ -806,7 +836,7 @@ Tools: OpenCode</code></pre>
     <p class="tiempo"><b>⏱ 13:02 – 13:10 · 8 min</b></p>
     <p>Comprobado en <code>docs/commands.md</code> de la 1.17.0. explore: «a no-stakes thinking partner: it reads your codebase, compares options, and sharpens a fuzzy idea into a concrete plan before any code gets written». propose: «Create a new change and generate planning artifacts in one step» (es el que trae por defecto el perfil <i>core</i>). ff: «Creates all planning artifacts at once». verify: «Does not block archive, but surfaces issues». bulk-archive: «Archive multiple completed changes at once. Handles spec conflicts between changes». onboard: «Creates an actual change with real artifacts. Implements actual work (small, safe changes). Archives the completed change».</p>
     <p>Las skills se llaman <code>openspec-explore</code>, <code>openspec-propose</code>, <code>openspec-ff-change</code>, <code>openspec-verify-change</code>, <code>openspec-bulk-archive-change</code> y <code>openspec-onboard</code>.</p>
-    <p>Los pasos para activarlos son los de la configuración (diapositivas 19 a 23): en la lista de workflows se marca el que se quiera con Espacio.</p>
+    <p>Los pasos para activarlos son los de la configuración (diapositivas 19 a 22 y 24): en la lista de workflows se marca el que se quiera con Espacio.</p>
   </aside>
 </section>
 
