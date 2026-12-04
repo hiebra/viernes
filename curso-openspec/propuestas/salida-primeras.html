@@ -52,9 +52,10 @@
   </aside>
 </section>
 
-<section data-b="sal" data-titulo="¿Por qué OpenSpec y no otro?">
+<section data-b="sal" data-titulo="¿Por qué OpenSpec y no otro?" class="comp">
+  <style>.comp li{font-size:20px;margin-bottom:6px}</style>
   <div class="etiqueta">La salida</div>
-  <h2 style="margin-bottom:22px">¿Por qué OpenSpec y no otro?</h2>
+  <h2 style="margin-bottom:14px">¿Por qué OpenSpec y no otro?</h2>
   <div class="cols" style="align-items:stretch">
     <div class="tarjeta">
       <h3 style="margin-top:0">Amplia aceptación</h3>
@@ -64,12 +65,12 @@
       <p class="suave" style="margin-top:0">de descargas al mes</p>
     </div>
     <div class="tarjeta">
-      <h3 style="margin-top:0">Menos ceremonia que otras soluciones, como Spec Kit</h3>
-      <ul style="font-size:22px">
-        <li><b>Se instala con un único archivo</b>, sin nada más.</li>
-        <li><b>Tres órdenes básicas</b>: proponer, aplicar y archivar.</li>
-        <li><b>Sin fases fijas</b>: puedes volver a cualquier archivo cuando quieras.</li>
-        <li><b>Spec corta por defecto</b>; más detalle solo si el cambio es arriesgado.</li>
+      <h3 style="margin-top:0">Menos ceremonia: sin fases fijas</h3>
+      <ul style="font-size:20px;margin-bottom:0">
+        <li><b>Spec Kit marca un camino en orden:</b> normas del proyecto → especificar → planificar → tareas → programar.</li>
+        <li><b>OpenSpec no tiene fases, tiene acciones</b>: proponer, aplicar, actualizar y archivar, en el orden que haga falta.</li>
+        <li>Si al programar descubres algo que no encaja, <b>corriges el plan y sigues</b>. OpenSpec deja coherentes los demás archivos.</li>
+        <li>Lo normal es aprender sobre la marcha: <b>el plan se adapta a lo que encuentras</b>.</li>
       </ul>
     </div>
   </div>
@@ -77,8 +78,8 @@
   <aside class="notas">
     <p class="tiempo"><b>⏱ provisional</b></p>
     <p>Ceremonia: los pasos y papeles que hay que cumplir antes de ponerse a trabajar.</p>
+    <p>Fases frente a acciones, comprobado en <code>docs/opsx.md</code>: «Actions, not phases — create, implement, update, archive — do any of them anytime»; «Update specs/design/tasks during implementation»; <code>/opsx:update</code> «keeps them coherent in any direction… It never edits code. Every edit is confirmed with you first». Y <code>docs/concepts.md</code>: «Iterative not waterfall… What seemed like a good approach at the start might not hold up after you see the codebase». Flujo de Spec Kit según su documentación oficial: «Specify → Plan → Tasks → Implement → Converge», precedido de la constitución (las normas del proyecto).</p>
     <p>Estrellas a 16-11-2026. Descargas de npm del 3-11 al 2-12-2026 (incluyen las automáticas). Fuentes en <code>propuestas/competidores.md</code>.</p>
-    <p>Comprobado en la documentación de OpenSpec 1.17.0: <code>docs/installation.md</code> («OpenSpec is a single file. It needs no Node.js or anything else»); <code>docs/commands.md</code> (perfil por defecto <code>core</code>); <code>docs/opsx.md</code> («Actions, not phases»); <code>docs/concepts.md</code> («Lite spec (default)»). Spec Kit, en cambio, se instala con Python y sigue fases fijas en orden.</p>
     <p>La última frase enlaza con el primer requisito de la 14: «se escribe siempre».</p>
   </aside>
 </section>
