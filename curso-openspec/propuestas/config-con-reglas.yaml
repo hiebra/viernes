@@ -1,0 +1,93 @@
+# openspec/config.yaml
+#
+# Apply tarea a tarea: cada sesión de apply implementa UNA tarea y se detiene.
+# Uso: una sesión nueva por tarea, lanzando siempre el mismo apply
+# (/openspec-apply-change <change>). La última sesión cierra el cambio con el
+# informe estándar de finalización.
+#
+# El único estado entre sesiones son las casillas de tasks.md, igual que en un
+# apply estándar interrumpido y reanudado.
+#
+# `rules`: antes de escribir cada artefacto de planificación, el modelo entrevista
+# al usuario, no inventa, escribe solo con su visto bueno y avisa de cuándo abrir
+# una sesión nueva. (Propuesta del 2026-12-04, en prueba.)
+#
+# Requiere OpenSpec >= 1.7.0 (operations.apply.guidance) y los skills al día
+# (`openspec update`).
+
+schema: spec-driven
+
+operations:
+  apply:
+    guidance:
+      - >-
+        Standing instruction from the project owner: apply runs one tracked
+        task per session. Take it as given that the user interrupts after every
+        completed task; this is the built-in "User interrupts" pause, declared
+        in advance. So in this session the task to work on is the first one the
+        CLI returns with `done: false`.
+      - >-
+        Implement that task in this top-level interactive session. Do not
+        delegate it to a subagent or any other non-interactive agent, so that
+        every built-in pause (unclear task, design issue, added scope, error or
+        blocker) is asked to the user and answered in this session.
+      - >-
+        When the task is marked `- [x]` and the rerun of the apply instructions
+        confirms it, that pause applies: go to the built-in "On completion or
+        pause, show status" step instead of continuing to the next task. Show
+        it as completion if the CLI now reports `all_done`; otherwise as a
+        pause whose reason is the session boundary and whose way forward is a
+        new session (fresh context) running this same apply workflow for this
+        change. The built-in loop resumes there from the first pending task, as
+        any resumed apply does.
+      - >-
+        Change nothing else. Steps, CLI commands, checkbox updates, pause
+        conditions, status and completion output, and completion criteria stay
+        exactly as the built-in workflow defines them, so the change ends up as
+        a single uninterrupted apply would leave it. Add nothing on account of
+        the session split: no handoff or progress files, no notes or markers in
+        the tracking file, no extra commits. This guidance applies only while
+        implementing tasks, not to verification or any other workflow that
+        reads this output.
+
+rules:
+  proposal:
+    - >-
+      Before writing, interview the user in Spanish, one question at a time,
+      until you know why the change is needed, what will change and what it affects. Never invent anything the user has not told you.
+    - >-
+      Write the file, in Spanish, only when the user confirms you have
+      everything. Then ask them to review it and put every correction in the
+      file.
+    - >-
+      When the user approves it, say: "El proposal está listo y guardado. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
+  specs:
+    - >-
+      Before writing, interview the user in Spanish, one question at a time,
+      about what the proposal does not settle: each expected behavior, its edge cases and its errors. Ask only what is not already written. Never invent anything the user has not told you.
+    - >-
+      Write the file, in Spanish, only when the user confirms you have
+      everything. Then ask them to review it and put every correction in the
+      file.
+    - >-
+      When the user approves it, say: "Las specs están listas y guardadas. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
+  design:
+    - >-
+      Before writing, interview the user in Spanish, one question at a time,
+      about the technical decisions that are not written yet: where it goes in the code, the options and why one is chosen. Ask only what is not already written. Never invent anything the user has not told you.
+    - >-
+      Write the file, in Spanish, only when the user confirms you have
+      everything. Then ask them to review it and put every correction in the
+      file.
+    - >-
+      When the user approves it, say: "El design está listo y guardado. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
+  tasks:
+    - >-
+      Before writing, interview the user in Spanish, one question at a time,
+      about anything the specs and design leave open about the order or size of the tasks. Ask only what is not already written. Never invent anything the user has not told you.
+    - >-
+      Write the file, in Spanish, only when the user confirms you have
+      everything. Then ask them to review it and put every correction in the
+      file.
+    - >-
+      When the user approves it, say: "La planificación está completa. Abre una sesión nueva y lanza /openspec-apply-change <nombre>."
