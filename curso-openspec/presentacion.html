@@ -374,6 +374,188 @@ pre.envuelve{white-space:pre-wrap}
   </aside>
 </section>
 
+<section class="seccion" data-b="herr" data-titulo="La configuración">
+  <div class="etiqueta">Tercera parte</div>
+  <h1>La configuración</h1>
+  <p class="sub">Solo skills, y solo las seis que vamos a usar.</p>
+  <aside class="notas"><p class="tiempo"><b>⏱ de paso</b></p><p>Todo lo que sigue está comprobado ejecutando OpenSpec 1.17.0: las pantallas son copia de lo que sale en el terminal.</p></aside>
+</section>
+
+<section data-b="herr" class="conf" data-titulo="Dos niveles: tu usuario y el repositorio">
+  <style>.conf pre.term{font-size:15px;line-height:1.4;padding:14px 20px;margin:0} .conf pre.term .k{color:#ffb86b;font-weight:700} kbd{font-family:inherit;font-size:.85em;font-weight:700;background:#fff;border:1px solid #b9b6ad;border-bottom-width:3px;border-radius:6px;padding:0 7px;white-space:nowrap}</style>
+  <div class="etiqueta">La configuración</div>
+  <h2>Dos niveles: tu usuario y el repositorio</h2>
+  <div class="cols" style="align-items:stretch">
+    <div class="tarjeta">
+      <h3 style="margin-top:0">1 · Tu usuario, una vez</h3>
+      <p><code>openspec config profile</code></p>
+      <p>Decide <b>cómo</b> llega OpenSpec a la IA y <b>qué</b> acciones tiene. Se guarda en tu usuario de Windows, no en el proyecto.</p>
+    </div>
+    <div class="tarjeta">
+      <h3 style="margin-top:0">2 · Cada repositorio</h3>
+      <p><code>openspec update</code></p>
+      <p>Escribe esa elección en el proyecto: los archivos de <code>.opencode\skills\</code>, que se suben con git.</p>
+    </div>
+  </div>
+  <p style="font-size:21px;margin-top:16px"><b>Skill:</b> un archivo de instrucciones que le enseña a la IA a hacer una tarea de OpenSpec. <b>Orden</b> (<code>/opsx-…</code>): lo mismo, pero la lanzas tú escribiéndola. Nos quedamos <b>solo con las skills</b>.</p>
+  <div class="clave" style="font-size:23px">Lo primero no cambia nada en el proyecto hasta que haces lo segundo.</div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Comprobado en OpenSpec 1.17.0. La configuración de usuario está en <code>%APPDATA%\openspec\config.json</code> (en Windows). Tras el paso 1 queda así: <code>"profile": "custom", "delivery": "skills", "workflows": ["new", "continue", "apply", "update", "sync", "archive"]</code>.</p>
+    <p><code>docs/cli.md</code>: «To apply those selections to project files, run <code>openspec update</code>». Por defecto, OpenSpec instala seis acciones (propose, explore, apply, update, sync, archive) como skills y como órdenes a la vez.</p>
+  </aside>
+</section>
+
+<section data-b="herr" data-titulo="Qué quieres configurar" class="conf">
+  <div class="etiqueta">La configuración · paso 1 de 6</div>
+  <h2 style="margin-bottom:10px">Qué quieres configurar</h2>
+  <p style="font-size:22px;margin:0 0 12px">Lanza la orden dentro del repositorio. La flecha <b>❯</b> ya está en <b>«Delivery and workflows»</b>: pulsa <kbd>Intro</kbd>.</p>
+  <pre class="term"><code><span class="s">C:\AEAT\fwdit\projects\SPAD-PLNR&gt;</span> openspec config profile
+Current profile settings
+  Delivery: both
+  Workflows: 6 selected (core)
+  Delivery = where workflows are installed (skills, commands, or both)
+  Workflows = which actions are available (propose, explore, apply, etc.)
+
+? What do you want to configure?
+<span class="k">❯ Delivery and workflows</span>
+  Delivery only
+  Workflows only
+  Keep current settings (exit)
+
+Update install mode and available actions together
+↑↓ navigate • ⏎ select</code></pre>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Arriba, lo que hay ahora: por defecto, <i>both</i> (skills y órdenes) y las seis acciones básicas. Flechas para moverse, Intro para elegir.</p>
+  </aside>
+</section>
+
+<section data-b="herr" data-titulo="Cómo se instala: solo skills" class="conf">
+  <div class="etiqueta">La configuración · paso 2 de 6</div>
+  <h2 style="margin-bottom:10px">Cómo se instala: solo skills</h2>
+  <p style="font-size:22px;margin:0 0 12px">Pulsa <kbd>↓</kbd> una vez para bajar a <b>«Skills only»</b> y pulsa <kbd>Intro</kbd>. Así no se crean las órdenes <code>/opsx-…</code>.</p>
+  <pre class="term"><code><span class="s">C:\AEAT\fwdit\projects\SPAD-PLNR&gt;</span> openspec config profile
+✔ What do you want to configure? Delivery and workflows
+? Delivery mode (how workflows are installed):
+  Both (skills + commands) [current]
+<span class="k">❯ Skills only</span>
+  Commands only
+
+Install workflows only as skills
+↑↓ navigate • ⏎ select</code></pre>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>«Delivery» es cómo le llega OpenSpec a la IA: como skills, como órdenes o de las dos formas.</p>
+  </aside>
+</section>
+
+<section data-b="herr" data-titulo="Qué acciones: las seis nuestras" class="conf">
+  <div class="etiqueta">La configuración · paso 3 de 6</div>
+  <h2 style="margin-bottom:10px">Qué acciones: las seis nuestras</h2>
+  <p style="font-size:22px;margin:0 0 12px">La flecha empieza en <b>Propose</b>. Pulsa, en este orden: <kbd>Espacio</kbd> <kbd>↓</kbd> <kbd>Espacio</kbd> <kbd>↓</kbd> <kbd>Espacio</kbd> <kbd>↓</kbd> <kbd>Espacio</kbd> y, al final, <kbd>Intro</kbd>.</p>
+  <pre class="term"><code><span class="s">C:\AEAT\fwdit\projects\SPAD-PLNR&gt;</span> openspec config profile
+? Select workflows to make available:
+ [ ] Propose change
+ [ ] Explore ideas
+<span class="k"> [x] New change</span>
+<span class="k">❯[x] Continue change</span>
+<span class="k"> [x] Apply tasks</span>
+<span class="k"> [x] Update change</span>
+ [ ] Fast-forward
+<span class="k"> [x] Sync specs</span>
+<span class="k"> [x] Archive change</span>
+ [ ] Bulk archive
+ [ ] Verify change
+ [ ] Onboard
+
+Resume work on an existing change
+↑↓ navigate • space select • a all • i invert • ⏎ submit</code></pre>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Qué hace cada pulsación: Espacio desmarca Propose; flecha abajo; Espacio desmarca Explore; flecha abajo; Espacio marca New; flecha abajo; Espacio marca Continue. Apply, Update, Sync y Archive ya venían marcadas: no se tocan. Intro confirma la lista entera, así que solo se pulsa al final. Ojo con las teclas a (marca todas) e i (invierte la selección).</p><p>Quedan seis: new, continue, apply, update, sync y archive. Comprobado en el código de la 1.17.0: si se marca archive, OpenSpec añade sync por su cuenta, porque archivar la necesita.</p>
+  </aside>
+</section>
+
+<section data-b="herr" data-titulo="Guardar y no aplicar todavía" class="conf">
+  <div class="etiqueta">La configuración · paso 4 de 6</div>
+  <h2 style="margin-bottom:10px">Guardar y no aplicar todavía</h2>
+  <p style="font-size:22px;margin:0 0 12px">Revisa el resumen. A la pregunta final, escribe <kbd>n</kbd> y pulsa <kbd>Intro</kbd>: lo aplicamos en el repositorio en el paso siguiente.</p>
+  <pre class="term"><code><span class="s">C:\AEAT\fwdit\projects\SPAD-PLNR&gt;</span> openspec config profile
+…
+Config changes:
+<span class="k">  delivery: both -&gt; skills</span>
+<span class="k">  profile: core -&gt; custom</span>
+<span class="k">  workflows: added new, continue; removed propose, explore</span>
+
+<span class="k">✔ Apply changes to this project now? No</span>
+Config updated. Run `openspec update` in your projects to apply.</code></pre>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Ojo: la pregunta sale como «(Y/n)». La letra mayúscula es la respuesta por defecto, así que Intro sin más responde que sí.</p><p>El resumen dice lo que cambia: de <i>both</i> a <i>skills</i>, de perfil <i>core</i> a <i>custom</i>, y qué acciones entran y salen.</p><p>Si se responde que sí, OpenSpec hace el paso 5 por su cuenta, pero solo en este repositorio. Lo hacemos a mano para que se vea, y porque es lo que habrá que repetir en cada repositorio.</p>
+  </aside>
+</section>
+
+<section data-b="herr" data-titulo="Aplicarlo en el repositorio" class="conf">
+  <div class="etiqueta">La configuración · paso 5 de 6</div>
+  <h2 style="margin-bottom:10px">Aplicarlo en el repositorio</h2>
+  <p style="font-size:22px;margin:0 0 12px">En el mismo repositorio, escribe <code>openspec update</code> y pulsa <kbd>Intro</kbd>. Borra las órdenes y las dos skills que sobran.</p>
+  <pre class="term"><code><span class="s">C:\AEAT\fwdit\projects\SPAD-PLNR&gt;</span> openspec update
+Updating 1 tool(s): opencode (skill files differ from the generated content)
+
+- Updating OpenCode...
+√ Updated OpenCode
+
+✓ Updated: OpenCode (v1.17.0)
+<span class="k">Removed: 6 command files (delivery: skills)</span>
+<span class="k">Removed: 2 skill directories (deselected workflows)</span>
+Note: Your custom profile is missing 2 core workflows: propose, explore
+Run `openspec config profile` to add them, or `openspec config profile core` to use the core set.
+Tools: OpenCode</code></pre>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>La nota «missing 2 core workflows» es solo un aviso: hemos quitado propose y explore a propósito.</p><p>Esta orden hay que lanzarla en cada repositorio, y también después de actualizar OpenSpec.</p>
+  </aside>
+</section>
+
+<section data-b="herr" data-titulo="Comprobar la instalación" class="conf">
+  <div class="etiqueta">La configuración · paso 6 de 6</div>
+  <h2 style="margin-bottom:10px">Comprobar la instalación</h2>
+  <p style="font-size:22px;margin:0 0 12px">Lista la carpeta de skills: <code>dir /b .opencode\skills</code>. Deben salir <b>estas seis, y solo estas</b>.</p>
+  <pre class="term"><code><span class="s">C:\AEAT\fwdit\projects\SPAD-PLNR&gt;</span> dir /b .opencode\skills
+<span class="k">openspec-apply-change</span>
+<span class="k">openspec-archive-change</span>
+<span class="k">openspec-continue-change</span>
+<span class="k">openspec-new-change</span>
+<span class="k">openspec-sync-specs</span>
+<span class="k">openspec-update-change</span></code></pre>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p><code>/b</code> muestra solo los nombres, uno por línea. Si aparece <code>openspec-propose</code> u <code>openspec-explore</code>, es que no se lanzó <code>openspec update</code> en este repositorio, o se lanzó antes de cambiar el perfil.</p><p>Comprobado ejecutando la 1.17.0: quedan estas seis carpetas, cada una con su <code>SKILL.md</code>. La carpeta <code>.opencode\commands\</code> queda vacía.</p>
+  </aside>
+</section>
+
+<section data-b="herr" data-titulo="Lo que queda en el repositorio">
+  <div class="etiqueta">La configuración · resultado</div>
+  <h2 style="margin-bottom:10px">Lo que queda en el repositorio</h2>
+  <table style="font-size:19px">
+    <tr><th style="width:40%">En <code>.opencode\skills\</code></th><th>Para qué sirve</th></tr>
+    <tr><td><code>openspec-new-change</code></td><td>Empieza un cambio: crea su carpeta, todavía vacía.</td></tr>
+    <tr><td><code>openspec-continue-change</code></td><td>Escribe el siguiente artefacto de planificación que toque.</td></tr>
+    <tr><td><code>openspec-apply-change</code></td><td>Genera el código siguiendo las tareas y las va marcando.</td></tr>
+    <tr><td><code>openspec-update-change</code></td><td>Corrige el plan y propone ajustar el resto para que cuadre.</td></tr>
+    <tr><td><code>openspec-sync-specs</code></td><td>Suma a las specs lo que dice el cambio, sin cerrarlo.</td></tr>
+    <tr><td><code>openspec-archive-change</code></td><td>Da el cambio por terminado y lo guarda en el archivo.</td></tr>
+  </table>
+  <div class="clave" style="font-size:22px">Seis archivos en el repositorio, y ninguna orden <code>/opsx-…</code>.</div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Comprobado ejecutando la 1.17.0 con OpenCode: tras <code>openspec update</code> quedan exactamente estas seis carpetas, cada una con su <code>SKILL.md</code>, y no queda nada en <code>.opencode\commands\</code>.</p>
+    <p>Qué hace cada una, según <code>docs/commands.md</code>: new «Start a new change scaffold»; continue «Create the next artifact based on dependencies»; apply «Implement tasks from the change»; update «Revise a change's planning artifacts and keep them coherent»; sync «Merge delta specs into main specs»; archive «Archive a completed change».</p>
+  </aside>
+</section>
+
+
 
 
 </div>
