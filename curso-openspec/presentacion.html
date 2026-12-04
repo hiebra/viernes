@@ -646,11 +646,12 @@ Tools: OpenCode</code></pre>
     <tr><td><code>cálculo-cuota</code></td><td>✗ Lleva tilde: <code>calculo-cuota</code></td></tr>
     <tr><td><code>Tipo_Marginal</code></td><td>✗ Mayúsculas y guion bajo</td></tr>
   </table>
-  <div class="clave" style="font-size:21px;margin-top:12px;padding-top:10px;padding-bottom:10px">Con el nombre decidido: <code>/openspec-new-change informar-tipo-marginal</code></div>
+  <div class="clave" style="font-size:21px;margin-top:12px;padding-top:10px;padding-bottom:10px">Con el nombre decidido: <code>@openspec-new-change informar-tipo-marginal</code></div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 12:10 – 12:16 · 6 min</b></p>
     <p>Las reglas de la izquierda son las que comprueba la 1.17.0 al crear el cambio (<code>openspec new change</code>). Los mensajes de error salen en inglés, por ejemplo «Change name must be lowercase (use kebab-case)».</p>
     <p>Lo de las tildes es lo que más va a fallar en español: <code>cálculo</code> o <code>año</code> dan error.</p>
+    <p>Las skills se lanzan con <code>@</code>: en OpenCode 2.4.3, una skill se carga a mano mencionándola en el mensaje como <code>@id-de-la-skill</code> («To load a skill yourself, mention it in your prompt as @skill-id», documentación de OpenCode). Con <code>/</code> se lanzan los comandos, y aquí no hemos instalado ninguno.</p>
     <p>El nombre se pone siempre al lanzar la skill. Así no hay pregunta al principio y el nombre lo decide la persona, no el modelo.</p>
     <p>Los ejemplos de la documentación empiezan por un verbo: <i>add-dark-mode</i>, <i>rate-limit-login</i>, <i>migrate-sessions</i>.</p>
     <p>El nombre se queda para siempre: al archivar, la carpeta pasa a <code>changes/archive/</code> con la fecha delante.</p>
@@ -672,14 +673,14 @@ Tools: OpenCode</code></pre>
       <div class="clave" style="font-size:19px;margin-top:18px">Esto no lo hace OpenSpec de serie: lo consiguen <b>las reglas de nuestro <code>config.yaml</code></b>.</div>
     </div>
     <div class="tarjeta dialogo" style="padding:12px 18px;font-size:16px;line-height:1.35">
-      <p><b>Tú:</b> <code>/openspec-new-change informar-tipo-marginal</code></p>
+      <p><b>Tú:</b> <code>@openspec-new-change informar-tipo-marginal</code></p>
       <p><b>IA:</b> ¿Por qué se necesita este cambio? ¿Qué problema resuelve?</p>
       <p><b>Tú:</b> Quiero saber qué tipo se aplica a una base. Hoy solo se calcula la cuota.</p>
       <p><b>IA:</b> ¿Qué tipo devuelve una base de exactamente 10.000: el 10&nbsp;% o el 20&nbsp;%?</p>
       <p><b>Tú:</b> El 10&nbsp;%: cada límite es del tramo inferior.</p>
       <p class="suave">(…)</p>
       <p><b>Tú:</b> Aprobado.</p>
-      <p><b>IA:</b> El proposal está listo y guardado. Abre una sesión nueva y lanza <code>/openspec-continue-change informar-tipo-marginal</code>.</p>
+      <p><b>IA:</b> El proposal está listo y guardado. Abre una sesión nueva y lanza <code>@openspec-continue-change informar-tipo-marginal</code>.</p>
     </div>
   </div>
   <aside class="notas">
@@ -694,7 +695,7 @@ Tools: OpenCode</code></pre>
 <section data-b="ofi" data-titulo="Specs, design y tasks: una sesión cada uno">
   <div class="etiqueta">El flujo · 2 · specs, design y tasks</div>
   <h2 style="margin-bottom:8px">Specs, design y tasks: una sesión cada uno</h2>
-  <p class="suave" style="font-size:20px;margin-bottom:12px">En cada sesión nueva, lo mismo: <code>/openspec-continue-change informar-tipo-marginal</code>. Relee del disco lo anterior, pregunta lo importante, escribe el siguiente artefacto y te manda a leerlo.</p>
+  <p class="suave" style="font-size:20px;margin-bottom:12px">En cada sesión nueva, lo mismo: <code>@openspec-continue-change informar-tipo-marginal</code>. Relee del disco lo anterior, pregunta lo importante, escribe el siguiente artefacto y te manda a leerlo.</p>
   <table class="compacta" style="font-size:18px">
     <tr><th style="width:12%">Artefacto</th><th style="width:40%">Lo que preguntó Qwen en el ensayo</th><th>Lo que miras tú</th></tr>
     <tr><td><b>specs</b></td><td>«¿El tipo se devuelve siempre con dos decimales, o basta con que valga lo mismo?»</td><td>¿Cada comportamiento tiene su escenario? ¿Hay algo que no pediste?</td></tr>
@@ -707,7 +708,7 @@ Tools: OpenCode</code></pre>
     <p>Las preguntas de la tabla son reales, del ensayo con Qwen del 4-12-2026. Una o dos por artefacto: lo que el anterior dejaba sin cerrar. En cada uno dijo además qué había decidido sin preguntar (en las tasks: dos tareas, una por fase; el estilo de los tests; el comando para comprobarlo).</p>
     <p><code>continue</code> escribe un solo artefacto y se para. El orden lo marca OpenSpec: después del proposal, specs; después, design; las tasks necesitan los dos.</p>
     <p>Las instrucciones de OpenSpec piden que cada tarea diga cómo se comprueba que está hecha (un test, un comando). Si alguna no lo dice, es lo primero que se corrige.</p>
-    <p>Al aprobar las tasks, el aviso cambia: «La planificación está completa. Abre una sesión nueva y lanza <code>/openspec-apply-change informar-tipo-marginal</code>».</p>
+    <p>Al aprobar las tasks, el aviso cambia: «La planificación está completa. Abre una sesión nueva y lanza <code>@openspec-apply-change informar-tipo-marginal</code>».</p>
   </aside>
 </section>
 
@@ -717,7 +718,7 @@ Tools: OpenCode</code></pre>
   <div class="cols" style="gap:24px;align-items:start;grid-template-columns:1.1fr .9fr">
     <div>
       <ol class="pasos-flujo">
-        <li>Sesión nueva: <code>/openspec-apply-change informar-tipo-marginal</code></li>
+        <li>Sesión nueva: <code>@openspec-apply-change informar-tipo-marginal</code></li>
         <li>Hace <b>la primera tarea pendiente</b>, la marca <code>[x]</code> y se para.</li>
         <li><b>Revisa los cambios en el código</b> antes de seguir: ¿hace lo que dice la tarea? ¿Pasa su comprobación?</li>
         <li>Si algo no está bien, corrígelo <b>en esa misma sesión</b>.</li>
@@ -726,7 +727,7 @@ Tools: OpenCode</code></pre>
       </ol>
     </div>
     <div class="tarjeta"><h3>¿Y si el plan estaba mal?</h3>
-      <p style="font-size:19px">Se corrige el plan, no solo el código:<br><code>/openspec-update-change informar-tipo-marginal</code></p>
+      <p style="font-size:19px">Se corrige el plan, no solo el código:<br><code>@openspec-update-change informar-tipo-marginal</code></p>
       <p style="font-size:19px">Corrige los artefactos y los deja coherentes entre sí. <b>Nunca toca el código.</b> Después se sigue aplicando.</p></div>
   </div>
   <div class="clave" style="font-size:20px;margin-top:14px">Con todas las tareas hechas, el cambio está terminado. <b>Pero no se archiva todavía.</b></div>
@@ -744,7 +745,7 @@ Tools: OpenCode</code></pre>
   <h2 style="margin-bottom:12px">Cuándo se archiva</h2>
   <div class="clave" style="margin-top:0;font-size:22px">Lo normal es archivarlo <b>justo antes de pasarlo a producción</b>. Solo se pasa sin archivar si aún <b>no es lo bastante estable</b> (un hotfix, por ejemplo).</div>
   <ol class="pasos-flujo" style="margin-top:18px">
-    <li><code>/openspec-archive-change informar-tipo-marginal</code></li>
+    <li><code>@openspec-archive-change informar-tipo-marginal</code></li>
     <li>Si no has sincronizado antes, te invita a <b>sincronizar</b> («Sync now»): elígelo. Pasa las specs del cambio a <code>openspec/specs/</code>. Si ya sincronizaste a mano (siguiente diapositiva), dile que no.</li>
     <li><b>Revisa lo que ha escrito</b> en <code>openspec/specs/</code>: ahora es la referencia de todos.</li>
     <li>Mueve el cambio a <code>openspec/changes/archive/2026-12-04-informar-tipo-marginal/</code>.</li>
@@ -765,7 +766,7 @@ Tools: OpenCode</code></pre>
     <div class="tarjeta"><h3>Qué hace</h3>
       <p style="font-size:19px">Pasa las specs de un cambio a <code>openspec/specs/</code> <b>sin archivarlo</b>.</p>
       <p style="font-size:19px">Lo hace el modelo, no un programa: <b>revisa lo que escribe</b>.</p>
-      <p style="font-size:19px"><code>/openspec-sync-specs &lt;cambio&gt;</code></p></div>
+      <p style="font-size:19px"><code>@openspec-sync-specs &lt;cambio&gt;</code></p></div>
     <div class="tarjeta"><h3>Cuándo hace falta</h3>
       <p style="font-size:19px">Solo cuando hay que <b>archivar un cambio que depende de otro que aún no se ha archivado</b>.</p>
       <p style="font-size:19px">Si B modifica un requisito que creó A, OpenSpec no deja archivar B hasta que ese requisito esté en <code>openspec/specs/</code>.</p></div>

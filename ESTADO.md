@@ -14,6 +14,10 @@ El usuario dejó 22 comentarios en `presentacion_2.pptx`. Aplicados todos; el bo
 - 27 (separador): «El ciclo de vida de un cambio» / «…y archivarlo cuando sea estable». 28: «Un cambio bien dimensionado», «Escribe lo que quieres hacer antes de lanzar nada». 29: «Cómo le vamos a llamar», «Lo obligatorio (OpenSpec)».
 - 33 (archive), **política del usuario:** lo normal es archivar **justo antes de pasar a producción**; se pasa sin archivar solo si no es lo bastante estable (un hotfix). Tras archivar, **push a desa y a prep** (solo el push, sin pase). Archive invita a sincronizar si no se hizo sync; si ya se sincronizó a mano, decirle que no. 35: «Archiva justo antes de pasar a producción».
 
+### Las skills se lanzan con @ (usuario, 04:35 h) — corregido
+
+En OpenCode 2.4.3 una skill se carga a mano con `@id-de-la-skill` en el mensaje («To load a skill yourself, mention it in your prompt as @skill-id», `hiebra/jueves/curso-opencode/fuentes/skills.md`); `/` es para comandos. Cambiado `/openspec-…` → `@openspec-…` en `presentacion.html` (9 sitios, nota en la 29) y en `entregables/openspec.yaml` (los avisos de sesión nueva). **Hay que volver a copiar el `openspec.yaml` a `H:`.** Zip para el usuario (no está en el repositorio): ADTR limpio del jueves, `config.yaml`, PPTX, PDF y `LEEME.txt` con los pasos.
+
 ### Sección «Otros workflows» (usuario, 04:15-04:30 h) — hecha, 40 diapositivas
 
 Pedida por el usuario: los otros workflows, para qué sirven y cuándo puede merecer la pena activarlos; una diapositiva para quitar el tarea a tarea; e invitar a usar la propia IA para ajustar el `config.yaml` («el que se distribuye es sólo una propuesta; la decisión de los workflows y su configuración es siempre gobierno de cada proyecto»). Va después de sync y antes de «Para llevarte», con el color `adop`:

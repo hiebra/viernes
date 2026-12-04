@@ -2,7 +2,7 @@
 #
 # Apply tarea a tarea: cada sesión de apply implementa UNA tarea y se detiene.
 # Uso: una sesión nueva por tarea, lanzando siempre el mismo apply
-# (/openspec-apply-change <change>). La última sesión cierra el cambio con el
+# (@openspec-apply-change <change>). La última sesión cierra el cambio con el
 # informe estándar de finalización.
 #
 # El único estado entre sesiones son las casillas de tasks.md, igual que en un
@@ -64,7 +64,7 @@ rules:
       them to read the whole file, not just your summary. Put every
       correction in the file.
     - >-
-      Every time the user approves this artifact, say: "El proposal está listo y guardado. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
+      Every time the user approves this artifact, say: "El proposal está listo y guardado. Abre una sesión nueva y lanza @openspec-continue-change <nombre>."
   specs:
     - >-
       Before writing, ask the user in Spanish, one question at a time, only
@@ -76,7 +76,7 @@ rules:
       them to read the whole file, not just your summary. Put every
       correction in the file.
     - >-
-      Every time the user approves this artifact, say: "Las specs están listas y guardadas. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
+      Every time the user approves this artifact, say: "Las specs están listas y guardadas. Abre una sesión nueva y lanza @openspec-continue-change <nombre>."
   design:
     - >-
       Before writing, ask the user in Spanish, one question at a time, only
@@ -88,7 +88,7 @@ rules:
       them to read the whole file, not just your summary. Put every
       correction in the file.
     - >-
-      Every time the user approves this artifact, say: "El design está listo y guardado. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
+      Every time the user approves this artifact, say: "El design está listo y guardado. Abre una sesión nueva y lanza @openspec-continue-change <nombre>."
   tasks:
     - >-
       Before writing, ask the user in Spanish, one question at a time, only
@@ -102,4 +102,4 @@ rules:
       them to read the whole file, not just your summary. Put every
       correction in the file.
     - >-
-      Every time the user approves this artifact, say: "La planificación está completa. Abre una sesión nueva y lanza /openspec-apply-change <nombre>."
+      Every time the user approves this artifact, say: "La planificación está completa. Abre una sesión nueva y lanza @openspec-apply-change <nombre>."
