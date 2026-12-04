@@ -236,3 +236,43 @@ Con lo que me has confirmado, la spec quedaría así:
 4. **Error**: base nula o negativa → `IllegalArgumentException` (mismo tipo y condición en `calcularCuota` y en el tipo marginal; mensaje no fijado).
 
 **¿Tengo ya todo lo que quieres fijar, o falta algún comportamiento, caso límite o error más?** Confírmamelo y escribo la spec.
+
+## 10-resp (sesión ses_dc1093622ffeLc30mPMf0umlNG)
+
+**Usuario:** Sí, está todo. Escríbelo.
+
+**Modelo** (140.5 s, 0.0640 USD, corte: fin):
+
+Escribo la spec de la capability **`tarifa-progresiva`** (nueva) en `openspec/changes/tipo-marginal/specs/tarifa-progresiva/spec.md`.
+
+The spec is valid (0 errors). There are 5 warnings: the validator is looking for RFC 2119 keywords (`SHALL`/`MUST`), but the description was using Spanish `debe`. Since the schema's instruction is to use `SHALL`/`MUST` for normative requirements, and by convention these keywords are left in English even within Spanish text, I'll adjust it:
+
+Validación limpia: `valid: true`, 0 issues. Miro el progreso:
+
+**Artifact creado:** `specs` → `openspec/changes/tipo-marginal/specs/tarifa-progresiva/spec.md` (capability nueva `tarifa-progresiva`)
+
+**Contenido:** 5 requirements y 16 escenarios, todo lo que confirmaste:
+1. **Tramos progresivos de la cuota** — 10 % / 20 % / 30 %, con base cero → 0.00
+2. **Redondeo de la cuota** — dos decimales, HALF_UP
+3. **Bases nulas o negativas** — `IllegalArgumentException` (solo tipo y condición), en cuota y tipo marginal
+4. **Tipo marginal de la tarifa** — 0.10 / 0.20 / 0.30, con forma exacta de dos decimales
+5. **Pertenencia de los límites de tramo** — 0 → 0.10, 10.000 → 0.10, 30.000 → 0.20
+
+Validación: `openspec validate` pasa sin errores ni warnings.
+
+**Progreso (esquema `spec-driven`):** 2/4 artifacts — ✅ proposal, ✅ specs, ⏳ design (listo para crear), ⛔ tasks (bloqueado por design).
+
+---
+
+Revisa la spec y pon cada corrección directamente en el archivo:
+`openspec/changes/tipo-marginal/specs/tarifa-progresiva/spec.md`
+
+Cuando la apruebes, dime y seguimos con el siguiente artifact.
+
+## 11-ok (sesión ses_dc1093622ffeLc30mPMf0umlNG)
+
+**Usuario:** Aprobadas.
+
+**Modelo** (4.6 s, 0.0045 USD, corte: fin):
+
+Las specs están listas y guardadas. Abre una sesión nueva y lanza `/openspec-continue-change tipo-marginal`.
