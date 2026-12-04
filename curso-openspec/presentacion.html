@@ -107,39 +107,8 @@ pre.envuelve{white-space:pre-wrap}
   <p class="sub">Cómo poner orden en tu repositorio con SDD (Spec Driven Development)</p>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:00 – 10:01 · 1 min</b></p>
-    <p>Bienvenida. Yo enseño en directo y vosotros preguntáis por el chat de Zoom. Hay tres demos y una pausa de 11:30 a 12:00.</p>
+    <p>Bienvenida. Yo enseño en directo y vosotros preguntáis por el chat de Zoom. Hay una pausa de 11:30 a 12:00.</p>
     <p>SDD, «spec driven development», es en español desarrollo guiado por especificaciones. Una especificación es un texto que dice qué debe hacer el código generado por el agente. Hoy vemos cómo trabajar así con la IA, con una herramienta que se llama OpenSpec.</p>
-  </aside>
-</section>
-
-<section data-titulo="Qué veremos hoy">
-  <div class="etiqueta">Agenda</div>
-  <h2>Qué veremos hoy</h2>
-  <div class="cols">
-    <div class="tarjeta">
-      <h3>10:00 – 11:30 · Por qué y cómo se empieza</h3>
-      <ul>
-        <li>El problema y por qué pasa</li>
-        <li>La salida: escribir antes de programar</li>
-        <li>OpenSpec en cuatro ideas</li>
-        <li><b>Demo 1:</b> preparar un cambio</li>
-      </ul>
-    </div>
-    <div class="tarjeta">
-      <h3>12:00 – 13:30 · Aplicar y hacerlo bien</h3>
-      <ul>
-        <li><b>Demo 2:</b> aplicar el cambio y cerrarlo</li>
-        <li>Leer lo que escribe la IA</li>
-        <li>El tamaño de un cambio · <b>Demo 3</b></li>
-        <li>Cómo empezar a usarlo aquí</li>
-      </ul>
-    </div>
-  </div>
-  <p class="suave" style="margin-top:22px;font-size:22px">Pausa de 11:30 a 12:00.</p>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 10:01 – 10:04 · 3 min</b></p>
-    <p>Dos bloques de hora y media. La primera demo y la segunda son la misma, partida por la pausa. Está hecho adrede y al volver veréis por qué.</p>
-    <p>No hay prácticas para vosotros hoy. Todo lo que enseño lo podéis repetir después con el material.</p>
   </aside>
 </section>
 
@@ -447,7 +416,7 @@ pre.envuelve{white-space:pre-wrap}
     <p class="tiempo"><b>⏱ 10:34 – 10:38 · 4 min</b></p>
     <p>No dejamos de usar el chat. Seguimos hablando con la IA igual que siempre. Lo que cambia es el papel de la conversación: deja de ser el único sitio donde vive lo acordado.</p>
     <p>La comparación para programadores: la conversación es como las variables locales de un método, que desaparecen al terminar. Lo escrito en el repositorio es el dato guardado con commit.</p>
-    <p>Consecuencia práctica: puedes cerrar una conversación que va mal y abrir otra limpia sin miedo. Lo vais a ver en la demo.</p>
+    <p>Consecuencia práctica: puedes cerrar una conversación que va mal y abrir otra limpia sin miedo.</p>
   </aside>
 </section>
 
@@ -495,7 +464,7 @@ pre.envuelve{white-space:pre-wrap}
   <div class="etiqueta">Bloque 1 · 10:45</div>
   <h1>OpenSpec, en cuatro ideas</h1>
   <p class="sub">Spec, cambio, aplicar y archivar.</p>
-  <aside class="notas"><p class="tiempo"><b>⏱ 10:45 · de paso</b></p><p>Quince minutos. Cuatro palabras nuevas, cada una con su ejemplo. Después, la demo.</p></aside>
+  <aside class="notas"><p class="tiempo"><b>⏱ 10:45 · de paso</b></p><p>Quince minutos. Cuatro palabras nuevas, cada una con su ejemplo.</p></aside>
 </section>
 
 <section data-b="herr" data-titulo="Qué es OpenSpec">
@@ -537,7 +506,7 @@ el tipo del tramo en el que cae. [...]
   </div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:47 – 10:50 · 3 min</b></p>
-    <p>Este es el ejemplo de la demo. <code>TarifaImpuesto</code> es una clase pequeña que calcula un impuesto por tramos. Le vamos a pedir una cosa nueva: que diga el tipo marginal, es decir, el porcentaje que se aplica al último euro.</p>
+    <p>Este es el ejemplo que usaremos. <code>TarifaImpuesto</code> es una clase pequeña que calcula un impuesto por tramos. Le vamos a pedir una cosa nueva: que diga el tipo marginal, es decir, el porcentaje que se aplica al último euro.</p>
     <p>Fijaos en que el escenario es un caso de prueba escrito en castellano. De ahí saldrán los tests.</p>
     <p>Las palabras Requirement, Scenario, WHEN, THEN y MUST van en inglés porque el programa las busca así. El resto, en español.</p>
   </aside>
@@ -617,62 +586,8 @@ el tipo del tramo en el que cae. [...]
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:56 – 11:00 · 4 min</b></p>
     <p>Una skill se puede cargar sola, cuando la IA ve que viene al caso, o nombrándola con arroba. Aquí las nombramos siempre: queremos que la IA dé un paso, pare y nos deje leer.</p>
-    <p>OpenSpec trae más skills; hoy bastan estas cuatro. Para archivar usaremos en la demo el comando de terminal <code>openspec archive</code>, que hace lo mismo sin pasar por la IA.</p>
+    <p>OpenSpec trae más skills; hoy bastan estas cuatro. Para archivar también vale el comando de terminal <code>openspec archive</code>, que hace lo mismo sin pasar por la IA.</p>
     <p>Para tener <code>new-change</code> y <code>continue-change</code> hay que activar el flujo ampliado con <code>openspec config profile</code>: no vienen por defecto.</p>
-  </aside>
-</section>
-
-<!-- ---------- Demo 1 ---------- -->
-
-<section data-b="demo" data-titulo="Demo 1: preparar un cambio">
-  <div class="etiqueta">Demo 1 · en el VDI · 11:00</div>
-  <h2>Demo 1: preparar un cambio</h2>
-  <p class="suave" style="font-size:22px;margin-bottom:12px">Queremos que <code>TarifaImpuesto</code> informe del tipo marginal de una base.</p>
-  <ol>
-    <li>Conversación nueva en <code>ADTR</code>. Crear el cambio:</li>
-  </ol>
-  <pre class="peq envuelve"><code>@openspec-new-change tipo-marginal. Quiero que TarifaImpuesto informe del tipo marginal de una base: el tipo del tramo en el que cae (0,10 hasta 10.000; 0,20 hasta 30.000; 0,30 por encima; cada límite pertenece al tramo inferior). No debe cambiar calcularCuota. Especifica solo lo nuevo. Los artefactos, en español, con los títulos de las secciones y SHALL y MUST en inglés.</code></pre>
-  <ol start="2" style="margin-top:12px">
-    <li>Un archivo cada vez, cuatro veces. <b>Leer cada uno antes de pedir el siguiente:</b></li>
-  </ol>
-  <pre class="peq"><code>@openspec-continue-change tipo-marginal</code></pre>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 11:00 – 11:25 · 25 min (con la diapositiva siguiente)</b></p>
-    <p>Antes de empezar: OpenCode abierto en <code>ADTR</code>, en la rama <code>curso</code>, y una conversación nueva.</p>
-    <p>Lee el encargo en voz alta. Tiene cuatro partes: qué quiero, con los números; qué no debe cambiar; «solo lo nuevo»; y el idioma. «Artefactos» es como OpenSpec llama a los cuatro archivos del cambio.</p>
-    <p>El primer paso solo crea la carpeta del cambio y se detiene. Cada <code>continue</code> escribe un archivo: proposal, spec, design y tasks.</p>
-    <p><b>Plan B:</b> si un paso se atasca, copia la etapa que lo da por hecho (está en la chuleta) y sigue.</p>
-  </aside>
-</section>
-
-<section data-b="demo" data-titulo="Demo 1: qué mirar">
-  <div class="etiqueta">Demo 1 · qué mirar</div>
-  <h2>Qué mirar en cada archivo</h2>
-  <table>
-    <tr><th>Archivo</th><th>La pregunta</th></tr>
-    <tr><td><code>proposal.md</code></td><td>¿Es lo que he pedido? ¿Se ha colado algo que no pedí?</td></tr>
-    <tr><td><code>spec.md</code></td><td>¿Los ejemplos se pueden comprobar? ¿Está el caso del límite (10.000)?</td></tr>
-    <tr><td><code>design.md</code></td><td>¿Deja <code>calcularCuota</code> como estaba?</td></tr>
-    <tr><td><code>tasks.md</code></td><td>¿Son tareas pequeñas? ¿Cada una dice cómo se comprueba?</td></tr>
-  </table>
-  <div class="clave">Todavía no hay ni una línea de código. Corregir aquí cuesta un minuto.</div>
-  <div class="aviso" style="margin-top:14px">Antes de la pausa: <b>cerramos OpenCode a propósito.</b></div>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 11:00 – 11:25 · sigue la demo</b></p>
-    <p>Deja esta diapositiva a la vista mientras lees cada archivo en el VDI. Lee de verdad, en voz alta, al menos la propuesta y la spec.</p>
-    <p>Si algo no te convence, corrígelo en directo: edita el archivo a mano o díselo a la IA. Es buena ocasión para enseñar que devolver un borrador es barato.</p>
-    <p><b>Si salen más de tres tareas</b> (en el ensayo salieron cinco), pídele que las junte: la frase está en la chuleta. Cada tarea es después una conversación de <code>apply</code>.</p>
-    <p>Al terminar, enseña la carpeta <code>openspec/changes/tipo-marginal/</code> con sus cuatro archivos y cierra OpenCode delante de todos.</p>
-  </aside>
-</section>
-
-<section class="pausa" data-b="demo" data-titulo="Preguntas del bloque 1">
-  <h1 style="font-size:80px">Preguntas</h1>
-  <p class="sub">OpenCode está cerrado. A la vuelta, veremos si se ha perdido algo.</p>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 11:25 – 11:30 · 5 min</b></p>
-    <p>Preguntas, por el chat de Zoom. Si la demo se ha alargado, este es el colchón.</p>
-    <p>Comprueba que OpenCode está cerrado de verdad antes de irte a la pausa.</p>
   </aside>
 </section>
 
@@ -680,54 +595,10 @@ el tipo del tramo en el que cae. [...]
   <div class="etiqueta">Volvemos a las 12:00</div>
   <h1>Pausa</h1>
   <p class="sub">11:30 – 12:00</p>
-  <aside class="notas"><p class="tiempo"><b>⏱ 11:30 – 12:00 · 30 min</b></p><p>Durante la pausa: no abras OpenCode. Ten a mano la chuleta de la demo 2.</p></aside>
+  <aside class="notas"><p class="tiempo"><b>⏱ 11:30 – 12:00 · 30 min</b></p></aside>
 </section>
 
 <!-- ===================== BLOQUE 2 ===================== -->
-
-<section data-b="demo" data-titulo="Demo 2: aplicar y archivar">
-  <div class="etiqueta">Demo 2 · en el VDI · 12:00</div>
-  <h2>Demo 2: una conversación que no sabe nada</h2>
-  <ol>
-    <li><b>Conversación nueva.</b> Aplica una tarea y se detiene:</li>
-  </ol>
-  <pre class="peq"><code>@openspec-apply-change tipo-marginal</code></pre>
-  <ol start="2" style="margin-top:10px">
-    <li><b>Otra conversación nueva</b> y la misma orden: hace la siguiente. Así hasta que no quede ninguna.</li>
-    <li>Comprobar y archivar, desde el shell:</li>
-  </ol>
-  <pre class="peq"><code>mvn test -B
-openspec archive tipo-marginal -y</code></pre>
-  <div class="clave" style="margin-top:14px">No le contamos nada de lo de antes. Todo lo que necesita está en la carpeta del cambio.</div>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 12:00 – 12:20 · 20 min (con la diapositiva siguiente)</b></p>
-    <p>Recuerda al público: antes de la pausa cerramos OpenCode. Esta conversación empieza de cero.</p>
-    <p>Mientras trabaja, enseña que lo primero que hace la IA es leer los archivos del cambio. Al terminar la tarea, enseña la casilla marcada en <code>tasks.md</code>.</p>
-    <p>Por qué se detiene tras cada tarea: lo dice el <code>config.yaml</code> del proyecto. Una tarea, una conversación limpia. Así la mesa de la IA nunca se llena.</p>
-    <p><b>Plan B:</b> las etapas 5 y 6 dan por hechas las tareas 1 y 2.</p>
-  </aside>
-</section>
-
-<section data-b="demo" data-titulo="Demo 2: qué ha quedado">
-  <div class="etiqueta">Demo 2 · qué mirar</div>
-  <h2>Qué ha quedado en el repositorio</h2>
-  <pre class="peq"><code>openspec/
-├── specs/
-│   └── tarifa-impuesto/spec.md       <span class="c">nuevo: lo que la clase debe cumplir</span>
-└── changes/
-    └── archive/
-        └── 2026-12-04-tipo-marginal/ <span class="c">el cambio entero, con su fecha</span>
-src/…/TarifaImpuesto.java             <span class="c">el método nuevo</span>
-src/…/TarifaImpuestoTest.java         <span class="c">los tests nuevos</span></code></pre>
-  <div class="clave"><b>La prueba:</b> cerramos todo, cambiamos varias veces de conversación y no se perdió nada.</div>
-  <p class="suave" style="font-size:21px;margin-top:14px">Dentro de un año, quien pregunte por qué existe <code>tipoMarginal</code> tiene la respuesta en el archivo.</p>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 12:00 – 12:20 · sigue la demo</b></p>
-    <p>Enseña <code>git status</code> y abre la spec nueva. Abre también la carpeta archivada: ahí están la propuesta, el diseño y las tareas.</p>
-    <p><b>Di:</b> «Fijaos: la spec solo habla de lo nuevo y la clase hace más cosas. Eso es el código antiguo; el detalle está en el apéndice.»</p>
-    <p>Remata con la idea del curso: la conversación era un borrador. Lo que vale está en el repositorio.</p>
-  </aside>
-</section>
 
 <!-- ---------- Leer ---------- -->
 
@@ -787,7 +658,7 @@ src/…/TarifaImpuestoTest.java         <span class="c">los tests nuevos</span><
   </div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 12:27 – 12:30 · 3 min</b></p>
-    <p>Ejemplo de la demo: si en el encargo no hubiéramos dicho de quién es el límite de 10.000, la IA habría elegido por su cuenta. Al leer la spec lo habríamos visto, porque no habría un ejemplo del límite.</p>
+    <p>Con el ejemplo de antes: si en el encargo no hubiéramos dicho de quién es el límite de 10.000, la IA habría elegido por su cuenta. Al leer la spec lo habríamos visto, porque no habría un ejemplo del límite.</p>
     <p>La revisión se ajusta a lo que está en juego: una errata, veinte segundos; algo que toca datos que no se pueden recuperar, todas las preguntas.</p>
   </aside>
 </section>
@@ -861,7 +732,6 @@ src/…/TarifaImpuestoTest.java         <span class="c">los tests nuevos</span><
     <p class="tiempo"><b>⏱ 12:38 – 12:43 · 5 min</b></p>
     <p>Es un trabajo real de la casa: migrar clases de AduJava a JavaDit con ayuda de la IA, empezando por el paso que dice qué clases se pueden migrar. Aquí solo lo especificamos: no vamos a programarlo hoy.</p>
     <p>Haz la prueba con uno en voz alta. El 3: «crear el servicio equivalente». ¿Sirve sin el 4? Sí: el servicio existe aunque nadie lo haya comprobado todavía con el comando.</p>
-    <p>Los cambios 1, 2, 3 y 5 ya están escritos en el VDI. El 4 lo escribimos ahora en directo.</p>
   </aside>
 </section>
 
@@ -906,49 +776,8 @@ src/…/TarifaImpuestoTest.java         <span class="c">los tests nuevos</span><
   <div class="clave">La misma solución, partida en cinco cambios, se lee en diez minutos cada uno.</div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 12:47 – 12:50 · 3 min</b></p>
-    <p><b>Pendiente de tu decisión:</b> es trabajo tuyo, del repositorio <code>platform</code> (el cambio <code>add-sandbox</code>). Si prefieres no enseñarlo, se quita y los tres minutos van a la demo 3.</p>
+    <p><b>Pendiente de tu decisión:</b> es trabajo tuyo, del repositorio <code>platform</code> (el cambio <code>add-sandbox</code>). Si prefieres no enseñarlo, se quita.</p>
     <p>Si se enseña, se cuenta en primera persona y sin abrir el repositorio: basta la diapositiva.</p>
-  </aside>
-</section>
-
-<!-- ---------- Demo 3 ---------- -->
-
-<section data-b="demo" data-titulo="Demo 3: el cuarto cambio y el orden">
-  <div class="etiqueta">Demo 3 · en el VDI · 12:50</div>
-  <h2>Demo 3: escribir el cuarto cambio</h2>
-  <ol>
-    <li>Conversación nueva. Crear el cambio y pedir sus archivos, uno a uno:</li>
-  </ol>
-  <pre class="peq envuelve"><code>@openspec-new-change comprobar-migracion. Quiero un comando, /a2j/comprueba, que compruebe una migración ya hecha sin poder modificar nada: que el componente compila, que pasan sus tests y que la API pública no ha cambiado. Especifica solo lo nuevo. Los artefactos, en español, con los títulos de las secciones y SHALL y MUST en inglés.</code></pre>
-  <pre class="peq" style="margin-top:10px"><code>@openspec-continue-change comprobar-migracion</code></pre>
-  <ol start="2" style="margin-top:12px">
-    <li>Después, el quinto cambio, que modifica algo del tercero:</li>
-  </ol>
-  <pre class="peq"><code>openspec validate vaciar-clase-origen --strict
-openspec archive vaciar-clase-origen -y</code></pre>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 12:50 – 13:05 · 15 min (con la diapositiva siguiente)</b></p>
-    <p>Enseña primero <code>openspec list</code>: los cuatro cambios que ya están. Falta el 4.</p>
-    <p>Si vas justo de tiempo, pide solo la propuesta y la spec, y copia el resto del plan B (está en la chuleta).</p>
-    <p>Al leer la propuesta, haz en voz alta las dos preguntas del tamaño.</p>
-  </aside>
-</section>
-
-<section data-b="demo" data-titulo="Demo 3: qué mirar">
-  <div class="etiqueta">Demo 3 · qué mirar</div>
-  <h2>La herramienta obliga a respetar el orden</h2>
-  <table>
-    <tr><th>Orden</th><th>Qué pasa</th></tr>
-    <tr><td><code>validate</code> del 5</td><td>Lo da por válido, <b>con un aviso</b>: al archivar se rechazaría.</td></tr>
-    <tr><td><code>archive</code> del 5</td><td><b>Se niega</b> y no cambia ningún archivo.</td></tr>
-  </table>
-  <div class="clave">El cambio 5 modifica un requisito que todavía no está en la descripción del sistema, porque el 3 sigue sin archivar. <b>Primero el 3, después el 5.</b></div>
-  <p class="suave" style="font-size:21px;margin-top:14px">No hace falta acordarse de la regla: el programa la comprueba siempre, sin IA.</p>
-  <aside class="notas">
-    <p class="tiempo"><b>⏱ 12:50 – 13:05 · sigue la demo</b></p>
-    <p>El aviso de <code>validate</code> dice, en inglés, «Archive would refuse this delta». El mensaje de <code>archive</code> termina con «Aborted. No files were changed».</p>
-    <p>Si queda tiempo: archiva el 3, enseña <code>openspec show vaciar-clase-origen --diff</code> (el requisito antiguo frente al nuevo) y archiva el 5. Si no queda, se cuenta de palabra.</p>
-    <p>Ojo: aquí archivamos para enseñar la regla. En la vida real, se archiva cuando toca; lo vemos ahora.</p>
   </aside>
 </section>
 
@@ -1010,7 +839,7 @@ openspec archive vaciar-clase-origen -y</code></pre>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 13:15 – 13:18 · 3 min</b></p>
     <p>Lo dice la guía de proyectos existentes de OpenSpec: no documentas todo tu código para empezar; escribes specs solo de lo que vas a cambiar.</p>
-    <p>Recuerda la demo 2: la spec de <code>tarifa-impuesto</code> solo habla de lo nuevo y la clase hace más cosas. Eso es normal y es correcto.</p>
+    <p>Recuerda el ejemplo: la spec de <code>tarifa-impuesto</code> solo habla de lo nuevo y la clase hace más cosas. Eso es normal y es correcto.</p>
     <p>Con tres millones de sentencias SQL, las specs cubrirán una parte pequeña durante mucho tiempo. Hay que decirlo sin adornos.</p>
   </aside>
 </section>
@@ -1080,7 +909,7 @@ openspec archive vaciar-clase-origen -y</code></pre>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 13:25 – 13:27 · 2 min</b></p>
     <p>Vuelve a la pregunta del principio. Esta mañana casi nadie contestó «en el repositorio».</p>
-    <p>Material: la presentación, el apéndice en PDF y los archivos de las demos.</p>
+    <p>Material: la presentación y el apéndice en PDF.</p>
   </aside>
 </section>
 
