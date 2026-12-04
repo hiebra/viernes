@@ -20,7 +20,7 @@ Pedida por el usuario: los otros workflows, para qué sirven y cuándo puede mer
 - 35 separador «Otros workflows» (13:02).
 - 36 «Los seis que no hemos activado» (tabla, comprobada en `docs/commands.md`): explore (el más útil, antes de decidir el tamaño), propose y ff (casi nunca con nuestro flujo), verify (segunda opinión antes de archivar un cambio grande; no bloquea), bulk-archive (varios cambios que pasan juntos a producción), onboard (una vez; cambia código de verdad). Cómo activar uno.
 - 37 «Quitar el tarea a tarea»: borrar el bloque `operations` del `config.yaml`; `apply` vuelve a «loop until done or blocked» (comprobado en la skill de la 1.17.0); las `rules` siguen.
-- 38 «Cada proyecto decide»: el `openspec.yaml` es solo una propuesta; ejemplo de mensaje a la IA para ajustarlo.
+- 38 «Cada proyecto decide»: el `openspec.yaml` es solo una propuesta; está pensado para new → continue → apply tarea a tarea y hay que adaptarlo si se usan otros workflows (pedido por el usuario: con propose o ff no encaja el aviso de sesión nueva); ejemplo de mensaje a la IA para ajustarlo.
 - Horas del bloque 2 rehechas: proposal, specs/design/tasks y apply pasan a 10 min; sync acaba a las 13:02; otros workflows hasta 13:18; «Para llevarte» 13:18-13:22; preguntas 13:22-13:30.
 - Opinión de Claude sobre «¿dan para tres horas?» (sin esta sección): sí, pero el bloque 2 iba corto (8 diapositivas para 73 min); la sección nueva sale de esa holgura.
 

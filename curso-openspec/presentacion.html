@@ -844,7 +844,8 @@ Tools: OpenCode</code></pre>
   <div class="etiqueta">Otros workflows · el gobierno</div>
   <h2 style="margin-bottom:12px">Cada proyecto decide</h2>
   <div class="clave" style="margin-top:0;font-size:23px">El <code>openspec.yaml</code> que os damos es <b>solo una propuesta</b>. Qué workflows se usan y cómo se configuran lo decide <b>cada proyecto</b>, con sus responsables.</div>
-  <p style="font-size:21px;margin:18px 0 8px"><b>Usa la propia IA para ajustarlo a vuestro gusto.</b> Por ejemplo:</p>
+  <p style="font-size:19px;margin:12px 0 0">Está pensado para <code>new</code> → <code>continue</code> → <code>apply</code> tarea a tarea. <b>Si usáis otros workflows, hay que adaptarlo</b>: con <code>propose</code> o <code>ff</code>, por ejemplo, no encaja el aviso de «abre una sesión nueva» después de cada artefacto.</p>
+  <p style="font-size:21px;margin:14px 0 8px"><b>Usa la propia IA para ajustarlo a vuestro gusto.</b> Por ejemplo:</p>
   <div class="tarjeta dialogo" style="padding:12px 18px">
     <p style="font-size:19px"><b>Tú:</b> Lee <code>openspec/config.yaml</code> y explícame qué hace cada parte. Quiero que antes del proposal pregunte como mucho dos cosas y que <code>apply</code> no pare después de cada tarea. Propónme los cambios y no toques nada hasta que te diga que sí.</p>
   </div>
@@ -853,6 +854,7 @@ Tools: OpenCode</code></pre>
     <p class="tiempo"><b>⏱ 13:14 – 13:18 · 4 min</b></p>
     <p>El mensaje: no hay una configuración buena para todos. La nuestra está pensada para empezar con cuidado; un equipo con práctica puede preferir menos preguntas o un <code>apply</code> de un tirón.</p>
     <p>Lo de los workflows (qué skills se instalan) es de cada persona (<code>openspec config profile</code>) y se escribe en el repositorio con <code>openspec update</code>; lo del <code>config.yaml</code> es del repositorio. Los responsables del proyecto deciden las dos cosas y el resto se alinea con ellas.</p>
+    <p>Por qué hay que adaptarlo: las <code>rules</code> le llegan al modelo con cualquier workflow que escriba artefactos, también con <code>propose</code> y <code>ff</code>, que los escriben todos seguidos. Ahí las preguntas antes de cada uno y el «abre una sesión nueva y lanza continue» chocan con lo que hace el workflow. Lo mismo con <code>apply</code>: la parada tras cada tarea es del <code>config.yaml</code>, no de OpenSpec.</p>
     <p>El <code>config.yaml</code> se lee cada vez: el cambio vale desde la siguiente skill que se lance, sin <code>openspec update</code>.</p>
   </aside>
 </section>
