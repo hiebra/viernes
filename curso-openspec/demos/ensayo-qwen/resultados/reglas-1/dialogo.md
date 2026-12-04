@@ -207,3 +207,15 @@ He releído la propuesta y el código actual (`calcularCuota` con tramos hasta 1
 **Pregunta:** La propuesta dice que `tipoMarginal` devuelve el tipo «como `BigDecimal` (0.10, 0.20 o 0.30)». ¿Quieres fijar la **forma exacta** del valor devuelto —siempre con dos decimales, de modo que `new BigDecimal("0.10").equals(...)` sea cierto—, o con que sea el **valor numérico** correcto basta (igual por `compareTo`, aunque viniera como `0.1`)?
 
 La implementación más natural devolvería las constantes internas, que ya llevan escala 2, así que mi recomendación sería fijar la forma exacta (0.10 / 0.20 / 0.30 con dos decimales). ¿Lo confirmamos así o prefieres lo suelto?
+
+## 08-resp (sesión ses_dc1093622ffeLc30mPMf0umlNG)
+
+**Usuario:** Forma exacta, con dos decimales.
+
+**Modelo** (51.5 s, 0.0111 USD, corte: fin):
+
+Anotado: el valor devuelto se fija en forma exacta, siempre con dos decimales (0.10 / 0.20 / 0.30).
+
+Sigo con lo que la propuesta deja sin cerrar:
+
+**Pregunta:** Sobre el error: la propuesta fija que una base nula o negativa lanza `IllegalArgumentException`, «igual que en `calcularCuota`». ¿Quieres que la spec fije también el **mensaje exacto** de la excepción (hoy en `calcularCuota` es «La base no puede ser nula ni negativa: <base>», y que el nuevo método use ese mismo texto), o basta con fijar el **tipo de excepción y la condición** (nula o negativa), sin atar el texto del mensaje?
