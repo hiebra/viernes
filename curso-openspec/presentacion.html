@@ -654,6 +654,27 @@ Tools: OpenCode</code></pre>
   </aside>
 </section>
 
+<section data-b="ofi" data-titulo="Specs, design y tasks: una sesión cada uno">
+  <div class="etiqueta">El flujo · 2 · specs, design y tasks</div>
+  <h2 style="margin-bottom:8px">Specs, design y tasks: una sesión cada uno</h2>
+  <p class="suave" style="font-size:20px;margin-bottom:12px">En cada sesión nueva, lo mismo: <code>/openspec-continue-change informar-tipo-marginal</code>. Relee del disco lo anterior, pregunta lo importante, escribe el siguiente artefacto y te manda a leerlo.</p>
+  <table class="compacta" style="font-size:18px">
+    <tr><th style="width:12%">Artefacto</th><th style="width:40%">Lo que preguntó Qwen en el ensayo</th><th>Lo que miras tú</th></tr>
+    <tr><td><b>specs</b></td><td>«¿El tipo se devuelve siempre con dos decimales, o basta con que valga lo mismo?»</td><td>¿Cada comportamiento tiene su escenario? ¿Hay algo que no pediste?</td></tr>
+    <tr><td><b>design</b></td><td>«¿<code>calcularCuota</code> no se toca, o se puede reorganizar por dentro?»</td><td>¿Están las decisiones y su porqué? ¿Encajan con el código que ya hay?</td></tr>
+    <tr><td><b>tasks</b></td><td>«¿Escribo primero los tests o primero el método?»</td><td>¿Son pequeñas y van en orden? ¿Cada una dice cómo se comprueba?</td></tr>
+  </table>
+  <div class="clave" style="font-size:19px;margin-top:14px">¿Por dónde voy? <code>openspec status --change informar-tipo-marginal</code> → <code>[x] proposal</code> <code>[x] specs</code> <code>[ ] design</code>…</div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>Las preguntas de la tabla son reales, del ensayo con Qwen del 4-12-2026. Una o dos por artefacto: lo que el anterior dejaba sin cerrar. En cada uno dijo además qué había decidido sin preguntar (en las tasks: dos tareas, una por fase; el estilo de los tests; el comando para comprobarlo).</p>
+    <p><code>continue</code> escribe un solo artefacto y se para. El orden lo marca OpenSpec: después del proposal, specs; después, design; las tasks necesitan los dos.</p>
+    <p>Las instrucciones de OpenSpec piden que cada tarea diga cómo se comprueba que está hecha (un test, un comando). Si alguna no lo dice, es lo primero que se corrige.</p>
+    <p>Al aprobar las tasks, el aviso cambia: «La planificación está completa. Abre una sesión nueva y lanza <code>/openspec-apply-change informar-tipo-marginal</code>».</p>
+  </aside>
+</section>
+
+
 
 
 
