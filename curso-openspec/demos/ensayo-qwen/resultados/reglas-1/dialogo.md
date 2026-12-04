@@ -357,3 +357,34 @@ Revisa `design.md` y pon en el propio archivo todas las correcciones que conside
 El design está listo y guardado. Abre una sesión nueva y lanza `/openspec-continue-change tipo-marginal`.
 
 Ahí se creará el siguiente (y último) artifact de planificación, `tasks`, y con él el plan quedará completo (4/4) para empezar la implementación.
+
+## 16-tasks (sesión ses_dc1019e2affeit5VnsNBD8baO7)
+
+**Usuario:** @openspec-continue-change tipo-marginal
+
+**Modelo** (74.4 s, 0.0334 USD, corte: fin):
+
+The change `tipo-marginal` is ready to continue — `proposal`, `specs`, and `design` are done, and the `tasks` artifact is the next one to create. Let me get its instructions and re-read the dependency artifacts.
+
+Dependencies re-read. The `specs` artifact is complete (one spec file per the single capability `tarifa-progresiva` listed in the proposal). Before writing `tasks.md`, let me ground myself in the actual code.
+
+**Using change: `tipo-marginal`** (para usar otro: `/openspec-continue-change <otro>`).
+
+Estado actual (schema `spec-driven`):
+
+| Artifact | Estado |
+|---|---|
+| proposal | ✅ done |
+| specs | ✅ done (`specs/tarifa-progresiva/spec.md`, cubre la única capability de la propuesta) |
+| design | ✅ done |
+| **tasks** | ⏳ **ready — es el siguiente** |
+
+He releído `proposal.md`, `design.md` y la spec, y también el código actual (`TarifaImpuesto.java` y `TarifaImpuestoTest.java`), que confirma el contexto del diseño: método nuevo `tipoMarginal` sin tocar `calcularCuota`, devolviendo las constantes `TIPO_TRAMO_x`, con validación inline duplicada.
+
+Antes de escribir `tasks.md`, la specs y el diseño dejan una cosa abierta sobre el **orden** de las tareas, y es la que más importa:
+
+**¿Quieres orden TDD — escribir primero los tests de `tipoMarginal` (fallando, porque el método aún no existe) y después implementar el método — o prefieres implementar primero el método y añadir después los tests?**
+
+Mi recomendación: **TDD (tests primero)**, coherente con el diseño, donde los tests son la mitigación de la duplicación de lógica de tramos entre `calcularCuota` y `tipoMarginal`.
+
+El resto (granularidad de un solo grupo, nombres de tests siguiendo el estilo `camelCase` existente, verificación con `mvn verify -f ADTR/pom.xml -q -B` como marca AGENTS.md, sin tocar la Javadoc de clase) lo decido yo y lo dejo anotado al entregarte el archivo. Dime cómo lo quieres y lo escribo.
