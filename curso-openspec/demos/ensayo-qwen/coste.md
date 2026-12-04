@@ -1,6 +1,6 @@
 # Coste del ensayo en Alibaba Cloud (DashScope internacional)
 
-Se regenera tras cada paso de `ensayar.py`, a partir de los eventos en bruto (cuenta también los pasos cortados). Última actualización: 2026-12-04 02:42:47 (UTC).
+Se regenera tras cada paso de `ensayar.py`, a partir de los eventos en bruto (cuenta también los pasos cortados). Última actualización: 2026-12-04 02:43:42 (UTC).
 
 Modelo: `qwen3.8-27b`. Precios de Model Studio internacional consultados el 2026-12-02 para el curso de OpenCode:
 0,5 USD por millón de tokens de entrada, 0,1 si se leen de caché y 3 USD por millón de salida (incluye el razonamiento).
@@ -8,10 +8,10 @@ Es una estimación a partir de los tokens que informa OpenCode, no la factura.
 
 | Concepto | Valor |
 |---|---|
-| Pasos con modelo registrados | 26 |
-| Tokens de entrada sin caché | 1,018,803 |
-| Tokens de entrada leídos de caché | 4,728,448 |
-| Tokens de salida (respuesta) | 47,811 |
-| Tokens de razonamiento | 71,769 |
-| **Coste estimado** | **1.3410 USD** |
-| Cota superior (sin ningún acierto de caché) | 3.2324 USD |
+| Pasos con modelo registrados | 28 |
+| Tokens de entrada sin caché | 1,021,080 |
+| Tokens de entrada leídos de caché | 4,806,656 |
+| Tokens de salida (respuesta) | 48,535 |
+| Tokens de razonamiento | 72,678 |
+| **Coste estimado** | **1.3548 USD** |
+| Cota superior (sin ningún acierto de caché) | 3.2775 USD |

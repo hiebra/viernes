@@ -99,3 +99,26 @@ De acuerdo. Ya tengo el porqué, el qué y el impacto:
 Última pregunta para el proposal: las capacidades del proyecto están vacías (`openspec/specs/` no tiene nada), así que será una **capacidad nueva**. La nombro **`tarifa-progresiva`** (el comportamiento duradero: la tarifa por tramos, que ya cubre la cuota y ahora también el tipo marginal, en lugar de atarme al nombre de la clase o de la tarea).
 
 ¿Te parece bien este nombre o prefieres otro? Si es bueno, te lo confirmo y escribo el proposal para que lo revises.
+
+## 05-resp (sesión ses_dc114a699ffe7Wf82zlmLh7oRr)
+
+**Usuario:** Sí, tarifa-progresiva me vale. Escríbelo.
+
+**Modelo** (39.8 s, 0.0105 USD, corte: fin):
+
+Escribí el proposal en `openspec/changes/tipo-marginal/proposal.md`:
+
+- **Why:** la tarifa calcula la cuota pero no informa qué tipo se aplica a la base.
+- **What Changes:** método nuevo `tipoMarginal(BigDecimal base)` → `BigDecimal` (0.10/0.20/0.30); límites al tramo inferior (10.000 → 10 %, 30.000 → 20 %); base 0 → 10 %; nula/negativa → `IllegalArgumentException` como `calcularCuota`; sin cambio rompedor.
+- **Capabilities:** nueva capacidad `tarifa-progresiva`; no modifica capacidades existentes.
+- **Impact:** `TarifaImpuesto` y `TarifaImpuestoTest` en el paquete `es.aeat.dit.adu.adtr`; sin otros llamadores afectados.
+
+Revísalo y dime las correcciones; las meto en el archivo.
+
+## 06-ok (sesión ses_dc114a699ffe7Wf82zlmLh7oRr)
+
+**Usuario:** Aprobado.
+
+**Modelo** (4.9 s, 0.0034 USD, corte: fin):
+
+El proposal está listo y guardado. Abre una sesión nueva y lanza /openspec-continue-change tipo-marginal.
