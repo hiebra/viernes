@@ -93,6 +93,8 @@ rules:
       Before writing, ask the user in Spanish, one question at a time, only
       the few questions (at most three) whose answers matter most: anything the specs and design leave open about the order or size of the tasks.
       Do not ask about anything already written.
+      Do not add archive or sync steps, not even as follow-up: the team
+      archives a change only when it reaches production.
     - >-
       Decide the rest yourself and write the file in Spanish. Then give the
       user its path, list the points you decided without asking, and invite

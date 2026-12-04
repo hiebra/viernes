@@ -91,6 +91,9 @@ pre.envuelve{white-space:pre-wrap}
 .modo-plan{color:#2f6bd0;font-weight:700}
 .pordecidir{position:absolute;right:40px;top:22px;border:2px dashed #d97706;background:#fff7e6;color:#92400e;font-size:15px;font-weight:700;padding:6px 14px;border-radius:8px}
 table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
+.dialogo p{margin:0 0 6px;font-size:17px;line-height:1.35}
+.dialogo code{font-size:15px}
+.pasos-flujo li{font-size:20px;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -616,6 +619,41 @@ Tools: OpenCode</code></pre>
     <p>El nombre se queda para siempre: al archivar, la carpeta pasa a <code>changes/archive/</code> con la fecha delante.</p>
   </aside>
 </section>
+
+<section data-b="ofi" data-titulo="El proposal: te pregunta antes de escribir">
+  <div class="etiqueta">El flujo · 1 · el proposal</div>
+  <h2 style="margin-bottom:12px">El proposal: te pregunta antes de escribir</h2>
+  <div class="cols" style="gap:24px;align-items:start;grid-template-columns:1fr 1fr">
+    <div>
+      <ol class="pasos-flujo">
+        <li>Lanza <code>new</code> con el nombre del cambio.</li>
+        <li>Contesta a sus preguntas: <b>tres como mucho</b>, de una en una.</li>
+        <li>Lee <b>el archivo entero</b>, no su resumen. Empieza por lo que te dice que <b>decidió sin preguntarte</b>.</li>
+        <li>Corrige lo que haga falta, en la misma sesión.</li>
+        <li>Apruébalo. Te dirá que <b>abras una sesión nueva</b>.</li>
+      </ol>
+      <div class="clave" style="font-size:19px;margin-top:18px">Esto no lo hace OpenSpec de serie: lo consiguen <b>las reglas de nuestro <code>config.yaml</code></b>.</div>
+    </div>
+    <div class="tarjeta dialogo" style="padding:12px 18px;font-size:16px;line-height:1.35">
+      <p><b>Tú:</b> <code>/openspec-new-change informar-tipo-marginal</code></p>
+      <p><b>IA:</b> ¿Por qué se necesita este cambio? ¿Qué problema resuelve?</p>
+      <p><b>Tú:</b> Quiero saber qué tipo se aplica a una base. Hoy solo se calcula la cuota.</p>
+      <p><b>IA:</b> ¿Qué tipo devuelve una base de exactamente 10.000: el 10&nbsp;% o el 20&nbsp;%?</p>
+      <p><b>Tú:</b> El 10&nbsp;%: cada límite es del tramo inferior.</p>
+      <p class="suave">(…)</p>
+      <p><b>Tú:</b> Aprobado.</p>
+      <p><b>IA:</b> El proposal está listo y guardado. Abre una sesión nueva y lanza <code>/openspec-continue-change informar-tipo-marginal</code>.</p>
+    </div>
+  </div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ provisional</b></p>
+    <p>El diálogo de la derecha es real, abreviado: ensayo del 4-12-2026 con OpenCode 2.4.3 y Qwen 3.8 27B (en el ensayo el cambio se llamaba <code>tipo-marginal</code>). Preguntó también cómo exponerlo (un método nuevo o cambiar <code>calcularCuota</code>) y el nombre de la capacidad.</p>
+    <p>De serie, <code>new</code> solo crea la carpeta y deja una pregunta ambigua al final. Las reglas del <code>config.yaml</code> hacen que el modelo pregunte lo importante, decida el resto diciendo qué ha decidido, te mande a leer el archivo y te avise de cuándo abrir sesión nueva.</p>
+    <p>Por qué sesión nueva: entre sesiones solo pasa lo que está en archivos. Lo que se haya dicho en el chat y no esté en el proposal se pierde.</p>
+    <p>Cómo saber que se ha creado: <code>openspec status --change informar-tipo-marginal</code> muestra <code>[x] proposal</code>. Ojo: también lo marca con el archivo vacío; que exista no quiere decir que esté bien.</p>
+  </aside>
+</section>
+
 
 
 
