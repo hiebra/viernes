@@ -2,6 +2,22 @@
 
 ## Cómo retomar en una sesión nueva (relevo del 2026-12-04, cuarta sesión → quinta)
 
+### Comentarios del usuario en el PPTX (4-12-2026, 04:00 h) — aplicados
+
+El usuario dejó 22 comentarios en `presentacion_2.pptx`. Aplicados todos; el borrador queda en **36 diapositivas** (se borra la «Pausa»: comentario «Esta diapositiva la quiero al final de todo» con respuesta posterior «Borra esta»; Claude lo interpreta como borrarla, a confirmar con el usuario). PDF y PPTX regenerados (el PPTX ya lleva como título «OpenSpec: Atando corto a la IA»).
+- 2: opción 3 «Siempre escribo el plan al lado del código» (y la 35 vuelve a ella: «…antes de que empiece a generar código»). 3: «las palabras se las lleva el viento». 5: «Pensar antes de actuar». 6: «se puede saber por qué», «Cuando el que lo hizo se va, otros terminan haciéndose con…». 8: «Código de alguien y código de «algo» (la IA)». 9: «no hay forma de adivinar». 10: «No hay una decisión detrás». 11: «cadena de mando (la responsabilidad no se delega)», «DEBE» en mayúsculas y en el color de acento. 13: «Valdría, pero solo si…» y «Los planes de OpenCode no cumplen ninguno de estos requisitos». 16: «se salta con más frecuencia».
+- 14 (pregunta del usuario: ¿el check de la tarea en el mismo commit que su código?): sí; puesto en la 14 («Va unido al código») y como paso 5 de la 32 (apply). El commit lo hace la persona, no el modelo.
+- 15: punto final «Y por último, y no menos importante: un antídoto contra las conversaciones eternas» (dependencias entre artefactos y casillas de tareas → se puede cortar la conversación y empezar limpia). En notas, *chat hell* explicado.
+- 18: la tarjeta 1 «Define cómo se comporta OpenSpec y qué componentes se establecen para todos los repositorios»; fuera la palabra «orden»: la 1.17.0 es la última con comandos (`/opsx-…`), que desaparecen en la 2.0 (CHANGELOG 1.17.0, #2213); por eso solo skills. «Órdenes» → «comandos» en 20, 21 y 25.
+- 19: `openspec config profile` se lanza desde cualquier carpeta; el repositorio solo importa en `update`. Comprobado en el código (`dist/commands/config.js`): la pregunta «Apply changes to this project now?» solo sale si hay carpeta `openspec/` en la carpeta actual; la 21 lo dice.
+- 26: «Copia el contenido de [ruta] y pégalo como contenido del openspec\config.yaml de tu proyecto»; fuera «candado» («son instrucciones para el modelo, y puede no cumplirlas»).
+- 27 (separador): «El ciclo de vida de un cambio» / «…y archivarlo cuando sea estable». 28: «Un cambio bien dimensionado», «Escribe lo que quieres hacer antes de lanzar nada». 29: «Cómo le vamos a llamar», «Lo obligatorio (OpenSpec)».
+- 33 (archive), **política del usuario:** lo normal es archivar **justo antes de pasar a producción**; se pasa sin archivar solo si no es lo bastante estable (un hotfix). Tras archivar, **push a desa y a prep** (solo el push, sin pase). Archive invita a sincronizar si no se hizo sync; si ya se sincronizó a mano, decirle que no. 35: «Archiva justo antes de pasar a producción».
+
+### Encargo en cola (usuario, 04:15 h): nueva sección con los otros workflows
+
+«Una nueva sección con los otros workflows dejando claro para qué sirven y en qué condiciones puede resultar útil (si es que hay alguna) activarlos.» Los otros siete de la 1.17.0: propose, explore, fast-forward (ff), bulk-archive, verify, onboard (y los comandos, que se van). Pendiente: proponer el planteamiento (dónde va y cuántas diapositivas) y esperar el visto bueno.
+
 **Este apartado manda.** Todo lo que hay debajo es historial: sus «pendiente» y sus números de diapositiva están superados salvo que aquí se repitan.
 
 1. **Reglas:** lee `CLAUDE.md` y `mapa.md`. No adelantarse (proponer, esperar el visto bueno, hacer), vocabulario llano, todo dato técnico comprobado en `curso-openspec/fuentes/` (o ejecutando la 1.17.0: el paquete está en `hiebra/knowledge-base/node_modules/@fission-ai/openspec`, con `node bin/openspec.js`). Guardar, commitear y subir a la rama `claude/loving-mendel-guzujc` de `hiebra/viernes` (no a `main`) en cuanto algo se decida. Repaso diapositiva a diapositiva. El usuario dice «la N» por el número de diapositiva; si es ambiguo, preguntar.
