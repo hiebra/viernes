@@ -16,7 +16,7 @@ El usuario dejó 22 comentarios en `presentacion_2.pptx`. Aplicados todos; el bo
 
 ### Encargo en cola (usuario, 04:15 h): nueva sección con los otros workflows
 
-«Una nueva sección con los otros workflows dejando claro para qué sirven y en qué condiciones puede resultar útil (si es que hay alguna) activarlos.» Los otros siete de la 1.17.0: propose, explore, fast-forward (ff), bulk-archive, verify, onboard (y los comandos, que se van). Pendiente: proponer el planteamiento (dónde va y cuántas diapositivas) y esperar el visto bueno.
+«Una nueva sección con los otros workflows dejando claro para qué sirven y en qué condiciones puede resultar útil (si es que hay alguna) activarlos.» Los otros seis de la 1.17.0: propose, explore, fast-forward (ff), bulk-archive, verify y onboard. Pendiente: proponer el planteamiento (dónde va y cuántas diapositivas) y esperar el visto bueno.
 
 **Este apartado manda.** Todo lo que hay debajo es historial: sus «pendiente» y sus números de diapositiva están superados salvo que aquí se repitan.
 
