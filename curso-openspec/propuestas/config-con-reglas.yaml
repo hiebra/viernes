@@ -8,9 +8,10 @@
 # El único estado entre sesiones son las casillas de tasks.md, igual que en un
 # apply estándar interrumpido y reanudado.
 #
-# `rules`: antes de escribir cada artefacto de planificación, el modelo entrevista
-# al usuario, no inventa, escribe solo con su visto bueno y avisa de cuándo abrir
-# una sesión nueva. (Propuesta del 2026-12-04, en prueba.)
+# `rules`: antes de escribir cada artefacto de planificación, el modelo pregunta
+# solo lo más importante (tres preguntas como mucho), decide el resto, dice qué ha
+# decidido sin preguntar, invita a leer el archivo entero y, cada vez que el
+# usuario lo aprueba, avisa de que abra una sesión nueva. (Propuesta del 2026-12-04, en prueba.)
 #
 # Requiere OpenSpec >= 1.7.0 (operations.apply.guidance) y los skills al día
 # (`openspec update`).
@@ -53,41 +54,49 @@ operations:
 rules:
   proposal:
     - >-
-      Before writing, interview the user in Spanish, one question at a time,
-      until you know why the change is needed, what will change and what it affects. Never invent anything the user has not told you.
+      Before writing, ask the user in Spanish, one question at a time, only
+      the few questions (at most three) whose answers matter most: why the change is needed, what will change and what it affects.
+      Do not ask about anything already written.
     - >-
-      Write the file, in Spanish, only when the user confirms you have
-      everything. Then ask them to review it and put every correction in the
-      file.
+      Decide the rest yourself and write the file in Spanish. Then give the
+      user its path, list the points you decided without asking, and invite
+      them to read the whole file, not just your summary. Put every
+      correction in the file.
     - >-
-      When the user approves it, say: "El proposal está listo y guardado. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
+      Every time the user approves this artifact, say: "El proposal está listo y guardado. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
   specs:
     - >-
-      Before writing, interview the user in Spanish, one question at a time,
-      about what the proposal does not settle: each expected behavior, its edge cases and its errors. Ask only what is not already written. Never invent anything the user has not told you.
+      Before writing, ask the user in Spanish, one question at a time, only
+      the few questions (at most three) whose answers matter most: the expected behaviors, edge cases and errors the proposal does not settle.
+      Do not ask about anything already written.
     - >-
-      Write the file, in Spanish, only when the user confirms you have
-      everything. Then ask them to review it and put every correction in the
-      file.
+      Decide the rest yourself and write the file in Spanish. Then give the
+      user its path, list the points you decided without asking, and invite
+      them to read the whole file, not just your summary. Put every
+      correction in the file.
     - >-
-      When the user approves it, say: "Las specs están listas y guardadas. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
+      Every time the user approves this artifact, say: "Las specs están listas y guardadas. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
   design:
     - >-
-      Before writing, interview the user in Spanish, one question at a time,
-      about the technical decisions that are not written yet: where it goes in the code, the options and why one is chosen. Ask only what is not already written. Never invent anything the user has not told you.
+      Before writing, ask the user in Spanish, one question at a time, only
+      the few questions (at most three) whose answers matter most: the technical decisions that would change the code the most.
+      Do not ask about anything already written.
     - >-
-      Write the file, in Spanish, only when the user confirms you have
-      everything. Then ask them to review it and put every correction in the
-      file.
+      Decide the rest yourself and write the file in Spanish. Then give the
+      user its path, list the points you decided without asking, and invite
+      them to read the whole file, not just your summary. Put every
+      correction in the file.
     - >-
-      When the user approves it, say: "El design está listo y guardado. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
+      Every time the user approves this artifact, say: "El design está listo y guardado. Abre una sesión nueva y lanza /openspec-continue-change <nombre>."
   tasks:
     - >-
-      Before writing, interview the user in Spanish, one question at a time,
-      about anything the specs and design leave open about the order or size of the tasks. Ask only what is not already written. Never invent anything the user has not told you.
+      Before writing, ask the user in Spanish, one question at a time, only
+      the few questions (at most three) whose answers matter most: anything the specs and design leave open about the order or size of the tasks.
+      Do not ask about anything already written.
     - >-
-      Write the file, in Spanish, only when the user confirms you have
-      everything. Then ask them to review it and put every correction in the
-      file.
+      Decide the rest yourself and write the file in Spanish. Then give the
+      user its path, list the points you decided without asking, and invite
+      them to read the whole file, not just your summary. Put every
+      correction in the file.
     - >-
-      When the user approves it, say: "La planificación está completa. Abre una sesión nueva y lanza /openspec-apply-change <nombre>."
+      Every time the user approves this artifact, say: "La planificación está completa. Abre una sesión nueva y lanza /openspec-apply-change <nombre>."

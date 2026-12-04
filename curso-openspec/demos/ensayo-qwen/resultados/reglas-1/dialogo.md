@@ -307,3 +307,53 @@ He verificado que el artifact `specs` está completo (única capacidad `tarifa-p
 - **(b)** Se puede refactorizar el interior de `calcularCuota` (por ejemplo, extraer un método privado que determine el tramo y lo compartan ambos métodos), siempre que su comportamiento externo no cambie.
 
 ¿Cuál prefieres?
+
+## 13-resp (sesión ses_dc10473e4ffeEqS2AhgT5SnRF6)
+
+**Usuario:** La (a): no se toca calcularCuota.
+
+**Modelo** (30.0 s, 0.0105 USD, corte: fin):
+
+Entendido: **(a)** `calcularCuota` no se toca ni una línea.
+
+**Pregunta 2** — ¿Cómo debe `tipoMarginal` devolver el tipo? La clase ya tiene las constantes `TIPO_TRAMO_1`, `TIPO_TRAMO_2`, `TIPO_TRAMO_3` con forma exacta a dos decimales (0.10, 0.20, 0.30).
+
+- **(a)** Devolver directamente la constante del tramo correspondiente (más simple; `BigDecimal` es inmutable, así que es seguro).
+- **(b)** Construir cada vez un `BigDecimal` nuevo (p. ej., una copia de la constante o `setScale`).
+
+¿Cuál prefieres?
+
+## 14-resp (sesión ses_dc10473e4ffeEqS2AhgT5SnRF6)
+
+**Usuario:** La (a).
+
+**Modelo** (53.5 s, 0.0223 USD, corte: fin):
+
+Perfecto, ya tengo todas las decisiones: (1) `tipoMarginal` independiente, sin tocar `calcularCuota`; (2) devuelve directamente las constantes `TIPO_TRAMO_x`. No me quedan más decisiones técnicas por resolver (la validación y el estilo de comparación quedan derivados de estas dos y del código actual). Escribo el design en español:
+
+He creado el artifact **design** (`openspec/changes/tipo-marginal/design.md`) en el schema **spec-driven**.
+
+**Progreso: 3/4 artifacts completos**
+
+- [x] proposal
+- [x] specs
+- [x] design ← creado ahora
+- [ ] tasks (desbloqueado: ahora tiene todas sus dependencias)
+
+El design recoge las dos decisiones que hemos tomado:
+
+1. `tipoMarginal` se implementa de forma independiente con `compareTo` contra las constantes `LIMITE_TRAMO_1`/`LIMITE_TRAMO_2`, sin tocar `calcularCuota`.
+2. Devuelve directamente las constantes `TIPO_TRAMO_x` (inmutables, ya a dos decimales).
+3. La validación nula/negativa se duplica inline (derivado de la decisión 1).
+
+Revisa `design.md` y pon en el propio archivo todas las correcciones que consideres. Cuando me confirmes que está aprobado, podremos continuar con `tasks` (p. ej., lanzando `/openspec-continue-change tipo-marginal` en una sesión nueva). ¿Quieres continuar o has hecho alguna corrección?
+
+## 15-ok (sesión ses_dc10473e4ffeEqS2AhgT5SnRF6)
+
+**Usuario:** Aprobado.
+
+**Modelo** (5.2 s, 0.0035 USD, corte: fin):
+
+El design está listo y guardado. Abre una sesión nueva y lanza `/openspec-continue-change tipo-marginal`.
+
+Ahí se creará el siguiente (y último) artifact de planificación, `tasks`, y con él el plan quedará completo (4/4) para empezar la implementación.
