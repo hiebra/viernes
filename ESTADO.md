@@ -14,7 +14,8 @@
 5. **Pendiente, por este orden (preguntar al usuario):**
    - ¿Qué va después de la 25? La presentación acaba en la tabla de skills: sin «La decisión» (separador verde, en el backup), sin cierre y sin preguntas. ¿Se recupera algo del backup?
    - El reloj de toda la sesión (10:00-13:30, pausa 11:30-12:00). El usuario hará la parte 1-16 **con detenimiento** (mínimo ~45 min); las horas de las notas de la 6 a la 11 están desordenadas y las de la salida y la configuración son «provisional».
-   - **Abierto (usuario, 5.ª sesión): no ha decidido si meter el workflow `verify`** en la selección de la configuración. Si entra, cambian las pantallas de la 17-25 (marcar Verify, el `dir /b` con siete carpetas y la tabla de seis skills pasa a siete). Datos: es del conjunto ampliado; revisa el código contra el cambio en tres apartados (completo, correcto, coherente con el design); avisa pero no impide archivar (`docs/workflows.md`, `docs/commands.md`).
+   - **Decidido (usuario, 5.ª sesión): `verify` no se mete.** La configuración se queda con las seis skills.
+   - **Siguiente (usuario, 5.ª sesión): meter el flujo** (cómo se usan las seis skills, después de la 25). El usuario no lo tiene claro y quiere discutirlo antes; no hacer diapositivas hasta cerrar el planteamiento.
    - Entregable final: **PPTX** (herramientas en `hiebra/jueves/curso-opencode/herramientas/`; ver punto 9 del relevo anterior, abajo).
 6. **Cómo se hacen las vistas previas en esta sesión:** copiar `presentacion.html` a una carpeta temporal, abrirla con Playwright en `file://…/presentacion.html#N` (1280×720) y hacer captura; el PDF se arma juntando capturas con PIL. Ocultar `#ayuda` en las capturas del PDF.
 
