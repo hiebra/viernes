@@ -1,4 +1,4 @@
-# openspec/config.yaml
+# openspec.yaml: su contenido se copia en el openspec/config.yaml del proyecto.
 #
 # Apply tarea a tarea: cada sesión de apply implementa UNA tarea y se detiene.
 # Uso: una sesión nueva por tarea, lanzando siempre el mismo apply

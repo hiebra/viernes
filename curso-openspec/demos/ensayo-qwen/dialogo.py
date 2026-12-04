@@ -17,7 +17,7 @@ from pathlib import Path
 
 import ensayar as E
 
-CONFIG = E.DEMOS.parent / "entregables" / "config.yaml"
+CONFIG = E.DEMOS.parent / "entregables" / "openspec.yaml"
 SEIS = ("new-change", "continue-change", "apply-change", "update-change", "sync-specs", "archive-change")
 
 
