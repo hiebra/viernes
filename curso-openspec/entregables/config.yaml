@@ -11,7 +11,8 @@
 # `rules`: antes de escribir cada artefacto de planificación, el modelo pregunta
 # solo lo más importante (tres preguntas como mucho), decide el resto, dice qué ha
 # decidido sin preguntar, invita a leer el archivo entero y, cada vez que el
-# usuario lo aprueba, avisa de que abra una sesión nueva. (Propuesta del 2026-12-04, en prueba.)
+# usuario lo aprueba, avisa de que abra una sesión nueva. Probado con OpenCode
+# 2.4.3 y Qwen 3.8 27B el 4-12-2026.
 #
 # Requiere OpenSpec >= 1.7.0 (operations.apply.guidance) y los skills al día
 # (`openspec update`).
