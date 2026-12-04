@@ -592,7 +592,7 @@ Tools: OpenCode</code></pre>
   <div class="etiqueta">Bloque 2 · 12:00</div>
   <h1>El ciclo de vida de un cambio</h1>
   <p class="sub">Decidir su tamaño, planificarlo con la IA, aplicarlo tarea a tarea y archivarlo cuando sea estable.</p>
-  <aside class="notas"><p class="tiempo"><b>⏱ 12:00 · de paso</b></p><p>El bloque 2 tiene holgura: unos 17 minutos de preguntas al final. Si las preguntas llegan antes, se recortan de ahí.</p><p>Todo el bloque sigue el mismo ejemplo: informar del tipo marginal en <code>TarifaImpuesto</code>.</p></aside>
+  <aside class="notas"><p class="tiempo"><b>⏱ 12:00 · de paso</b></p><p>El bloque 2 tiene algo de holgura: unos 8 minutos de preguntas al final. Si las preguntas llegan antes, se recortan de ahí.</p><p>Todo el bloque sigue el mismo ejemplo: informar del tipo marginal en <code>TarifaImpuesto</code>.</p></aside>
 </section>
 
 
@@ -683,7 +683,7 @@ Tools: OpenCode</code></pre>
     </div>
   </div>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 12:16 – 12:28 · 12 min</b></p>
+    <p class="tiempo"><b>⏱ 12:16 – 12:26 · 10 min</b></p>
     <p>El diálogo de la derecha es real, abreviado: ensayo del 4-12-2026 con OpenCode 2.4.3 y Qwen 3.8 27B (en el ensayo el cambio se llamaba <code>tipo-marginal</code>). Preguntó también cómo exponerlo (un método nuevo o cambiar <code>calcularCuota</code>) y el nombre de la capacidad.</p>
     <p>De serie, <code>new</code> solo crea la carpeta y deja una pregunta ambigua al final. Las reglas del <code>config.yaml</code> hacen que el modelo pregunte lo importante, decida el resto diciendo qué ha decidido, te mande a leer el archivo y te avise de cuándo abrir sesión nueva.</p>
     <p>Por qué sesión nueva: entre sesiones solo pasa lo que está en archivos. Lo que se haya dicho en el chat y no esté en el proposal se pierde.</p>
@@ -703,7 +703,7 @@ Tools: OpenCode</code></pre>
   </table>
   <div class="clave" style="font-size:19px;margin-top:14px">¿Por dónde voy? <code>openspec status --change informar-tipo-marginal</code> → <code>[x] proposal</code> <code>[x] specs</code> <code>[ ] design</code>…</div>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 12:28 – 12:40 · 12 min</b></p>
+    <p class="tiempo"><b>⏱ 12:26 – 12:36 · 10 min</b></p>
     <p>Las preguntas de la tabla son reales, del ensayo con Qwen del 4-12-2026. Una o dos por artefacto: lo que el anterior dejaba sin cerrar. En cada uno dijo además qué había decidido sin preguntar (en las tasks: dos tareas, una por fase; el estilo de los tests; el comando para comprobarlo).</p>
     <p><code>continue</code> escribe un solo artefacto y se para. El orden lo marca OpenSpec: después del proposal, specs; después, design; las tasks necesitan los dos.</p>
     <p>Las instrucciones de OpenSpec piden que cada tarea diga cómo se comprueba que está hecha (un test, un comando). Si alguna no lo dice, es lo primero que se corrige.</p>
@@ -731,7 +731,7 @@ Tools: OpenCode</code></pre>
   </div>
   <div class="clave" style="font-size:20px;margin-top:14px">Con todas las tareas hechas, el cambio está terminado. <b>Pero no se archiva todavía.</b></div>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 12:40 – 12:52 · 12 min</b></p>
+    <p class="tiempo"><b>⏱ 12:36 – 12:46 · 10 min</b></p>
     <p>La parada tras cada tarea la pone el <code>config.yaml</code> (<code>operations.apply.guidance</code>): cada sesión de <code>apply</code> hace una tarea y se detiene. Entre sesiones, lo único que pasa son las casillas de <code>tasks.md</code>.</p>
     <p>Además, <code>apply</code> se para de serie si una tarea no está clara, si el diseño no encaja con lo que encuentra o si hace falta más de lo que dice la spec. Entonces pregunta.</p>
     <p>El commit lo haces tú, no el modelo: el código de la tarea y su casilla <code>[x]</code> en el mismo commit. Así el historial dice qué tarea trajo cada cambio de código.</p><p>Ojo: marca la casilla al terminar la tarea, antes de que la revises. Por eso la revisión se hace antes de abrir la sesión siguiente.</p>
@@ -751,7 +751,7 @@ Tools: OpenCode</code></pre>
     <li>Haz <b>push a desa y a prep</b>. Solo el push: no hace falta hacer el pase.</li>
   </ol>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 12:52 – 13:00 · 8 min</b></p>
+    <p class="tiempo"><b>⏱ 12:46 – 12:54 · 8 min</b></p>
     <p>Archivar no es «he terminado de programar». Es «esto ya es lo que hace el sistema». Por eso se archiva justo antes del pase a producción. La excepción es lo que aún no es estable, como un hotfix: puede pasar a producción sin archivar, y se archiva después.</p><p>Tras archivar, push a desa y a prep: solo el push, sin hacer el pase.</p><p>Si ya se hizo un sync a mano (diapositiva siguiente), las specs ya están al día: a la invitación de sincronizar se le dice que no.</p><p>La documentación recomienda archivar después de entregar, para que las specs avancen solo con trabajo entregado (<code>docs/team-workflow.md</code>). Archivar justo antes del pase busca lo mismo: que lo archivado sea lo que va a producción.</p>
     <p>Comprobado en la skill de la 1.17.0: antes de mover la carpeta, compara las specs del cambio con las de <code>openspec/specs/</code> y ofrece «Sync now (recommended)» o «Archive without syncing». Si se elige no sincronizar, la carpeta se archiva pero <code>openspec/specs/</code> no cambia. La sincronización la hace el modelo, no un programa: por eso se revisa.</p>
     <p>Avisa si quedan tareas sin marcar y pide confirmación. La fecha de la carpeta es la del día en que se archiva.</p>
@@ -772,10 +772,88 @@ Tools: OpenCode</code></pre>
   </div>
   <div class="clave" style="font-size:20px;margin-top:16px">Lo normal: <b>archivar en orden</b>, A y después B. Solo si no se puede: sync de A y después archivar B.</div>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 13:00 – 13:08 · 8 min</b></p>
+    <p class="tiempo"><b>⏱ 12:54 – 13:02 · 8 min</b></p>
     <p>Comprobado con la 1.17.0: con A sin archivar, <code>openspec validate B</code> avisa («MODIFIED and RENAMED operations require an existing spec») y <code>openspec archive B</code> se niega sin cambiar nada («Aborted. No files were changed.»). Archivando A y después B funciona sin sync.</p>
     <p>Mientras un cambio espera a producción, <code>openspec/specs/</code> va por detrás de lo que se está desarrollando: lo acordado y aún sin archivar está en <code>openspec/changes/</code>.</p>
     <p>Cómo saber si dos cambios dependen: si el segundo solo añade requisitos (<code>ADDED</code>), no depende de nadie; si modifica uno (<code>MODIFIED</code>), depende del cambio que lo escribió.</p>
+  </aside>
+</section>
+
+<!-- ---------- Otros workflows ---------- -->
+
+<section class="seccion" data-b="adop" data-titulo="Otros workflows">
+  <div class="etiqueta">Bloque 2 · 13:02</div>
+  <h1>Otros workflows</h1>
+  <p class="sub">Lo que no hemos activado, y cómo adaptar la configuración a cada proyecto.</p>
+  <aside class="notas"><p class="tiempo"><b>⏱ 13:02 · de paso</b></p><p>Hasta aquí, las seis skills que hemos instalado. Ahora, las otras seis que trae la 1.17.0 y lo que cada proyecto puede cambiar.</p></aside>
+</section>
+
+<section data-b="adop" data-titulo="Los seis que no hemos activado">
+  <div class="etiqueta">Otros workflows</div>
+  <h2 style="margin-bottom:10px">Los seis que no hemos activado</h2>
+  <table class="compacta" style="font-size:17px">
+    <tr><th style="width:15%">Workflow</th><th style="width:38%">Para qué sirve</th><th>¿Cuándo puede merecer la pena?</th></tr>
+    <tr><td><b>explore</b></td><td>Pensar una idea poco clara con la IA: mira el código y compara opciones. No escribe código.</td><td><b>El más útil.</b> Antes de decidir el tamaño del cambio, cuando aún no sabes qué quieres.</td></tr>
+    <tr><td><b>propose</b></td><td>Crea el cambio y escribe los cuatro artefactos de una vez.</td><td>Casi nunca con nuestro flujo: se salta la revisión de cada artefacto en su sesión.</td></tr>
+    <tr><td><b>ff</b></td><td>Igual, pero sobre un cambio ya creado: escribe todos los artefactos que faltan.</td><td>Lo mismo que <b>propose</b>.</td></tr>
+    <tr><td><b>verify</b></td><td>Compara el código con el plan: tareas, requisitos, escenarios y diseño. Avisa, pero no impide archivar.</td><td>Antes de archivar un cambio grande, como segunda opinión. No sustituye tu revisión.</td></tr>
+    <tr><td><b>bulk-archive</b></td><td>Archiva varios cambios a la vez y resuelve los choques entre sus specs.</td><td>Cuando varios cambios pasan juntos a producción.</td></tr>
+    <tr><td><b>onboard</b></td><td>Tutorial guiado: busca una mejora pequeña en tu código y hace con ella el ciclo entero.</td><td>Una vez, para aprender. Ojo: <b>cambia código de verdad</b>; mejor en un repositorio de pruebas.</td></tr>
+  </table>
+  <div class="clave" style="font-size:19px;margin-top:12px;padding-top:10px;padding-bottom:10px">Para activar uno: <code>openspec config profile</code>, márcalo, y <code>openspec update</code> en cada repositorio.</div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ 13:02 – 13:10 · 8 min</b></p>
+    <p>Comprobado en <code>docs/commands.md</code> de la 1.17.0. explore: «a no-stakes thinking partner: it reads your codebase, compares options, and sharpens a fuzzy idea into a concrete plan before any code gets written». propose: «Create a new change and generate planning artifacts in one step» (es el que trae por defecto el perfil <i>core</i>). ff: «Creates all planning artifacts at once». verify: «Does not block archive, but surfaces issues». bulk-archive: «Archive multiple completed changes at once. Handles spec conflicts between changes». onboard: «Creates an actual change with real artifacts. Implements actual work (small, safe changes). Archives the completed change».</p>
+    <p>Las skills se llaman <code>openspec-explore</code>, <code>openspec-propose</code>, <code>openspec-ff-change</code>, <code>openspec-verify-change</code>, <code>openspec-bulk-archive-change</code> y <code>openspec-onboard</code>.</p>
+    <p>Los pasos para activarlos son los de la configuración (diapositivas 19 a 23): en la lista de workflows se marca el que se quiera con Espacio.</p>
+  </aside>
+</section>
+
+<section data-b="adop" data-titulo="Quitar el tarea a tarea">
+  <div class="etiqueta">Otros workflows · la configuración</div>
+  <h2 style="margin-bottom:12px">Quitar el tarea a tarea</h2>
+  <div class="cols" style="gap:24px;align-items:start;grid-template-columns:1fr 1fr">
+    <div>
+      <p style="font-size:21px;margin-top:0">En <code>openspec\config.yaml</code>, <b>borra este bloque entero</b>:</p>
+      <pre class="term" style="font-size:15px;line-height:1.4;padding:14px 20px;margin:0"><code>operations:
+  apply:
+    guidance:
+      - &gt;-
+        Standing instruction from the project
+        owner: apply runs one tracked task
+        per session. …
+      (… y las otras tres entradas)</code></pre>
+      <p class="suave" style="font-size:18px;margin-top:8px">Lo demás (<code>schema</code> y <code>rules</code>) se queda como está.</p>
+    </div>
+    <div class="tarjeta"><h3>Qué cambia</h3>
+      <ul style="font-size:19px">
+        <li><code>apply</code> hace <b>todas las tareas seguidas</b>, en una sola sesión.</li>
+        <li>Solo se para en sus pausas de serie: una tarea poco clara, un diseño que no encaja, algo que pide más de lo que dice la spec o un error.</li>
+        <li>La revisión llega <b>al final, toda junta</b>, y ya no hay un commit por tarea.</li>
+      </ul></div>
+  </div>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ 13:10 – 13:14 · 4 min</b></p>
+    <p>Comprobado en la skill de <code>apply</code> de la 1.17.0: de serie, el paso 6 es «Implement tasks (loop until done or blocked)» y la norma, «Keep going through tasks until done or blocked». La parada tras cada tarea la pone solo <code>operations.apply.guidance</code>; sin ese bloque, vuelve el comportamiento de serie.</p>
+    <p>Las preguntas antes de cada artefacto y el aviso de sesión nueva son las <code>rules</code>: no dependen de este bloque.</p>
+    <p>Tiene sentido para cambios pequeños, con pocas tareas y fáciles de revisar de una vez.</p>
+  </aside>
+</section>
+
+<section data-b="adop" data-titulo="Cada proyecto decide">
+  <div class="etiqueta">Otros workflows · el gobierno</div>
+  <h2 style="margin-bottom:12px">Cada proyecto decide</h2>
+  <div class="clave" style="margin-top:0;font-size:23px">El <code>openspec.yaml</code> que os damos es <b>solo una propuesta</b>. Qué workflows se usan y cómo se configuran lo decide <b>cada proyecto</b>, con sus responsables.</div>
+  <p style="font-size:21px;margin:18px 0 8px"><b>Usa la propia IA para ajustarlo a vuestro gusto.</b> Por ejemplo:</p>
+  <div class="tarjeta dialogo" style="padding:12px 18px">
+    <p style="font-size:19px"><b>Tú:</b> Lee <code>openspec/config.yaml</code> y explícame qué hace cada parte. Quiero que antes del proposal pregunte como mucho dos cosas y que <code>apply</code> no pare después de cada tarea. Propónme los cambios y no toques nada hasta que te diga que sí.</p>
+  </div>
+  <p style="font-size:20px;margin-top:14px">Revisa lo que cambie, pruébalo con un cambio pequeño y <b>súbelo</b>: el equipo entero lo tendrá con el siguiente <code>git pull</code>.</p>
+  <aside class="notas">
+    <p class="tiempo"><b>⏱ 13:14 – 13:18 · 4 min</b></p>
+    <p>El mensaje: no hay una configuración buena para todos. La nuestra está pensada para empezar con cuidado; un equipo con práctica puede preferir menos preguntas o un <code>apply</code> de un tirón.</p>
+    <p>Lo de los workflows (qué skills se instalan) es de cada persona (<code>openspec config profile</code>) y se escribe en el repositorio con <code>openspec update</code>; lo del <code>config.yaml</code> es del repositorio. Los responsables del proyecto deciden las dos cosas y el resto se alinea con ellas.</p>
+    <p>El <code>config.yaml</code> se lee cada vez: el cambio vale desde la siguiente skill que se lance, sin <code>openspec update</code>.</p>
   </aside>
 </section>
 
@@ -790,7 +868,7 @@ Tools: OpenCode</code></pre>
   </ol>
   <div class="clave" style="margin-top:26px">¿Cómo le encargas un trabajo a la IA? Hoy hemos visto la tercera respuesta: <b>siempre escribo el plan al lado del código</b>, antes de que empiece a generar código.</div>
   <aside class="notas">
-    <p class="tiempo"><b>⏱ 13:08 – 13:13 · 5 min</b></p>
+    <p class="tiempo"><b>⏱ 13:18 – 13:22 · 4 min</b></p>
     <p>Vuelve a la pregunta del principio (diapositiva 2) y a las tres respuestas.</p>
     <p>Material: la presentación en PDF y el <code>openspec.yaml</code>.</p>
   </aside>
@@ -799,7 +877,7 @@ Tools: OpenCode</code></pre>
 <section class="pausa" data-titulo="Preguntas">
   <div class="etiqueta">Gracias · hasta las 13:30</div>
   <h1 style="font-size:80px">Preguntas</h1>
-  <aside class="notas"><p class="tiempo"><b>⏱ 13:13 – 13:30 · 17 min</b></p><p>Preguntas finales, por el chat de Zoom.</p></aside>
+  <aside class="notas"><p class="tiempo"><b>⏱ 13:22 – 13:30 · 8 min</b></p><p>Preguntas finales, por el chat de Zoom.</p></aside>
 </section>
 
 

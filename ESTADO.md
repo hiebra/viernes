@@ -14,9 +14,15 @@ El usuario dejó 22 comentarios en `presentacion_2.pptx`. Aplicados todos; el bo
 - 27 (separador): «El ciclo de vida de un cambio» / «…y archivarlo cuando sea estable». 28: «Un cambio bien dimensionado», «Escribe lo que quieres hacer antes de lanzar nada». 29: «Cómo le vamos a llamar», «Lo obligatorio (OpenSpec)».
 - 33 (archive), **política del usuario:** lo normal es archivar **justo antes de pasar a producción**; se pasa sin archivar solo si no es lo bastante estable (un hotfix). Tras archivar, **push a desa y a prep** (solo el push, sin pase). Archive invita a sincronizar si no se hizo sync; si ya se sincronizó a mano, decirle que no. 35: «Archiva justo antes de pasar a producción».
 
-### Encargo en cola (usuario, 04:15 h): nueva sección con los otros workflows
+### Sección «Otros workflows» (usuario, 04:15-04:30 h) — hecha, 40 diapositivas
 
-«Una nueva sección con los otros workflows dejando claro para qué sirven y en qué condiciones puede resultar útil (si es que hay alguna) activarlos.» Los otros seis de la 1.17.0: propose, explore, fast-forward (ff), bulk-archive, verify y onboard. Pendiente: proponer el planteamiento (dónde va y cuántas diapositivas) y esperar el visto bueno.
+Pedida por el usuario: los otros workflows, para qué sirven y cuándo puede merecer la pena activarlos; una diapositiva para quitar el tarea a tarea; e invitar a usar la propia IA para ajustar el `config.yaml` («el que se distribuye es sólo una propuesta; la decisión de los workflows y su configuración es siempre gobierno de cada proyecto»). Va después de sync y antes de «Para llevarte», con el color `adop`:
+- 35 separador «Otros workflows» (13:02).
+- 36 «Los seis que no hemos activado» (tabla, comprobada en `docs/commands.md`): explore (el más útil, antes de decidir el tamaño), propose y ff (casi nunca con nuestro flujo), verify (segunda opinión antes de archivar un cambio grande; no bloquea), bulk-archive (varios cambios que pasan juntos a producción), onboard (una vez; cambia código de verdad). Cómo activar uno.
+- 37 «Quitar el tarea a tarea»: borrar el bloque `operations` del `config.yaml`; `apply` vuelve a «loop until done or blocked» (comprobado en la skill de la 1.17.0); las `rules` siguen.
+- 38 «Cada proyecto decide»: el `openspec.yaml` es solo una propuesta; ejemplo de mensaje a la IA para ajustarlo.
+- Horas del bloque 2 rehechas: proposal, specs/design/tasks y apply pasan a 10 min; sync acaba a las 13:02; otros workflows hasta 13:18; «Para llevarte» 13:18-13:22; preguntas 13:22-13:30.
+- Opinión de Claude sobre «¿dan para tres horas?» (sin esta sección): sí, pero el bloque 2 iba corto (8 diapositivas para 73 min); la sección nueva sale de esa holgura.
 
 **Este apartado manda.** Todo lo que hay debajo es historial: sus «pendiente» y sus números de diapositiva están superados salvo que aquí se repitan.
 
