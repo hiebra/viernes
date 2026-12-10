@@ -1,5 +1,14 @@
 # Estado
 
+## Corrección de las diapositivas 6 a 8 por la thesis «código de alguien» (sesión del 2026-12-10)
+
+- **Rama:** `claude/fervent-fermat-yl62xy`, creada desde `main` (`e073f46`, la versión presentada). Se sube a la rama sin pedir permiso; fusionar en `main` necesita el visto bueno del usuario. Sin pull request todavía.
+- **Origen:** la thesis `topics/openspec/wiki/theses/codigo-de-alguien.md` del hub (`hiebra/openspec`), con su plan de acción (nota de relevo del 2026-12-10). Se trabaja diapositiva a diapositiva, con imagen de cada cambio.
+- **Cerradas en pantalla:** 6 («Para los que nunca han hecho planes»: qué / por qué, cambiar con seguridad, reconstruir, hacer suyo), 7 (título nuevo «Con la IA, heredar código parece más fácil») y 8 (tabla por el origen del código; destacado: «En el código de la IA, la intención humana, el porqué, solo está en el plan»). La 10 ya lleva el aviso nuevo de las «otras 280», sin revisar.
+- **Pendiente:** las notas del orador de la 8 (el usuario las deja para el final: «es probable que ni las lea»); seguir por la 9; el apéndice; regenerar PDF y PPTX.
+- **Ideas aplazadas:** una diapositiva aparte con la sonda «por qué está esta línea» (dos líneas, una decidida y otra no, con respuestas reales de qwen3.8-27b; faltan los ~3 minutos y renumerar); y el peso del plan (frontera entre lo pedido y lo improvisado, referencia fija, fuente para la próxima IA; el plan también lo puede rellenar la IA) en la diapositiva de los requisitos del plan.
+- **Vocabulario acordado:** «porqué» para la razón (no «motivo» en pantalla); «decidir» solo como verbo; «por su cuenta» en lugar de «lo más probable»; «creíble» en lugar de «plausible» o «razonable».
+
 ## Cómo retomar en una sesión nueva (relevo del 2026-12-04, cuarta sesión → quinta)
 
 ### Comentarios del usuario en el PPTX (4-12-2026, 04:00 h) — aplicados
