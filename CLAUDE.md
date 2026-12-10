@@ -20,6 +20,7 @@
 ## Repositorios
 
 - **`hiebra/viernes` es el repositorio de trabajo**: todo lo que se produzca se guarda, se commitea y se sube aquí (rama de trabajo indicada en cada sesión).
+  - **Subir no es fusionar** (dicho por el usuario el 2026-12-10): commit y push a la rama de trabajo de la sesión, sí, y cuando lo pida el entorno. Lo que necesita su visto bueno expreso es fusionar en `main`.
 - **`hiebra/jueves` es solo de consulta**: el curso anterior (OpenCode 2.4.3), en la rama `claude/fervent-hamilton-73do8w`. Sirve de modelo de método, formato, herramientas, entorno y terminología. No se escribe en él.
 - **`hiebra/platform`**: solo lectura y solo si el usuario lo pide.
 - **`hiebra/knowledge-base`**: solo de consulta.
