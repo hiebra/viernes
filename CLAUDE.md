@@ -14,6 +14,7 @@
 
 - **No adelantarse.** Confirmar el planteamiento con el usuario antes de producir contenido. Proponer, esperar el visto bueno y solo entonces hacer.
 - Revisión **diapositiva a diapositiva**: se toman notas y se aplican los cambios cuando el usuario lo diga.
+- **De una en una y por orden de importancia** (dicho por el usuario el 2026-12-11): en cada mensaje, una sola cosa, la más importante, y una sola pregunta. Nada de varias valoraciones, listas de retoques ni detalles menores juntos: lo demás se apunta en `ESTADO.md` para después. Mensajes cortos.
 - Todo dato técnico se comprueba en `curso-openspec/fuentes/` antes de afirmarlo.
 - **Vocabulario llano** (dicho por el usuario el 2026-12-03): el curso se escribe para programadores júnior y para personas sin exposición a la IA. No se supone conocimiento alto, ni mucho menos. Cada término nuevo se explica la primera vez con palabras corrientes y un ejemplo; nada de jerga sin definir (ni de IA ni de OpenSpec); frases cortas. Vale para el guion, las diapositivas, las notas del orador y los textos de las demos.
 
