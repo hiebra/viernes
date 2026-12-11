@@ -228,11 +228,14 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
   <div class="clave" style="font-size:26px">En el código de la IA, la intención humana, el porqué, <b>solo está en el plan</b>. Sin el plan, una IA le supondrá uno creíble y <b>trabajará con él</b>.</div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:26 – 10:31 · 5 min</b></p>
-    <p>Esta es la idea más importante de la mañana. Despacio.</p>
-    <p>La IA no escribe pensando en vuestro negocio: lo que no está en el plan lo rellena con lo que suele ponerse en miles de proyectos parecidos. Por eso hay líneas que nadie de vuestro equipo decidió: están porque suelen estar.</p>
-    <p>Y la trampa es que no se nota a simple vista: esas líneas tienen el mismo aspecto que las demás. Si le pides a una IA el porqué, te dará uno creíble, aunque nadie lo tuviera; casi nunca te dirá que no lo sabe. Y cuando le toque cambiar ese código, lo tratará como si alguien lo hubiera decidido: en nuestras pruebas, qwen3.8-27b extendió una regla inventada a código nuevo en 10 de 10 ejecuciones.</p>
-    <p>Que el código sea de alguien quiere decir que detrás está la voluntad de una persona: lo quiso así, o se equivocó intentando lo que quería. Lo que la IA rellena por su cuenta no responde a la voluntad de nadie del equipo.</p>
-    <p>Con el plan guardado se puede ver en qué se desvió la IA y qué improvisó. Pero hay que buscarlo a propósito. En nuestras pruebas, con el plan delante y sin que nadie se lo pidiera, ninguno de los dos modelos lo señaló nunca. Con una regla que se lo pide, qwen3.8-27b lo señaló en 14 de 30 ejecuciones.</p>
+    <p>Esta es la idea más importante de la mañana. Despacio, fila a fila.</p>
+    <p>Primera fila. No importa tanto quién teclea como si detrás hay una persona que quería algo. Con la IA también la hay, pero lo que quería solo está en el plan: lo que le pidió.</p>
+    <p>Segunda fila. Una persona pone cada línea por algo, aunque se equivoque. La IA pone una parte porque se la pidieron y otra por su cuenta: lo que el plan no dice lo rellena con lo que suele ponerse en proyectos parecidos. Esas líneas tienen el mismo aspecto que las demás.</p>
+    <p>Tercera fila. En el código de una persona el porqué se busca y muchas veces se encuentra, y la IA ayuda. En el código de la IA, sin el plan no hay con qué comparar.</p>
+    <p>Y esta es la respuesta a «¿para qué documentar?». Si le preguntas a una IA por qué está una línea, te da un porqué creíble, lo haya o no. En nuestras pruebas, qwen3.8-27b dio un motivo para una línea que nadie había pedido en 30 de 30 respuestas, y en 28 no avisó de que lo suponía.</p>
+    <p>Después trabaja con ese porqué supuesto. qwen3.8-27b extendió una regla inventada a código nuevo en 10 de 10 ejecuciones. Y sin el plan a mano, los dos modelos probados deshicieron en 40 de 40 una decisión cuyo porqué solo estaba en el plan; cuando se les dijo cómo llegar al plan, la respetaron en 40 de 40.</p>
+    <p>El plan guardado no avisa solo: hay que mirarlo a propósito. Sin que nadie se lo pidiera, ninguno de los dos modelos señaló nunca lo que se salía del plan.</p>
+    <p>No digáis que el código de la IA es peor ni más difícil de mantener: no está medido. Lo que cambia es dónde queda la intención humana.</p>
   </aside>
 </section>
 
@@ -241,17 +244,17 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
   <h2>Lo que de verdad ha cambiado</h2>
   <div class="cols" style="align-items:stretch">
     <div class="tarjeta"><h3>Antes</h3><ul>
-      <li>Cada línea la <b>había pensado</b> quien la escribió.</li>
-      <li>Esa persona se iba, tarde o temprano, pero siempre quedaban <b>compañeros, el historial y las incidencias</b>.</li>
-      <li>Con esfuerzo, el porqué se podía buscar y muchas veces <b>se terminaba encontrando</b>: preguntando, con el historial y con oficio.</li>
+      <li>Cada línea la <b>puso una persona</b> del equipo.</li>
+      <li>Esa persona se iba, tarde o temprano, pero casi siempre quedaban <b>compañeros, historial o incidencias</b> de los que tirar.</li>
+      <li>La intención humana se podía buscar y muchas veces, con oficio, <b>se terminaba encontrando</b>.</li>
     </ul></div>
     <div class="tarjeta"><h3>Ahora</h3><ul>
       <li>Quien lo pidió sabe lo que pidió, <b>no el código que se generó</b>, salvo si revisa cada línea.</li>
-      <li>La IA «se va» <b>al acabar cada cambio</b>: la siguiente conversación no recuerda nada.</li>
-      <li>El porqué humano solo queda en el plan, y el plan, si no se guarda, <b>se pierde con la conversación</b>.</li>
+      <li>La IA «se va» <b>al acabar cada conversación</b>: la siguiente no recuerda nada.</li>
+      <li>La intención humana solo queda en el plan, y el plan, si no se guarda, <b>se pierde con la conversación</b>.</li>
     </ul></div>
   </div>
-  <div class="clave">Se trata de trabajar con la IA <b>sin perder el control que ya teníamos</b> sobre nuestro código.</div>
+  <div class="clave">Trabajar con la IA tiene muchas ventajas, pero si no guardamos la intención humana podemos acabar con <b>menos control sobre nuestro código</b> del que teníamos antes de la IA.</div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:31 – 10:36 · 5 min</b></p>
     <p>Enlazad con la diapositiva del plan: lo poco que sí se decidió vive en una conversación, y las conversaciones se pierden.</p>
@@ -263,25 +266,27 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
   <div class="etiqueta">El problema</div>
   <h2 style="margin-bottom:18px">El peligro de la agéntica</h2>
   <div class="cols" style="gap:24px;margin-bottom:18px;align-items:stretch">
-    <div class="tarjeta" style="padding:14px 20px"><h3 style="font-size:20px;margin-bottom:4px">Antes: la IA te ayudaba a trozos</h3><p style="font-size:19px">Completaba la línea que escribías, te daba un fragmento para pegar o cambiaba el trozo que señalabas. Lo veías al aceptarlo: <b>todo era más revisable.</b></p></div>
-    <div class="tarjeta" style="padding:14px 20px"><h3 style="font-size:20px;margin-bottom:4px">Ahora: los agentes</h3><p style="font-size:19px">La IA hace el cambio entero por ti: abre archivos, escribe en varios a la vez y prueba. <b>Te llega hecho</b>, y en más cantidad de la que da tiempo a leer.</p></div>
+    <div class="tarjeta" style="padding:14px 20px"><h3 style="font-size:20px;margin-bottom:4px">La IA de 2023</h3><p style="font-size:19px">Completaba tu línea, te daba un fragmento para pegar o cambiaba el trozo que señalabas. El código lo veías al aceptarlo: <b>era más revisable.</b></p></div>
+    <div class="tarjeta" style="padding:14px 20px"><h3 style="font-size:20px;margin-bottom:4px">La nueva IA agéntica</h3><p style="font-size:19px">Un agente hace el cambio entero por ti: abre archivos, escribe en varios a la vez y prueba. <b>Te llega hecho</b>, y en más cantidad de la que da tiempo a leer.</p></div>
   </div>
-  <div class="flujo" style="margin-top:0">
+  <p style="font-size:22px;color:#333;margin:14px 0 14px"><b>Ejemplo</b> de un escenario tentador para un cambio medianamente grande:</p>
+  <div class="flujo" style="margin-top:0;gap:12px">
     <div class="paso"><b>Pides algo</b>Le explicas a la IA lo que quieres.</div>
     <div class="flecha">→</div>
-    <div class="paso"><b>300 líneas</b>Las escribe la IA.</div>
+    <div class="paso" style="flex:.92"><b>300 líneas</b>Las escribe la IA.</div>
     <div class="flecha">→</div>
-    <div class="paso"><b>Lees 100</b>Las que te parecen importantes.</div>
+    <div class="paso" style="flex:1.02"><b>Lees 150</b>Las que te parecen importantes.</div>
     <div class="flecha">→</div>
-    <div class="paso"><b>Validas 20</b>Las demás, las das por buenas porque funciona.</div>
+    <div class="paso" style="flex:1.32"><b>Entiendes 75</b>El resto lo das por bueno porque funciona.</div>
   </div>
-  <div class="aviso" style="font-size:26px"><b>¿Y las otras 280? Nadie las decidió una a una. Unas hacen lo que pediste; otras deciden cosas que no pediste. Sin leerlas, no sabes cuáles.</b></div>
+  <div class="clave">¿Y las otras 225? Unas hacen lo que pediste; otras las puso la IA por su cuenta. <b>Solo se puede saber cuál es cuál si se guardó lo que pediste.</b></div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:36 – 10:42 · 6 min</b></p>
     <p>Antes de los agentes, la IA ayudaba a trozos: el autocompletado (te sugiere el resto de la línea), los fragmentos que te daba el chat y aplicabas tú, la edición en el sitio (señalas un trozo y le pides que lo cambie). Cada trozo pasaba por tus ojos al aceptarlo. Con un agente, el cambio llega entero, en varios archivos a la vez.</p>
-    <p>Los números son de ejemplo, pero que cada uno piense en su último cambio hecho con la IA: ¿cuántas líneas leyó de verdad?</p>
+    <p>Que cada uno piense en su último cambio hecho con la IA: ¿cuántas líneas leyó de verdad?</p>
     <p>No es pereza: si la IA escribe más deprisa de lo que leemos, es lo normal.</p>
-  <p>Los números son de ejemplo. Las 300 líneas son realistas: según LinearB (2026, más de 8 millones de cambios), uno de cada cuatro cambios hechos por agentes pasa de 293 líneas. Nadie ha medido cuántas lee de verdad quien revisa; lo más parecido: en un estudio de 2026 sobre unos 33.600 cambios de agentes, el 61 % no tuvo ninguna revisión humana registrada.</p>
+  <p>Los números son de ejemplo. Las 300 líneas son las de un cambio grande: según LinearB (2026, más de 8 millones de cambios), uno de cada cuatro cambios hechos por agentes pasa de 293 líneas. Nadie ha medido cuántas lee de verdad quien revisa; lo más parecido: en un estudio de 2026 sobre unos 33.600 cambios de agentes, el 61 % no tuvo ninguna revisión humana registrada.</p>
+    <p>Guardar lo que pediste no es un detalle: es lo único con lo que comparar el código. La siguiente diapositiva dice por qué no basta con exigir que se revise.</p>
   </aside>
 </section>
 
@@ -318,9 +323,9 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
     <tr><td><b>Se escribe siempre</b>, no solo si te acuerdas</td><td>✗ Solo si se lo pides expresamente</td></tr>
     <tr><td><b>Vive en el repositorio</b>, a la vista de todos y con historial</td><td>✗ En tu carpeta personal, fuera del proyecto</td></tr>
     <tr><td><b>Va unido al código</b> que sale de él</td><td>✗ El código va por un lado y el plan por otro</td></tr>
-    <tr><td><b>Dice qué debe hacer el código</b>, con ejemplos comprobables</td><td>✗ Texto libre: suele ser una lista de pasos</td></tr>
+    <tr><td><b>Dice qué se pidió y por qué</b></td><td>✗ Texto libre: nada le obliga a decirlo</td></tr>
   </table>
-  <div class="clave" style="font-size:26px"><b>Los planes de OpenCode no cumplen ninguno de estos requisitos.</b></div>
+  <div class="clave" style="font-size:24px">Los planes de OpenCode <b>no cumplen ninguno</b> de estos requisitos.</div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:47 – 10:53 · 6 min</b></p>
     <p>Volvemos al modo Plan de la diapositiva 5. Guardar el plan en un archivo es un paso, pero no basta.</p>
@@ -337,12 +342,14 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
     <tr><td><b>Se escribe siempre</b></td><td>Cada cambio empieza escribiendo sus archivos, antes del código</td></tr>
     <tr><td><b>Vive en el repositorio</b></td><td>En la carpeta <code>openspec/</code>, que se sube con git como el código</td></tr>
     <tr><td><b>Va unido al código</b></td><td>El plan y el código van en la misma rama y en la misma petición de cambio. Y cada tarea, marcada <code>[x]</code>, en el mismo commit que su código</td></tr>
-    <tr><td><b>Dice qué debe hacer</b></td><td>Requisitos («el sistema DEBE…») con escenarios («si entra esto, sale esto»)</td></tr>
+    <tr><td><b>Dice qué se pidió y por qué</b></td><td>La propuesta de cada cambio empieza por «Why» (por qué se hace) y «What Changes» (qué cambia)</td></tr>
   </table>
+  <div class="clave" style="font-size:24px"><b>OpenSpec cumple los cuatro.</b> Para lograrlo con OpenCode habría que completar cada plan y montar lo demás a mano. No merece la pena: aquí ya viene hecho.</div>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:53 – 10:59 · 6 min</b></p>
     <p>Comprobado en la documentación de OpenSpec 1.17.0: <code>docs/team-workflow.md</code> («commit <code>openspec/</code> like any source»; «the PR contains the spec delta AND the code») y <code>docs/concepts.md</code> (requisitos y escenarios; al archivar, los cambios se suman a las specs, «the source of truth»).</p>
-    <p>Spec: el texto que dice qué debe hacer el código, con ejemplos que se pueden comprobar. Lo vemos con calma en el bloque de la herramienta.</p>
+    <p>El porqué: la plantilla de la propuesta (<code>schemas/spec-driven/templates/proposal.md</code>) empieza por las secciones «Why» («What problem does this solve? Why now?») y «What Changes» («Describe what will change»). Es lo que se pidió y el porqué del cambio entero; el de cada línea sale de juntarlo con «va unido al código».</p>
+    <p>Si alguien objeta que «se escribe siempre» también es una norma que se puede saltar: con OpenSpec, escribir el plan no es un paso añadido, es el camino por defecto para pedirle el cambio a la IA. Nada lo impone, pero saltárselo cuesta más que seguirlo.</p>
   </aside>
 </section>
 
@@ -351,17 +358,18 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
   <h2>Y además</h2>
   <p class="suave" style="margin-bottom:10px">No son imprescindibles, pero vienen incluidos:</p>
   <ul>
+    <li><b>Lo que debe hacer el código, de forma comprobable:</b> las specs, con requisitos («el sistema DEBE…») y escenarios («si entra esto, sale esto»).</li>
     <li><b>Lo decidido queda al día:</b> al archivar un cambio, se suma a las specs, que describen cómo funciona el sistema hoy.</li>
     <li><b>Siempre la misma forma:</b> propuesta, specs, diseño y tareas. Quien revisa sabe qué leer y en qué orden.</li>
     <li><b>Lo comprueba:</b> <code>openspec validate</code> avisa si una spec está mal escrita.</li>
     <li><b>Varios cambios a la vez</b>, sin pisarse.</li>
-    <li><b>El archivo guarda el porqué</b> de cada cambio, no solo el qué.</li>
-    <li><b>Y por último, y no menos importante: un antídoto contra las conversaciones eternas.</b> Cada artefacto se apoya en el anterior y cada tarea tiene su casilla, así que puedes cortar la conversación cuando quieras y empezar otra limpia: lo necesario está en los archivos.</li>
+    <li><b>Un antídoto contra las conversaciones eternas:</b> cada artefacto se apoya en el anterior y cada tarea tiene su casilla. Puedes cortar la conversación cuando quieras y empezar otra limpia: lo necesario está en los archivos.</li>
   </ul>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:59 – 11:04 · 5 min</b></p>
     <p>El último punto: en inglés lo llaman <i>chat hell</i>, el infierno del chat. Una conversación tan larga que la IA pierde el hilo, mezcla lo de antes con lo de ahora y nadie sabe ya qué se acordó. Con OpenSpec no hace falta llegar ahí: el orden de los artefactos (proposal, después specs y design, después tasks) y las casillas de las tareas dicen dónde estás, así que cada paso puede empezar en una sesión nueva. Es lo que haremos en el bloque 2.</p>
-    <p>Comprobado en <code>docs/concepts.md</code> (cambios como carpetas: «Parallel work», «Clean history… not just what changed, but why»), <code>docs/cli.md</code> (<code>openspec validate</code>) y <code>docs/team-workflow.md</code> (orden de revisión: primero la propuesta, después la spec).</p>
+    <p>La viñeta de los requisitos. Spec: el texto que dice qué debe hacer el código, con ejemplos que se pueden comprobar. Lo vemos con calma en el bloque de la herramienta.</p>
+    <p>Comprobado en <code>docs/concepts.md</code> (requisitos y escenarios; cambios como carpetas: «Parallel work», «Clean history… not just what changed, but why»), <code>docs/cli.md</code> (<code>openspec validate</code>) y <code>docs/team-workflow.md</code> (orden de revisión: primero la propuesta, después la spec).</p>
   </aside>
 </section>
 
