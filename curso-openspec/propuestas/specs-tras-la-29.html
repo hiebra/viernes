@@ -1,0 +1,69 @@
+<!-- Prueba del 2026-12-11, sin aplicar: tres diapositivas nuevas que irían detrás de la 29 de presentacion.html (que perdería su párrafo de skip_specs). Se pegan tal cual en su sitio. Faltan las notas del orador. -->
+
+<section data-b="ofi" data-titulo="¿Con specs o sin specs?">
+  <div class="etiqueta">Antes de empezar · las specs</div>
+  <h2 style="margin-bottom:12px">¿Con specs o sin specs?</h2>
+  <div class="cols" style="gap:24px;align-items:stretch">
+    <div class="tarjeta"><h3 style="margin-top:0">Con specs</h3>
+      <ul style="font-size:19px;margin-bottom:0">
+        <li>El cambio lleva <b>propuesta, specs, diseño y tareas</b>.</li>
+        <li>Al archivarlo, sus specs se suman a las del proyecto, que cuentan <b>cómo funciona la aplicación hoy</b>.</li>
+        <li>Es lo que hace OpenSpec si no le dices nada.</li>
+      </ul></div>
+    <div class="tarjeta"><h3 style="margin-top:0">Sin specs</h3>
+      <ul style="font-size:19px;margin-bottom:0">
+        <li>El cambio lleva <b>propuesta, diseño y tareas</b>: el plan queda guardado igual.</li>
+        <li>OpenSpec lo pensó para cambios que <b>no tocan lo que hace la aplicación</b>: reorganizar código, documentación.</li>
+        <li>Un equipo que <b>solo quiera guardar el plan</b> puede pedirlo siempre. A cambio, no tendrá specs del proyecto.</li>
+      </ul></div>
+  </div>
+  <p style="font-size:19px;margin:12px 0 0"><b>Cómo se marca:</b> el archivo <code>openspec\changes\&lt;nombre&gt;\.openspec.yaml</code> lleva la línea <code>skip_specs: true</code>. El modelo la debería poner al escribir el proposal cuando el cambio no toca lo que hace la aplicación. <b>Compruébalo.</b></p>
+  <div class="clave" style="font-size:21px;margin-top:12px;padding-top:10px;padding-bottom:10px">Lo imprescindible, <b>qué se pidió y por qué</b>, está en la propuesta. Las specs son un extra: cada proyecto decide.</div>
+  <aside class="notas"><p>(Notas pendientes: se escriben si se aprueba la diapositiva.)</p></aside>
+</section>
+
+<section data-b="ofi" data-titulo="Qué es una spec">
+  <div class="etiqueta">Antes de empezar · las specs</div>
+  <h2 style="margin-bottom:12px">Qué es una spec</h2>
+  <div class="cols" style="gap:24px;align-items:start;grid-template-columns:1.05fr 1fr">
+    <div>
+      <pre class="term" style="font-size:14px;line-height:1.4;padding:14px 18px;margin:0;white-space:pre-wrap"><code><span class="s">openspec\specs\tarifa-impuesto\spec.md</span>
+
+### Requirement: Tipo marginal de una base
+TarifaImpuesto MUST informar del tipo marginal
+de una base: el tipo del tramo en el que cae.
+
+#### Scenario: Base en el primer tramo
+- WHEN se pide el tipo de una base de 5.000
+- THEN el resultado es 0,10
+
+#### Scenario: Base en el límite de un tramo
+- WHEN se pide el tipo de una base de 10.000
+- THEN el resultado es 0,10</code></pre>
+    </div>
+    <div>
+      <ul style="font-size:20px;margin-top:0">
+        <li><b>Capacidad</b> (<i>capability</i>): una parte de lo que hace la aplicación, con nombre. Aquí, <code>tarifa-impuesto</code>. Cada una tiene su spec.</li>
+        <li><b>Requisito:</b> lo que la aplicación <b>debe</b> hacer (<code>MUST</code>). No dice cómo se programa.</li>
+        <li><b>Escenario:</b> un ejemplo concreto. Cuando pasa esto (<code>WHEN</code>), el resultado es este (<code>THEN</code>).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="clave" style="font-size:21px;margin-top:14px">¿Conoces BDD o los tests de aceptación? Es la misma idea: <b>ejemplos escritos antes del código</b> que dicen cuándo está bien hecho.</div>
+  <aside class="notas"><p>(Notas pendientes: se escriben si se aprueba la diapositiva.)</p></aside>
+</section>
+
+<section data-b="ofi" data-titulo="Lo que te pierdes sin specs">
+  <div class="etiqueta">Antes de empezar · las specs</div>
+  <h2 style="margin-bottom:12px">Lo que te pierdes sin specs</h2>
+  <table class="compacta" style="font-size:19px">
+    <tr><th style="width:34%">Con specs tienes…</th><th>Por qué importa</th></tr>
+    <tr><td><b>Los casos difíciles, decididos antes</b></td><td>¿Una base de 10.000 justos va al 10&nbsp;% o al 20&nbsp;%? Lo contestas tú al leer el escenario, no la IA al programar.</td></tr>
+    <tr><td><b>Un test por escenario</b></td><td>Cada escenario se puede convertir en un test. Si pasan todos, está lo que pediste.</td></tr>
+    <tr><td><b>Algo con lo que comparar el código</b></td><td>El código dice lo que hace; la spec, lo que <b>debe</b> hacer. Sin ella, un fallo y una decisión se parecen.</td></tr>
+    <tr><td><b>La aplicación, contada por capacidades</b></td><td>Al archivar cada cambio, su spec se suma a las del proyecto. Tú y la próxima IA leéis qué debe hacer hoy cada parte.</td></tr>
+  </table>
+  <div class="clave" style="font-size:21px;margin-top:14px">Sin specs guardas <b>qué se pidió y por qué</b>. Con specs, además, <b>cómo se comprueba que se hizo</b>.</div>
+  <aside class="notas"><p>(Notas pendientes: se escriben si se aprueba la diapositiva.)</p></aside>
+</section>
+
