@@ -16,23 +16,13 @@ informar-tipo-marginal. Quiero saber qué tipo se aplica a una base; hoy TarifaI
 
 ## El mínimo, para `ff`
 
-Pedido por el usuario el 2026-12-11: como lo que se le escribiría al modo Plan de OpenCode, una frase con lo que se quiere y nada más. Todo lo demás lo decide el modelo, y se revisa después en los cuatro archivos.
-
-```text
-@openspec-ff-change informar-tipo-marginal: quiero saber qué tipo se aplica a una base.
-```
-
-**Sin ensayar.** La documentación de la 1.17.0 (`docs/commands.md`, `docs/workflows.md`) solo enseña `ff` sobre un cambio que ya existe (`new` y después `ff`). No dice si `ff` crea el cambio cuando no existe: hay que probarlo. Si no lo crea, antes va `@openspec-new-change informar-tipo-marginal`.
-
-## El mínimo, para `ff`
-
 Como se le pediría al modo Plan de OpenCode: solo lo que quieres, con tus palabras.
 
 ```text
 @openspec-ff-change Quiero saber qué tipo se aplica a una base. Hoy solo se calcula la cuota.
 ```
 
-No hace falta `new` ni dar un nombre: la skill `ff` de la 1.17.0 acepta un nombre **o una descripción**, saca de ella el nombre del cambio y crea la carpeta ella misma (comprobado en el texto de la skill, instalando OpenSpec 1.17.0: «The user's request should include a change name (kebab-case) OR a description of what they want to build»; paso 2, `openspec new change "<name>"`). Todo lo demás lo decide el modelo: el nombre, el caso del límite, el idioma. Sin ensayar.
+No hace falta `new` ni dar un nombre: la skill `ff` de la 1.17.0 acepta un nombre **o una descripción**, saca de ella el nombre del cambio y crea la carpeta ella misma (comprobado en el texto de la skill, instalando OpenSpec 1.17.0: «The user's request should include a change name (kebab-case) OR a description of what they want to build»; paso 2, `openspec new change "<name>"`). Todo lo demás lo decide el modelo: el nombre, el caso del límite, el idioma. Para que el cambio se llame como en las diapositivas, basta con empezar por el nombre: `@openspec-ff-change informar-tipo-marginal: quiero saber…`. Sin ensayar.
 
 ## Cómo se usa con cada skill
 
