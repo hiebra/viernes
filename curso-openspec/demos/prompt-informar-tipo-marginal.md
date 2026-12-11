@@ -14,6 +14,16 @@ Sin esas reglas, el modelo no pregunta antes de escribir: lo que no diga el prom
 informar-tipo-marginal. Quiero saber qué tipo se aplica a una base; hoy TarifaImpuesto solo calcula la cuota. Cada límite es del tramo inferior: 10.000 justos van al 10 %. No toques calcularCuota. Artefactos en español, con los títulos de las secciones y SHALL y MUST en inglés.
 ```
 
+## El mínimo, para `ff`
+
+Pedido por el usuario el 2026-12-11: como lo que se le escribiría al modo Plan de OpenCode, una frase con lo que se quiere y nada más. Todo lo demás lo decide el modelo, y se revisa después en los cuatro archivos.
+
+```text
+@openspec-ff-change informar-tipo-marginal: quiero saber qué tipo se aplica a una base.
+```
+
+**Sin ensayar.** La documentación de la 1.17.0 (`docs/commands.md`, `docs/workflows.md`) solo enseña `ff` sobre un cambio que ya existe (`new` y después `ff`). No dice si `ff` crea el cambio cuando no existe: hay que probarlo. Si no lo crea, antes va `@openspec-new-change informar-tipo-marginal`.
+
 ## Cómo se usa con cada skill
 
 El texto va detrás del nombre de la skill, en el mismo mensaje.
