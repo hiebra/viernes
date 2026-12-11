@@ -264,7 +264,7 @@ El original está en `curso-openspec/entregables/openspec.yaml` del repositorio 
 
 Comprobado en la 1.17.0: las reglas le llegan al modelo justo al escribir cada artefacto, tanto desde `new` como desde `continue`. Probado con OpenCode 2.4.3 y Qwen 3.8 27B el 4-12-2026: en los cuatro artefactos preguntó, dijo lo que decidía y avisó de la sesión nueva.
 
-Se llama `openspec.yaml` en la red para no confundirlo con el del proyecto; lo que se copia es su contenido. El `config.yaml` que crea OpenSpec al iniciar el proyecto solo trae `schema: spec-driven` y ejemplos comentados: no se pierde nada al sustituirlo.
+En la red se llama `config.yaml`, igual que el del proyecto; en el repositorio del curso, `openspec.yaml`. Lo que se copia es su contenido. El `config.yaml` que crea OpenSpec al iniciar el proyecto solo trae `schema: spec-driven` y ejemplos comentados: no se pierde nada al sustituirlo.
 
 ## 28. El ciclo de vida de un cambio
 
