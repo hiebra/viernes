@@ -657,23 +657,25 @@ Tools: OpenCode</code></pre>
 <section data-b="ofi" data-titulo="Un cambio bien dimensionado">
   <div class="etiqueta">Antes de empezar · el tamaño</div>
   <h2 style="margin-bottom:8px">Un cambio bien dimensionado</h2>
-  <p class="suave" style="font-size:21px;margin-bottom:12px"><b>Escribe lo que quieres hacer antes de lanzar nada</b>, en una frase, y repasa la lista.</p>
-  <table class="compacta" style="font-size:19px">
-    <tr><th style="width:4%">#</th><th style="width:46%">Pregunta</th><th>Si la respuesta es «no»…</th></tr>
-    <tr><td>1</td><td>¿Cabe en <b>una frase sin «y además»</b>?</td><td>Hay más de una intención: un cambio por cada una.</td></tr>
-    <tr><td>2</td><td>¿Se puede <b>terminar y usar sin esperar a otro</b> cambio?</td><td>Está mal partido: júntalo o pártelo por otro sitio.</td></tr>
-    <tr><td>3</td><td>¿Se puede <b>revisar en un rato</b>, no en una tarde?</td><td>Es demasiado grande: nadie lo revisará bien.</td></tr>
-    <tr><td>4</td><td>¿Sus tareas tienen sentido <b>solo juntas</b>?</td><td>La parte que podría entregarse sola es otro cambio.</td></tr>
-    <tr><td>5</td><td>¿Merece la pena el <b>papeleo</b>?</td><td>Para una errata o una línea, no hace falta OpenSpec.</td></tr>
-  </table>
-  <div class="clave" style="font-size:20px;margin-top:12px;padding-top:10px;padding-bottom:10px">Todo «sí»: <b>un cambio</b>. Falla la 1, la 3 o la 4: <b>varios</b>, uno por frase. Falla la 2: <b>mal partido</b>. Falla la 5: <b>ninguno</b>.</div>
-  <p class="suave" style="font-size:19px;margin-top:8px;line-height:1.35">¿No cambia lo que hace el programa (reorganizar código, herramientas, documentación)? Entonces el cambio <b>va sin specs</b>. El modelo lo marca al escribir el proposal (<code>skip_specs: true</code>); al revisarlo, mira que lo haya hecho.</p>
+  <div class="clave" style="font-size:24px;margin-top:0;padding-top:10px;padding-bottom:10px">Lo que define el tamaño es <b>la intención</b>, no el volumen.</div>
+  <p style="font-size:22px;margin:12px 0 6px">Un cambio puede tocar muchos ficheros y varias specs, tener treinta tareas y seguir siendo <b>uno</b> si:</p>
+  <ul style="font-size:22px;margin-bottom:0">
+    <li>Tiene <b>un único porqué</b>.</li>
+    <li><b>Ninguna de sus partes</b> serviría entregada <b>por separado</b>.</li>
+    <li>Se revisa, se archiva y, si sale mal, se revierte <b>como un bloque</b>.</li>
+  </ul>
+  <div style="border-left:4px solid #b9b6ad;padding:2px 0 2px 20px;margin:10px 0 12px">
+    <p class="cita" style="font-size:19px;line-height:1.35;margin:0">«Si para describir el cambio hace falta mucho “y además”, es la señal para partirlo. Señales de que un cambio es demasiado grande: lo que abarca parece una lista de funciones sin relación; revisarlo llevaría una tarde, así que nadie lo hará; dos personas no podrían trabajar en él sin pisarse; la mitad de las tareas podría entregarse por separado.» <span class="suave" style="display:block;font-style:normal;font-size:16px;margin-top:2px">— Documentación de OpenSpec 1.17.0 (traducido)</span></p>
+  </div>
+  <p class="suave" style="font-size:19px;margin-top:8px;line-height:1.35">¿No cambia lo que hace la aplicación (reorganizar código, herramientas, documentación)? Entonces el cambio <b>va sin specs</b>. El modelo lo debería marcar al escribir el proposal. Compruébalo: <code>openspec\changes\&lt;nombre&gt;\.openspec.yaml</code> debe llevar la línea <code>skip_specs: true</code>.</p>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 12:00 – 12:10 · 10 min</b></p>
     <p>Esto se decide antes de abrir OpenCode. Es la decisión que más pesa: un cambio que son tres no hay specs que lo arreglen.</p>
-    <p>La documentación lo dice así: «Un buen cambio tiene una sola intención, que puedes decir en una frase» (<code>docs/writing-specs.md</code>, «Right-size the change»). Las preguntas 3 y 4 son las señales de cambio demasiado grande que da esa misma página; la 5 es su «Match the ceremony to the stakes»: el papeleo, en proporción a lo que está en juego.</p>
-    <p>La 1 mira dentro del cambio: todo sirve a una sola cosa. La 2 mira hacia fuera: no depende de otro que aún no existe. Es lo que pedimos a una clase: que haga una sola cosa y dependa poco de las demás.</p>
-    <p><code>skip_specs: true</code> va en el <code>.openspec.yaml</code> del cambio. Sin él, <code>openspec validate</code> rechaza un cambio sin specs; con él, el estado muestra <code>[~] specs (skipped…)</code> y se pasa al design. Las instrucciones del proposal le piden al modelo que lo ponga cuando no cambia el comportamiento (<code>docs/cli.md</code>, receta 5 de <code>docs/examples.md</code>).</p>
+    <p>El tamaño no se mide en ficheros ni en tareas, sino en intenciones. Un cambio grande con un solo porqué es un cambio; uno pequeño con dos porqués son dos. Las tres viñetas son el criterio del curso: un único porqué, ninguna parte que sirva por separado, y un bloque que se revisa, se archiva y se revierte entero.</p>
+    <p>La cita es de la documentación de OpenSpec 1.17.0 (<code>docs/writing-specs.md</code>, «Right-size the change»), traducida. El original: «If describing the change needs a lot of "and also," that's the signal to split it. Signs a change is too big: the proposal's scope reads like a list of unrelated features; reviewing it would take an afternoon, so nobody will; two people couldn't work on it without colliding; half the tasks could ship on their own». La misma página empieza así: «A good change has one intent you can say in a sentence».</p>
+    <p>Ojo con «no el volumen»: la documentación sí da una señal de volumen, la de la tarde de revisión. Si un cambio con un solo porqué no se puede revisar en un rato, se busca por dónde partirlo en pasos que sirvan por separado.</p>
+    <p>Lo contrario también pasa, y lo dice la misma página: para corregir una errata de una línea no hacen falta tres requisitos y un documento de diseño. El papeleo, en proporción a lo que está en juego.</p>
+    <p><code>skip_specs: true</code> va en el <code>.openspec.yaml</code> de la carpeta del cambio. Sin él, <code>openspec validate</code> rechaza un cambio sin specs; con él, el estado muestra <code>[~] specs (skipped…)</code> y se pasa al design. Las instrucciones del proposal le piden al modelo que lo ponga cuando no cambia el comportamiento, pero puede olvidarlo: por eso «debería» y por eso se comprueba (<code>docs/cli.md</code>, receta 5 de <code>docs/examples.md</code>).</p>
     <p>Si salen varios cambios, cada uno lleva su nombre y se hacen en orden cuando uno se apoya en otro.</p>
   </aside>
 </section>

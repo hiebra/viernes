@@ -282,11 +282,15 @@ Todo el bloque sigue el mismo ejemplo: informar del tipo marginal en `TarifaImpu
 
 Esto se decide antes de abrir OpenCode. Es la decisión que más pesa: un cambio que son tres no hay specs que lo arreglen.
 
-La documentación lo dice así: «Un buen cambio tiene una sola intención, que puedes decir en una frase» (`docs/writing-specs.md`, «Right-size the change»). Las preguntas 3 y 4 son las señales de cambio demasiado grande que da esa misma página; la 5 es su «Match the ceremony to the stakes»: el papeleo, en proporción a lo que está en juego.
+El tamaño no se mide en ficheros ni en tareas, sino en intenciones. Un cambio grande con un solo porqué es un cambio; uno pequeño con dos porqués son dos. Las tres viñetas son el criterio del curso: un único porqué, ninguna parte que sirva por separado, y un bloque que se revisa, se archiva y se revierte entero.
 
-La 1 mira dentro del cambio: todo sirve a una sola cosa. La 2 mira hacia fuera: no depende de otro que aún no existe. Es lo que pedimos a una clase: que haga una sola cosa y dependa poco de las demás.
+La cita es de la documentación de OpenSpec 1.17.0 (`docs/writing-specs.md`, «Right-size the change»), traducida. El original: «If describing the change needs a lot of "and also," that's the signal to split it. Signs a change is too big: the proposal's scope reads like a list of unrelated features; reviewing it would take an afternoon, so nobody will; two people couldn't work on it without colliding; half the tasks could ship on their own». La misma página empieza así: «A good change has one intent you can say in a sentence».
 
-`skip_specs: true` va en el `.openspec.yaml` del cambio. Sin él, `openspec validate` rechaza un cambio sin specs; con él, el estado muestra `[~] specs (skipped…)` y se pasa al design. Las instrucciones del proposal le piden al modelo que lo ponga cuando no cambia el comportamiento (`docs/cli.md`, receta 5 de `docs/examples.md`).
+Ojo con «no el volumen»: la documentación sí da una señal de volumen, la de la tarde de revisión. Si un cambio con un solo porqué no se puede revisar en un rato, se busca por dónde partirlo en pasos que sirvan por separado.
+
+Lo contrario también pasa, y lo dice la misma página: para corregir una errata de una línea no hacen falta tres requisitos y un documento de diseño. El papeleo, en proporción a lo que está en juego.
+
+`skip_specs: true` va en el `.openspec.yaml` de la carpeta del cambio. Sin él, `openspec validate` rechaza un cambio sin specs; con él, el estado muestra `[~] specs (skipped…)` y se pasa al design. Las instrucciones del proposal le piden al modelo que lo ponga cuando no cambia el comportamiento, pero puede olvidarlo: por eso «debería» y por eso se comprueba (`docs/cli.md`, receta 5 de `docs/examples.md`).
 
 Si salen varios cambios, cada uno lleva su nombre y se hacen en orden cuando uno se apoya en otro.
 
