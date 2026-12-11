@@ -11,18 +11,18 @@ Sin esas reglas, el modelo no pregunta antes de escribir: lo que no diga el prom
 ## El texto
 
 ```text
-informar-tipo-marginal. Quiero saber qué tipo se aplica a una base; hoy TarifaImpuesto solo calcula la cuota. Cada límite es del tramo inferior: 10.000 justos van al 10 %. No toques calcularCuota. Artefactos en español, con los títulos de las secciones y SHALL y MUST en inglés.
+informar-tipo-marginal. Añade a TarifaImpuesto un método que diga qué tipo se aplica a una base; hoy solo calcula la cuota. Cada límite es del tramo inferior: 10.000 justos van al 10 %. No toques calcularCuota. Artefactos en español, con los títulos de las secciones y SHALL y MUST en inglés.
 ```
 
 ## El mínimo, para `ff`
 
-Como se le pediría al modo Plan de OpenCode: solo lo que quieres, con tus palabras.
+Como se le pediría al modo Plan de OpenCode: solo lo que quieres, con tus palabras. Tiene que pedir un cambio en el código (el usuario, 2026-12-11: «quiero saber qué tipo se aplica» parece una pregunta, no un encargo).
 
 ```text
-@openspec-ff-change Quiero saber qué tipo se aplica a una base. Hoy solo se calcula la cuota.
+@openspec-ff-change Añade a TarifaImpuesto un método que diga qué tipo se aplica a una base. Hoy solo calcula la cuota.
 ```
 
-No hace falta `new` ni dar un nombre: la skill `ff` de la 1.17.0 acepta un nombre **o una descripción**, saca de ella el nombre del cambio y crea la carpeta ella misma (comprobado en el texto de la skill, instalando OpenSpec 1.17.0: «The user's request should include a change name (kebab-case) OR a description of what they want to build»; paso 2, `openspec new change "<name>"`). Todo lo demás lo decide el modelo: el nombre, el caso del límite, el idioma. Para que el cambio se llame como en las diapositivas, basta con empezar por el nombre: `@openspec-ff-change informar-tipo-marginal: quiero saber…`. Sin ensayar.
+No hace falta `new` ni dar un nombre: la skill `ff` de la 1.17.0 acepta un nombre **o una descripción**, saca de ella el nombre del cambio y crea la carpeta ella misma (comprobado en el texto de la skill, instalando OpenSpec 1.17.0: «The user's request should include a change name (kebab-case) OR a description of what they want to build»; paso 2, `openspec new change "<name>"`). Todo lo demás lo decide el modelo: el nombre, el caso del límite, el idioma. Para que el cambio se llame como en las diapositivas, basta con empezar por el nombre: `@openspec-ff-change informar-tipo-marginal: añade a TarifaImpuesto…`. Sin ensayar.
 
 ## Cómo se usa con cada skill
 
