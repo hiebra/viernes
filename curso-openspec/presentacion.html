@@ -323,7 +323,7 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
     <tr><td><b>Se escribe siempre</b>, no solo si te acuerdas</td><td>✗ Solo si se lo pides expresamente</td></tr>
     <tr><td><b>Vive en el repositorio</b>, a la vista de todos y con historial</td><td>✗ En tu carpeta personal, fuera del proyecto</td></tr>
     <tr><td><b>Va unido al código</b> que sale de él</td><td>✗ El código va por un lado y el plan por otro</td></tr>
-    <tr><td><b>Dice qué se pidió y por qué</b></td><td>✗ Texto libre: suele ser una lista de pasos</td></tr>
+    <tr><td><b>Dice qué se pidió y por qué</b></td><td>✗ Texto libre: nada le obliga a decirlo</td></tr>
   </table>
   <div class="clave" style="font-size:26px"><b>Los planes de OpenCode no cumplen ninguno de estos requisitos.</b></div>
   <aside class="notas">
@@ -349,6 +349,7 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
     <p class="tiempo"><b>⏱ 10:53 – 10:59 · 6 min</b></p>
     <p>Comprobado en la documentación de OpenSpec 1.17.0: <code>docs/team-workflow.md</code> («commit <code>openspec/</code> like any source»; «the PR contains the spec delta AND the code») y <code>docs/concepts.md</code> (requisitos y escenarios; al archivar, los cambios se suman a las specs, «the source of truth»).</p>
     <p>El porqué: la plantilla de la propuesta (<code>schemas/spec-driven/templates/proposal.md</code>) empieza por las secciones «Why» («What problem does this solve? Why now?») y «What Changes» («Describe what will change»). Es lo que se pidió y el porqué del cambio entero; el de cada línea sale de juntarlo con «va unido al código».</p>
+    <p>Si alguien objeta que «se escribe siempre» también es una norma que se puede saltar: con OpenSpec, escribir el plan no es un paso añadido, es el camino por defecto para pedirle el cambio a la IA. Nada lo impone, pero saltárselo cuesta más que seguirlo.</p>
   </aside>
 </section>
 
@@ -357,11 +358,11 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
   <h2>Y además</h2>
   <p class="suave" style="margin-bottom:10px">No son imprescindibles, pero vienen incluidos:</p>
   <ul>
+    <li><b>Lo que debe hacer el código, de forma comprobable:</b> las specs, con requisitos («el sistema DEBE…») y escenarios («si entra esto, sale esto»).</li>
     <li><b>Lo decidido queda al día:</b> al archivar un cambio, se suma a las specs, que describen cómo funciona el sistema hoy.</li>
     <li><b>Siempre la misma forma:</b> propuesta, specs, diseño y tareas. Quien revisa sabe qué leer y en qué orden.</li>
     <li><b>Lo comprueba:</b> <code>openspec validate</code> avisa si una spec está mal escrita.</li>
     <li><b>Varios cambios a la vez</b>, sin pisarse.</li>
-    <li><b>Lo que debe hacer el código, de forma comprobable:</b> requisitos («el sistema DEBE…») con escenarios («si entra esto, sale esto»).</li>
     <li><b>Y por último, y no menos importante: un antídoto contra las conversaciones eternas.</b> Cada artefacto se apoya en el anterior y cada tarea tiene su casilla, así que puedes cortar la conversación cuando quieras y empezar otra limpia: lo necesario está en los archivos.</li>
   </ul>
   <aside class="notas">

@@ -142,6 +142,8 @@ Comprobado en la documentación de OpenSpec 1.17.0: `docs/team-workflow.md` («c
 
 El porqué: la plantilla de la propuesta (`schemas/spec-driven/templates/proposal.md`) empieza por las secciones «Why» («What problem does this solve? Why now?») y «What Changes» («Describe what will change»). Es lo que se pidió y el porqué del cambio entero; el de cada línea sale de juntarlo con «va unido al código».
 
+Si alguien objeta que «se escribe siempre» también es una norma que se puede saltar: con OpenSpec, escribir el plan no es un paso añadido, es el camino por defecto para pedirle el cambio a la IA. Nada lo impone, pero saltárselo cuesta más que seguirlo.
+
 ## 15. Y además
 
 **⏱ 10:59 – 11:04 · 5 min**
