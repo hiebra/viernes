@@ -140,9 +140,7 @@ Lo dice la propia documentación de OpenSpec 1.17.0: «When the requirements liv
 
 Comprobado en la documentación de OpenSpec 1.17.0: `docs/team-workflow.md` («commit `openspec/` like any source»; «the PR contains the spec delta AND the code») y `docs/concepts.md` (requisitos y escenarios; al archivar, los cambios se suman a las specs, «the source of truth»).
 
-El porqué: la plantilla de la propuesta (`schemas/spec-driven/templates/proposal.md`) empieza por la sección «Why» («What problem does this solve? Why now?»). Es el porqué del cambio entero; el de cada línea sale de juntarlo con «va unido al código».
-
-Spec: el texto que dice qué debe hacer el código, con ejemplos que se pueden comprobar. Lo vemos con calma en el bloque de la herramienta.
+El porqué: la plantilla de la propuesta (`schemas/spec-driven/templates/proposal.md`) empieza por las secciones «Why» («What problem does this solve? Why now?») y «What Changes» («Describe what will change»). Es lo que se pidió y el porqué del cambio entero; el de cada línea sale de juntarlo con «va unido al código».
 
 ## 15. Y además
 
@@ -150,7 +148,9 @@ Spec: el texto que dice qué debe hacer el código, con ejemplos que se pueden c
 
 El último punto: en inglés lo llaman *chat hell*, el infierno del chat. Una conversación tan larga que la IA pierde el hilo, mezcla lo de antes con lo de ahora y nadie sabe ya qué se acordó. Con OpenSpec no hace falta llegar ahí: el orden de los artefactos (proposal, después specs y design, después tasks) y las casillas de las tareas dicen dónde estás, así que cada paso puede empezar en una sesión nueva. Es lo que haremos en el bloque 2.
 
-Comprobado en `docs/concepts.md` (cambios como carpetas: «Parallel work», «Clean history… not just what changed, but why»), `docs/cli.md` (`openspec validate`) y `docs/team-workflow.md` (orden de revisión: primero la propuesta, después la spec).
+La viñeta de los requisitos. Spec: el texto que dice qué debe hacer el código, con ejemplos que se pueden comprobar. Lo vemos con calma en el bloque de la herramienta.
+
+Comprobado en `docs/concepts.md` (requisitos y escenarios; cambios como carpetas: «Parallel work», «Clean history… not just what changed, but why»), `docs/cli.md` (`openspec validate`) y `docs/team-workflow.md` (orden de revisión: primero la propuesta, después la spec).
 
 ## 16. ¿Por qué OpenSpec y no otro?
 

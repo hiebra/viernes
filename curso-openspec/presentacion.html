@@ -323,8 +323,7 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
     <tr><td><b>Se escribe siempre</b>, no solo si te acuerdas</td><td>✗ Solo si se lo pides expresamente</td></tr>
     <tr><td><b>Vive en el repositorio</b>, a la vista de todos y con historial</td><td>✗ En tu carpeta personal, fuera del proyecto</td></tr>
     <tr><td><b>Va unido al código</b> que sale de él</td><td>✗ El código va por un lado y el plan por otro</td></tr>
-    <tr><td><b>Dice por qué</b> se hace el cambio</td><td>✗ Texto libre: nada le obliga a decirlo</td></tr>
-    <tr><td><b>Dice qué debe hacer el código</b>, con ejemplos comprobables</td><td>✗ Texto libre: suele ser una lista de pasos</td></tr>
+    <tr><td><b>Dice qué se pidió y por qué</b></td><td>✗ Texto libre: suele ser una lista de pasos</td></tr>
   </table>
   <div class="clave" style="font-size:26px"><b>Los planes de OpenCode no cumplen ninguno de estos requisitos.</b></div>
   <aside class="notas">
@@ -343,14 +342,12 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
     <tr><td><b>Se escribe siempre</b></td><td>Cada cambio empieza escribiendo sus archivos, antes del código</td></tr>
     <tr><td><b>Vive en el repositorio</b></td><td>En la carpeta <code>openspec/</code>, que se sube con git como el código</td></tr>
     <tr><td><b>Va unido al código</b></td><td>El plan y el código van en la misma rama y en la misma petición de cambio. Y cada tarea, marcada <code>[x]</code>, en el mismo commit que su código</td></tr>
-    <tr><td><b>Dice por qué</b></td><td>La propuesta de cada cambio empieza por su «Why»: qué problema resuelve y por qué ahora</td></tr>
-    <tr><td><b>Dice qué debe hacer</b></td><td>Requisitos («el sistema DEBE…») con escenarios («si entra esto, sale esto»)</td></tr>
+    <tr><td><b>Dice qué se pidió y por qué</b></td><td>La propuesta de cada cambio empieza por «Why» (por qué se hace) y «What Changes» (qué cambia)</td></tr>
   </table>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:53 – 10:59 · 6 min</b></p>
     <p>Comprobado en la documentación de OpenSpec 1.17.0: <code>docs/team-workflow.md</code> («commit <code>openspec/</code> like any source»; «the PR contains the spec delta AND the code») y <code>docs/concepts.md</code> (requisitos y escenarios; al archivar, los cambios se suman a las specs, «the source of truth»).</p>
-    <p>El porqué: la plantilla de la propuesta (<code>schemas/spec-driven/templates/proposal.md</code>) empieza por la sección «Why» («What problem does this solve? Why now?»). Es el porqué del cambio entero; el de cada línea sale de juntarlo con «va unido al código».</p>
-    <p>Spec: el texto que dice qué debe hacer el código, con ejemplos que se pueden comprobar. Lo vemos con calma en el bloque de la herramienta.</p>
+    <p>El porqué: la plantilla de la propuesta (<code>schemas/spec-driven/templates/proposal.md</code>) empieza por las secciones «Why» («What problem does this solve? Why now?») y «What Changes» («Describe what will change»). Es lo que se pidió y el porqué del cambio entero; el de cada línea sale de juntarlo con «va unido al código».</p>
   </aside>
 </section>
 
@@ -363,13 +360,14 @@ table.compacta th,table.compacta td{padding-top:6px;padding-bottom:6px}
     <li><b>Siempre la misma forma:</b> propuesta, specs, diseño y tareas. Quien revisa sabe qué leer y en qué orden.</li>
     <li><b>Lo comprueba:</b> <code>openspec validate</code> avisa si una spec está mal escrita.</li>
     <li><b>Varios cambios a la vez</b>, sin pisarse.</li>
-    <li><b>Nada se tira al acabar:</b> el cambio archivado conserva su propuesta, su diseño y sus tareas, para volver a mirarlos.</li>
+    <li><b>Lo que debe hacer el código, de forma comprobable:</b> requisitos («el sistema DEBE…») con escenarios («si entra esto, sale esto»).</li>
     <li><b>Y por último, y no menos importante: un antídoto contra las conversaciones eternas.</b> Cada artefacto se apoya en el anterior y cada tarea tiene su casilla, así que puedes cortar la conversación cuando quieras y empezar otra limpia: lo necesario está en los archivos.</li>
   </ul>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 10:59 – 11:04 · 5 min</b></p>
     <p>El último punto: en inglés lo llaman <i>chat hell</i>, el infierno del chat. Una conversación tan larga que la IA pierde el hilo, mezcla lo de antes con lo de ahora y nadie sabe ya qué se acordó. Con OpenSpec no hace falta llegar ahí: el orden de los artefactos (proposal, después specs y design, después tasks) y las casillas de las tareas dicen dónde estás, así que cada paso puede empezar en una sesión nueva. Es lo que haremos en el bloque 2.</p>
-    <p>Comprobado en <code>docs/concepts.md</code> (cambios como carpetas: «Parallel work», «Clean history… not just what changed, but why»), <code>docs/cli.md</code> (<code>openspec validate</code>) y <code>docs/team-workflow.md</code> (orden de revisión: primero la propuesta, después la spec).</p>
+    <p>La viñeta de los requisitos. Spec: el texto que dice qué debe hacer el código, con ejemplos que se pueden comprobar. Lo vemos con calma en el bloque de la herramienta.</p>
+    <p>Comprobado en <code>docs/concepts.md</code> (requisitos y escenarios; cambios como carpetas: «Parallel work», «Clean history… not just what changed, but why»), <code>docs/cli.md</code> (<code>openspec validate</code>) y <code>docs/team-workflow.md</code> (orden de revisión: primero la propuesta, después la spec).</p>
   </aside>
 </section>
 
