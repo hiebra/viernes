@@ -140,6 +140,8 @@ Lo dice la propia documentación de OpenSpec 1.17.0: «When the requirements liv
 
 Comprobado en la documentación de OpenSpec 1.17.0: `docs/team-workflow.md` («commit `openspec/` like any source»; «the PR contains the spec delta AND the code») y `docs/concepts.md` (requisitos y escenarios; al archivar, los cambios se suman a las specs, «the source of truth»).
 
+El porqué: la plantilla de la propuesta (`schemas/spec-driven/templates/proposal.md`) empieza por la sección «Why» («What problem does this solve? Why now?»). Es el porqué del cambio entero; el de cada línea sale de juntarlo con «va unido al código».
+
 Spec: el texto que dice qué debe hacer el código, con ejemplos que se pueden comprobar. Lo vemos con calma en el bloque de la herramienta.
 
 ## 15. Y además
