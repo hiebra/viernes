@@ -630,6 +630,7 @@ Tools: OpenCode</code></pre>
       </ul></div>
     <div class="tarjeta"><h3>Lo que conviene saber</h3>
       <ul style="font-size:19px">
+        <li><b>Es solo un ejemplo de uso.</b> Este fichero no es de infraestructura: lo gobierna por completo el proyecto, que puede cambiarlo cuando quiera.</li>
         <li>No hace falta <code>openspec update</code>: se lee cada vez.</li>
         <li>Es del proyecto, no tuyo: súbelo y <b>lo tendrá todo el equipo</b> con el siguiente <code>git pull</code>.</li>
         <li>Son instrucciones para el modelo, y puede no cumplirlas: <b>quien revisa sigues siendo tú</b>.</li>
@@ -638,6 +639,7 @@ Tools: OpenCode</code></pre>
   <aside class="notas">
     <p class="tiempo"><b>⏱ 11:26 – 11:30 · 4 min</b></p><p>Al acabar, pausa hasta las 12:00 (no hay diapositiva de pausa).</p>
     <p>El original está en <code>curso-openspec/entregables/openspec.yaml</code> del repositorio del curso; en la red de la casa, en la ruta de la diapositiva. Lleva dos cosas: <code>rules</code> para proposal, specs, design y tasks, y <code>operations.apply.guidance</code> para que <code>apply</code> haga una tarea por sesión.</p>
+    <p>El fichero del curso es un ejemplo de uso, un punto de partida. No es de infraestructura: nadie de fuera lo impone ni lo mantiene. Cada proyecto decide sus reglas, las cambia cuando quiere y responde de ellas.</p>
     <p>Comprobado en la 1.17.0: las reglas le llegan al modelo justo al escribir cada artefacto, tanto desde <code>new</code> como desde <code>continue</code>. Probado con OpenCode 2.4.3 y Qwen 3.8 27B el 4-12-2026: en los cuatro artefactos preguntó, dijo lo que decidía y avisó de la sesión nueva.</p>
     <p>En la red se llama <code>config.yaml</code>, igual que el del proyecto; en el repositorio del curso, <code>openspec.yaml</code>. Se copia el fichero entero encima del que ya tiene el proyecto. El <code>config.yaml</code> que crea OpenSpec al iniciar el proyecto solo trae <code>schema: spec-driven</code> y ejemplos comentados: no se pierde nada al sustituirlo.</p>
   </aside>

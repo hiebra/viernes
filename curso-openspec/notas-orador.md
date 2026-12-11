@@ -262,6 +262,8 @@ Al acabar, pausa hasta las 12:00 (no hay diapositiva de pausa).
 
 El original está en `curso-openspec/entregables/openspec.yaml` del repositorio del curso; en la red de la casa, en la ruta de la diapositiva. Lleva dos cosas: `rules` para proposal, specs, design y tasks, y `operations.apply.guidance` para que `apply` haga una tarea por sesión.
 
+El fichero del curso es un ejemplo de uso, un punto de partida. No es de infraestructura: nadie de fuera lo impone ni lo mantiene. Cada proyecto decide sus reglas, las cambia cuando quiere y responde de ellas.
+
 Comprobado en la 1.17.0: las reglas le llegan al modelo justo al escribir cada artefacto, tanto desde `new` como desde `continue`. Probado con OpenCode 2.4.3 y Qwen 3.8 27B el 4-12-2026: en los cuatro artefactos preguntó, dijo lo que decidía y avisó de la sesión nueva.
 
 En la red se llama `config.yaml`, igual que el del proyecto; en el repositorio del curso, `openspec.yaml`. Se copia el fichero entero encima del que ya tiene el proyecto. El `config.yaml` que crea OpenSpec al iniciar el proyecto solo trae `schema: spec-driven` y ejemplos comentados: no se pierde nada al sustituirlo.
