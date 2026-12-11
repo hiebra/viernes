@@ -1,5 +1,23 @@
 # Estado
 
+## Corrección de las diapositivas por la thesis «código de alguien» (sesiones del 2026-12-10 y 11)
+
+**Para retomar:** leer esta sección y la [nota de relevo del hub](https://github.com/hiebra/openspec/blob/main/topics/openspec/raw/notes/2026-12-11-relevo-codigo-de-alguien.md) (`topics/openspec/raw/notes/2026-12-11-relevo-codigo-de-alguien.md`). Se trabaja **diapositiva a diapositiva**: se enseña la imagen de cada cambio, el usuario corrige y no se pasa a la siguiente sin cerrar la anterior. Se sube a la rama de la sesión sin pedir permiso; fusionar en `main` necesita su visto bueno (lo dio el 2026-12-11 para este trabajo).
+
+- **Origen:** la thesis `topics/openspec/wiki/theses/codigo-de-alguien.md` del hub (`hiebra/openspec`).
+- **Versión presentada:** `e073f46` (sin etiqueta). Las correcciones se hicieron en la rama `claude/fervent-fermat-yl62xy` y se fusionaron en `main` el 2026-12-11.
+- **Cerradas en pantalla:**
+  - **6** «Para los que nunca han hecho planes»: el código documenta qué hace, no por qué; sin el porqué no puedes cambiarlo con seguridad (norma, problema que se evita, apaño que ya sobra); el porqué se reconstruye muchas veces; destacado «Pero se busca algo que existió: cada línea la puso alguien».
+  - **7** título nuevo «Con la IA, heredar código parece más fácil»; pesado y estresante, preocupación de los responsables, «te explica el código en segundos y hasta te propone un porqué creíble»; destacado «¿para qué documentar?»; notas con dos citas de Robillard.
+  - **8** tabla por el origen del código (¿quién lo escribe?, ¿por qué está cada línea?, ¿se puede reconstruir el porqué?); destacado «En el código de la IA, la intención humana, el porqué, solo está en el plan. Sin el plan, una IA le supondrá uno creíble y trabajará con él».
+  - **9** «Antes / Ahora» con tres viñetas cada una y cajas de la misma altura; destacado «Se trata de trabajar con la IA sin perder el control que ya teníamos sobre nuestro código».
+- **Pendiente en la 9 (preguntado, sin respuesta):** primera viñeta de «Antes», «la había pensado» o «la puso una persona del equipo»; «siempre quedaban» (más exacto: «casi siempre»); «con el historial» sale dos veces en «Antes».
+- **Siguiente:** la 10 («El peligro de la agéntica»: el aviso de las «otras 280» lleva la redacción de la ficha y no se ha revisado; el embudo debe decir en pantalla que los números son de ejemplo); después el apéndice.
+- **Al final:** notas del orador de la 8 (escritas para una tabla anterior; el usuario: «es probable que ni las lea»); regenerar PDF y PPTX; revisar referencias por número de diapositiva si se añade alguna.
+- **Ideas aplazadas:** una diapositiva aparte con la sonda «por qué está esta línea» (dos líneas, una decidida y otra no, con respuestas reales de qwen3.8-27b; faltan ~3 minutos y renumerar); el peso del plan (frontera entre lo pedido y lo que la IA hizo por su cuenta, referencia fija, fuente para la próxima IA; el plan también lo puede rellenar la IA) en la diapositiva de los requisitos del plan.
+- **Vocabulario acordado:** «porqué» para la razón (no «motivo» en pantalla); «decidir» solo como verbo; «por su cuenta» en lugar de «lo más probable»; «creíble» en lugar de «plausible» o «razonable»; «hacer tuyo» para dominar un código ajeno; «lo que quería el autor» (código humano) frente a «lo que pidió una persona» (plan).
+- **Criterio del usuario:** lo que importa es el porqué humano, no quién escribe; el plan es lo único que separa lo que pidió una persona de lo que la IA hizo por su cuenta. No afirmar que el código de la IA es más difícil de mantener (no está medido; Borg et al. no ve diferencia).
+
 ## Cómo retomar en una sesión nueva (relevo del 2026-12-04, cuarta sesión → quinta)
 
 ### Comentarios del usuario en el PPTX (4-12-2026, 04:00 h) — aplicados
